@@ -23,6 +23,7 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -R assets _site/assets
+          cp -R petfriends _site/petfriends
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
