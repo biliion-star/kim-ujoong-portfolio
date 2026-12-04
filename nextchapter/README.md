@@ -13,3 +13,5 @@ After updating the source, rerun the Pages deployment to refresh this public rou
 CTA: 넥스트챕터의 다음 동료로, 김우중을 제안합니다. / 자세히 알아보기 ↗
 
 Release: 18 sections; original profile photo on cover and linked contents page added.
+
+Release: descriptive portfolio headings and aligned contents; cover, CTA, body and media preserved.
