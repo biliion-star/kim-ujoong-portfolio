@@ -23,6 +23,25 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -R assets _site/assets
+      - name: Add NextChapter portfolio
+        run: |
+          mkdir -p _site/nextchapter
+          curl --fail --location --retry 3 --max-time 120 'https://kim-ujoong-nextchapter-live.springycandy1.chatgpt.site/' -o _site/nextchapter/index.html
+          python3 <<'PY'
+          from pathlib import Path
+          import re,json
+          p=Path('_site/nextchapter/index.html')
+          s=p.read_text()
+          titles=json.loads("[[\"좋은 제품의 다음 장,\",\"김우중이 만들겠습니다.\"],[\"관심을 모아,\",\"10만의 구독으로.\"],[\"흩어진 정보를,\",\"머무는 이야기로.\"],[\"다른 시장의 힌트,\",\"다음 소재의 출발점.\"],[\"한 줄을 바꿔,\",\"클릭의 이유를 새롭게.\"],[\"고객의 반응이,\",\"다음 기획의 기준.\"],[\"반응에서 시작해,\",\"다음 실행까지.\"],[\"제안은 직접,\",\"협상은 끝까지.\"],[\"제품의 강점은,\",\"고객의 말에서.\"],[\"제품의 느낌을,\",\"눈에 보이는 장면으로.\"],[\"차이는 선명하게,\",\"선택은 간단하게.\"],[\"광고의 약속을,\",\"상세페이지의 확신으로.\"],[\"브랜드는 달라도,\",\"성장의 기준은 고객.\"],[\"넥스트챕터의 다음 장,\",\"김우중과 함께 쓰시죠.\"]]")
+          i=[0]
+          def update(m):
+              a,b=titles[i[0]];i[0]+=1;t=m[0]
+              t=re.sub(r'data-label="[^"]*"','data-label="'+a+' '+b+'"',t,count=1)
+              return re.sub(r'(<h[12]\b[^>]*>).*?(</h[12]>)',lambda h:h[1]+a+'<br>'+b+h[2],t,count=1,flags=re.S)
+          s=re.sub(r'<section\b.*?</section>',update,s,flags=re.S)
+          assert i[0]==14
+          p.write_text(s)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
