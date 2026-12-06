@@ -122,6 +122,20 @@ function scheduleNav(){if(!scrollTick){scrollTick=true;requestAnimationFrame(()=
 window.addEventListener('scroll',scheduleNav,{passive:true});
 window.addEventListener('resize',scheduleNav,{passive:true});
 updateNav();
+let anchorRequest=0;
+document.addEventListener('click',async e=>{
+ const link=e.target.closest('a[href^="#"]');if(!link)return;
+ const href=link.getAttribute('href');if(!href||href==='#')return;
+ const target=document.getElementById(href.slice(1));if(!target)return;
+ e.preventDefault();const request=++anchorRequest;
+ const before=[...document.querySelectorAll('main img')].filter(img=>Boolean(img.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING));
+ before.forEach(img=>img.loading='eager');
+ await Promise.allSettled(before.map(img=>img.decode()));
+ if(request!==anchorRequest)return;
+ updateNav();
+ target.scrollIntoView({behavior:'instant',block:'start'});
+ history.replaceState(null,'',href);updateNav();
+});
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
 
 
