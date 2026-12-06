@@ -120,7 +120,7 @@ document.querySelectorAll('[data-download]').forEach(link=>link.addEventListener
    const fetchText=async path=>{const r=await fetch(new URL(path,location.href));if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.text();};
    const [page,css,script]=await Promise.all(['index.html','style.css','app.js'].map(fetchText));
    output=page.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>');
-   output=output.replace('<script src="app.js"></scr'+'ipt>','<scr'+'ipt>'+script+'</scr'+'ipt>');
+   output=output.replace(/<script src="app\.js(?:\?[^"<>]*)?"><\/script>/,'<scr'+'ipt>'+script+'</scr'+'ipt>');
    const refs=[...new Set(output.match(/assets\/[A-Za-z0-9_.-]+/g)||[])];
    const embedded=new Map();let next=0;
    async function worker(){while(next<refs.length){const ref=refs[next++];const response=await fetch(new URL(ref,location.href));if(!response.ok)throw Error('이미지 또는 영상을 불러오지 못했습니다.');const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});embedded.set(ref,data);}}
