@@ -69,6 +69,8 @@ for(const [target,ids] of Object.entries(inlineSections)){
  const el=document.getElementById(target),heading=el.querySelector('.section-title')?.outerHTML||'';
  el.innerHTML=heading+ids.map(inlineCase).join('');
 }
+document.querySelector('#case-youtube > h3')?.remove();
+document.querySelector('#case-youtube > .eyebrow')?.remove();
 const profileSource=document.createElement('div');profileSource.innerHTML=projects.profile.body();
 document.querySelector('#about').insertAdjacentHTML('afterend','<div class="inline-profile">'+profileSource.querySelector('.detail-table').outerHTML+'</div>');
 document.querySelectorAll('[data-open]').forEach(el=>{
