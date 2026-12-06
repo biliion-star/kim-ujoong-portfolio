@@ -60,7 +60,7 @@ function inlineCase(id){
  const n=notes[id];
  const extra=id==='youtube'?source.querySelector('.detail-metrics').outerHTML:
  id==='review'?'<div class="detail-metrics"><div><b>500건</b><span>분석 리뷰</span></div><div><b>158건</b><span>관련 표현 포함</span></div><div><b>31.6%</b><span>분석 표본 내 비율</span></div></div>':'';
- const learning=id==='shoot'?'<div class="visual-caption shoot-learning"><p><b>배운 점</b>제품이 화면의 중심이 되도록 컷을 구성하는 법을 배웠습니다. 모델의 동작과 시선도 제품이 돋보이도록 설계해야 한다는 점을 배웠습니다.</p></div>':'';
+ const learning=id==='youtube'?'<div class="visual-caption"><p><b>채널 운영</b>2022.12–2026.08 · 해외 뉴스·사건 기반 스토리텔링</p><p><b>시청층·형식</b>35~44세 남성 중심 · 8~10분 영상</p><p><b>대표 영상 구독 증가</b>약 1,900명</p></div>':id==='shoot'?'<div class="visual-caption shoot-learning"><p><b>배운 점</b>제품이 화면의 중심이 되도록 컷을 구성하는 법을 배웠습니다. 모델의 동작과 시선도 제품이 돋보이도록 설계해야 한다는 점을 배웠습니다.</p></div>':'';
  const reference=id==='basap-ad'?'<a class="source-link" href="https://www.youtube.com/watch?v=GW5BTiqjbxA" target="_blank" rel="noopener">연출 레퍼런스 · 개비스콘 광고 ↗</a>':'';
  return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+p.tag+'</span><h3>'+p.title+'</h3>'+extra+visuals+'<div class="visual-caption"><p><b>기획</b>'+n[0]+'</p><p><b>담당</b>'+n[1]+'</p></div>'+learning+reference+(source.querySelector('.detail-note')?.outerHTML||'')+'</article>';
 }
@@ -99,7 +99,7 @@ queryInput.addEventListener('input',()=>renderResults(queryInput.value));
 document.querySelectorAll('[data-search]').forEach(btn=>btn.addEventListener('click',()=>openSearch(btn.dataset.search)));
 const navLinks=[...document.querySelectorAll('.tabs a')];
 const trackedSections=[...document.querySelectorAll('#home,main > section[id]')];
-function updateNav(){let active='home';for(const sec of trackedSections){if(sec.getBoundingClientRect().top<=160)active=sec.id;}navLinks.forEach(a=>{const selected=a.getAttribute('href')==='#'+({story:'youtube',improvement:'youtube',collaboration:'commerce'}[active]||active);a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function updateNav(){let active='home';for(const sec of trackedSections){if(sec.getBoundingClientRect().top<=160)active=sec.id;}navLinks.forEach(a=>{const selected=a.getAttribute('href')==='#'+({story:'youtube',improvement:'youtube',retention:'youtube',followup:'youtube',collaboration:'commerce'}[active]||active);a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 let scrollTick=false;window.addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{updateNav();scrollTick=false;});}},{passive:true});updateNav();
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
 document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',()=>{navLinks.forEach(n=>n.classList.toggle('active',n.getAttribute('href')==='#home'));}));
