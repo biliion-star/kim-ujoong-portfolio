@@ -37,6 +37,65 @@ function workCard(id){const p=projects[id];return `<button class="work-card" dat
 grid.innerHTML=galleryIds.map(workCard).join('');
 document.querySelector('#extra-video-grid').innerHTML=['family','urgency','reference','usp'].map(workCard).join('');
 
+
+const aprSource='https://kim-ujoong-portfolio.springycandy1.chatgpt.site/assets/';
+const intentData={
+ review:{flow:'‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화',rows:[
+ ['관찰한 내용','전체 리뷰 2,693건 중 수집한 500건을 분석했습니다. 158건에서 관련 표현이 반복된 점에 주목했습니다.'],
+ ['기획 판단','고객이 사용 후 느낀 탄력과 수분감을, 성분 설명보다 먼저 눈으로 느끼게 하고 싶었습니다.'],
+ ['영상에 반영','분홍색 공장과 생산라인을 공간 레퍼런스로 삼았습니다. 젤리가 눌리는 움직임으로 탄력을, 촉촉한 광택으로 수분감을 표현했습니다.']
+ ],proofs:[['e74ef118e274cbc5063b.png','‘쫀쫀·촉촉’을 언급한 실제 후기']],refs:[['de785af525e0696569d6.jpg','공간·색감 레퍼런스 · 분홍색 공장']]},
+ faq:{flow:'“AGE-R, 뭐가 다를까?”에 관한 문의글 관찰 → 제품별 역할 비교',rows:[
+ ['관찰한 내용','제품 문의란에서 “어떤 제품을 추천하나요?”, “기능이 다른가요?”, “제품 간 차이점이 뭔가요?”처럼 선택과 기능 차이를 묻는 질문을 반복해서 확인했습니다.'],
+ ['기획 판단','제품 이름을 나열하기보다, 구매 전에 헷갈리는 제품별 역할을 같은 화면 흐름에서 비교하는 편이 이해를 도울 것이라 생각했습니다.'],
+ ['영상에 반영','질문을 콘텐츠의 출발점으로 삼고, 약 12초 안에서 각 제품과 역할을 순서대로 보여주는 비교형 영상으로 구성했습니다.']
+ ],proofs:[['36613b772953bec88e42.png','AGE-R 제품 선택·기능 비교에 관한 실제 문의글 6건']]},
+ family:{flow:'부모가 자녀를 위해 구매한 후기 관찰 → 사용자와 구매자를 나눈 가족 타깃 기획',rows:[
+ ['관찰한 내용','레드라인 후기에서 부모가 자녀의 피부 고민 때문에 제품을 고르고, 사용 후 경험을 남긴 사례를 확인했습니다.'],
+ ['기획 판단','제품을 사용하는 자녀뿐 아니라 구매를 결정하는 부모의 마음도 콘텐츠의 출발점이 될 수 있다고 봤습니다. 이를 가족 타깃 확장 가설로 삼았습니다.'],
+ ['레퍼런스 적용','정관장 광고에서 가족을 향한 마음을 제품과 연결하는 배경음악의 분위기를 참고했습니다. 이 감정의 흐름을 AI 영상과 음악으로 옮겼습니다.']
+ ],proofs:[['6203cbb75577ddabf7b3.png','부모의 자녀용 레드라인 구매·사용 경험 후기 6건']],refs:[['53754630c43b5ca92a09.mp4','음악·감정 표현 레퍼런스 · 정관장 광고']]},
+ urgency:{flow:'TS샴푸 광고의 마감 연출 관찰 → 초침 소리를 더해 긴박감 강화',rows:[
+ ['레퍼런스 선정','APR 제작 당시 스니핏에서 TS샴푸 광고의 상위 4% 표시와 112일간 게시 기록을 확인하고, 관심을 끄는 표현을 살펴볼 대상으로 골랐습니다.'],
+ ['기획 판단','제품 종류보다 “시간이 지나면 기회를 놓친다”는 마감 구조에 주목했습니다. 이 구조를 뷰티 제품 영상에 응용하고자 했습니다.'],
+ ['영상에 반영','마감 요소에 점점 빨라지는 초침 소리를 더했습니다. 시간이 흐르는 감각을 시각과 소리로 함께 전달해 긴박감을 강화했습니다.']
+ ],proofs:[['b76ad883d201cf932586.png','APR 제작 당시 확보한 TS샴푸 광고 참고 화면']],refs:[['2275cdd28d75e6157a5b.mp4','연출 레퍼런스 · TS샴푸 광고']]},
+ reference:{flow:'반려견 오메가3 광고 표현 분석 → 제품 공식 B/F 자료를 활용한 뷰티 영상',rows:[
+ ['레퍼런스 선정','스니핏에서 반려견 오메가3 광고의 상위 1% 표시와 446일간 게시 기록을 확인한 뒤, 다른 제품군에서도 응용할 표현을 찾았습니다.'],
+ ['기획 판단','같은 업종의 광고에만 한정하지 않고, 제품의 특징과 변화를 장면으로 전달하는 방식에 주목했습니다.'],
+ ['영상에 반영','광고의 표현 방식을 참고하고, 메디큐브 공식 홈페이지의 비포·애프터 자료를 제작에 활용했습니다.']
+ ],proofs:[['0a7eede8a60c4cc0299a.png','APR 제작 당시 확보한 오메가3 광고 참고 지표'],['33a28399673de25138e5.png','영상 제작에 참고한 메디큐브 공식 비포·애프터 자료']],refs:[['d051a851323448bd7974.mp4','표현 레퍼런스 · 반려견 오메가3 광고']]},
+ usp:{flow:'제품의 분사 거리별 제형 차이 관찰 → 5cm·20cm 비교 이미지',rows:[
+ ['관찰한 내용','제품의 독특한 제형이 충분히 드러나지 않는다는 점에 주목했습니다.'],
+ ['기획 판단','제품 특장점을 문장으로 설명하기보다, 분사 거리라는 사용 조건에 따라 달라지는 모습을 한눈에 보여주고자 했습니다.'],
+ ['이미지에 반영','올리브영의 해당 제품 썸네일 문구를 참고해 5cm와 20cm를 나란히 배치했습니다. 거리별 차이를 비교하며 호기심을 느끼도록 구성했습니다.']
+ ],proofs:[['baf3154c88c3fc82580b.png','제형 차이 기획의 출발점이 된 제품 참고 화면']],refs:[['7b963cd430e073f25cdd.png','카피 레퍼런스 · 올리브영 제품 썸네일']]},
+ detail:{flow:'두피·모발 고민에서 출발 → 제품 이해와 구매 제안으로 이어지는 상세페이지',rows:[
+ ['기획 의도','두피·모발 고민에 먼저 공감한 뒤, 제품의 역할과 강점을 이해할 수 있도록 정보의 순서를 설계했습니다.'],
+ ['구성에 반영','고민 공감 → 해결 방향 → 제품 강점 → 신뢰 근거 → 구매 제안 순서로 흐름을 만들고, 각 구간의 헤드라인을 작성했습니다.'],
+ ['피드백 반영','판매 플랫폼에 맞는 구성이 필요하다는 피드백을 받아 같은 라인 제품의 전개 방식을 참고하고, 첫 헤드라인과 정보 배치를 다듬었습니다.']
+ ]},
+ 'basap-ad':{flow:'개비스콘 광고의 긴급 구조 연출 관찰 → 바삽의 ‘모발 재건축’ 장면으로 응용',rows:[
+ ['이미지 기획','제품의 황결합 포인트를 핵심 카피와 시각 요소로 강조해 모발 결합 케어 메시지를 한눈에 전달하고자 했습니다.'],
+ ['레퍼런스 선택','개비스콘 광고에서 작은 소방수들이 긴급하게 투입되는 구조 장면에 주목했습니다. 문제 상황과 해결을 짧게 보여주는 방식이 제품 메시지와 연결된다고 판단했습니다.'],
+ ['영상에 반영','머리카락이 끊어지는 순간 작은 작업자들이 출동하는 장면으로 바꿔, ‘모발 재건축’ 콘셉트를 15초 안에 전달했습니다.']
+ ]},
+ shoot:{flow:'상세페이지에 필요한 장면 검토 → 제품 중심의 컷과 현장 헤어 연출',rows:[
+ ['촬영 준비','5시간 촬영을 전제로 필요한 모델과 컷을 구성했습니다. 제품 로고가 정면으로 보이는 컷, 제품을 손에 든 컷 등 정보가 명확한 구도를 검토했습니다.'],
+ ['현장에 반영','필요한 장면과 조원들의 요청에 맞춰 모델의 머리 모양을 정돈하고, 컷마다 헤어 상태를 조정했습니다.']
+ ]},
+ partnership:{flow:'국내 의료진 후보 탐색 → 협업 의향 확인 → 역할·배분 조건 조율',rows:[
+ ['섭외 기준','성수·홍대·명동·강남 등 서울 주요 상권의 의료진을 Instagram에서 탐색하고 후보 10명을 추렸습니다.'],
+ ['협업 진행','중국인 환자 유치 의향과 협업 가능성을 확인한 뒤 최종 1명과 미팅을 진행했습니다. 국내 의료진과 역할·배분 조건을 협의하고 한중 통역을 지원했습니다.']
+ ]}
+};
+function renderIntent(id){
+ const data=intentData[id];if(!data)return '';
+ return '<div class="intent-explanation"><h4>콘텐츠 기획 의도</h4><p class="intent-flow">'+data.flow+'</p><dl>'+data.rows.map(([label,text])=>'<div><dt>'+label+'</dt><dd>'+text+'</dd></div>').join('')+'</dl></div>'+
+ (data.proofs||[]).map(([file,label])=>'<figure class="intent-proof"><figcaption>'+label+'</figcaption><img src="'+aprSource+file+'" alt="'+label+'" loading="lazy" decoding="async"></figure>').join('')+
+ ((data.refs||[]).length?'<div class="intent-references">'+data.refs.map(([file,label])=>'<a class="source-link" href="'+aprSource+file+'" target="_blank" rel="noopener">'+label+' ↗</a>').join('')+'</div>':'');
+}
+
 function inlineCase(id){
  const p=projects[id], source=document.createElement('div');source.innerHTML=p.body();
  const visuals=[...source.querySelectorAll('.detail-figure,.video-stage')].map(el=>{
@@ -62,7 +121,7 @@ function inlineCase(id){
  id==='review'?'<div class="detail-metrics"><div><b>500건</b><span>분석 리뷰</span></div><div><b>158건</b><span>관련 표현 포함</span></div><div><b>31.6%</b><span>분석 표본 내 비율</span></div></div>':'';
  const learning=id==='youtube'?'<div class="visual-caption"><p><b>채널 운영</b>2022.12–2026.08 · 해외 뉴스·사건 기반 스토리텔링</p><p><b>시청층·형식</b>35~44세 남성 중심 · 8~10분 영상</p><p><b>대표 영상 구독 증가</b>약 1,900명</p></div>':id==='shoot'?'<div class="visual-caption shoot-learning"><p><b>배운 점</b>제품이 화면의 중심이 되도록 컷을 구성하는 법을 배웠습니다. 모델의 동작과 시선도 제품이 돋보이도록 설계해야 한다는 점을 배웠습니다.</p></div>':'';
  const reference=id==='basap-ad'?'<a class="source-link" href="https://www.youtube.com/watch?v=GW5BTiqjbxA" target="_blank" rel="noopener">연출 레퍼런스 · 개비스콘 광고 ↗</a>':'';
- return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+p.tag+'</span><h3>'+p.title+'</h3>'+extra+visuals+'<div class="visual-caption"><p><b>기획</b>'+n[0]+'</p><p><b>담당</b>'+n[1]+'</p></div>'+learning+reference+(source.querySelector('.detail-note')?.outerHTML||'')+'</article>';
+ return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+p.tag+'</span><h3>'+p.title+'</h3>'+extra+visuals+renderIntent(id)+'<div class="visual-caption">'+(intentData[id]?'':'<p><b>기획</b>'+n[0]+'</p>')+'<p><b>담당</b>'+n[1]+'</p></div>'+learning+reference+(source.querySelector('.detail-note')?.outerHTML||'')+'</article>';
 }
 const inlineSections={youtube:['youtube'],videos:['review','faq','family','urgency','reference','usp'],commerce:['detail','basap-ad','shoot'],collaboration:['partnership']};
 for(const [target,ids] of Object.entries(inlineSections)){
