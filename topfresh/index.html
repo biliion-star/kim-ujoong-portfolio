@@ -35,6 +35,7 @@ dialog{border:0;border-radius:4px;padding:12px;max-width:min(95vw,1050px);backgr
 .magnesium th,.magnesium td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right;overflow-wrap:anywhere}
 .magnesium th:first-child{text-align:left}
 .magnesium thead th{background:#f2f3ed}
+.magnesium .amount{white-space:nowrap}
 .magnesium .chosen{background:#e7eddd;font-weight:700}
 .magnesium .assumptions{margin-top:7px}
 .top nav a[aria-current=location]{text-decoration:underline;text-underline-offset:5px}
@@ -43,8 +44,11 @@ dialog{border:0;border-radius:4px;padding:12px;max-width:min(95vw,1050px);backgr
   .decision div{grid-template-columns:95px 1fr;align-items:baseline}
   .magnesium .grid{gap:18px}
   .magnesium .evidence img{max-height:none}
+  .magnesium .comparison>div:nth-child(2) th:first-child{width:29%}
+  .magnesium .comparison>div:nth-child(2) .amount{font-size:.96em}
 }
 @media print{
+  .page,.magnesium table{font-variant-numeric:normal}
   .magnesium .decision{padding:10px 13px}
   .magnesium .decision strong{font-size:22px}
   .magnesium .zoom img{max-height:212px}
@@ -76,8 +80,8 @@ dialog{border:0;border-radius:4px;padding:12px;max-width:min(95vw,1050px);backgr
   <h2>묶음 구성과 공헌이익</h2>
   <p>반복해서 섭취하는 상품의 특성을 고려해 8·10·12박스를 비교했습니다. 공급원가와 주문당 물류비 3,000원을 반영한 10박스 주력형의 판매수수료 차감 전 <strong>주문당 예상 공헌이익은 81,000원</strong>입니다.</p>
   <div class="grid comparison">
-    <div><table><caption>묶음별 제안가와 공급원가</caption><thead><tr><th scope="col">구분</th><th scope="col">8박스 실속형</th><th scope="col" class="chosen">10박스 주력형</th><th scope="col">12박스 대용량형</th></tr></thead><tbody><tr><th scope="row">제안가</th><td>119,000원</td><td class="chosen">159,000원</td><td>189,000원</td></tr><tr><th scope="row">공급원가</th><td>60,000원</td><td class="chosen">75,000원</td><td>90,000원</td></tr><tr><th scope="row">원가율</th><td>50.42%</td><td class="chosen">47.17%</td><td>47.62%</td></tr></tbody></table></div>
-    <div><table><caption>10박스 주력형의 방송 방식별 예상 이익</caption><thead><tr><th scope="col">방송 방식</th><th scope="col">정률 방송</th><th scope="col">정액 방송</th></tr></thead><tbody><tr><th scope="row">수수료·방송료</th><td>판매액의 30%</td><td>회당 4,000만 원</td></tr><tr><th scope="row">예상 이익</th><td>408,880,700원</td><td>968,899,000원</td></tr></tbody></table><p class="assumptions">방송 1회 매출 20억 원 목표, 광고비 1,000만 원 가정</p></div>
+    <div><table><caption>묶음별 제안가와 공급원가</caption><thead><tr><th scope="col">구분</th><th scope="col">8박스 실속형</th><th scope="col" class="chosen">10박스 주력형</th><th scope="col">12박스 대용량형</th></tr></thead><tbody><tr><th scope="row">제안가</th><td><span class="amount">119,000</span><wbr>원</td><td class="chosen"><span class="amount">159,000</span><wbr>원</td><td><span class="amount">189,000</span><wbr>원</td></tr><tr><th scope="row">공급원가</th><td><span class="amount">60,000</span><wbr>원</td><td class="chosen"><span class="amount">75,000</span><wbr>원</td><td><span class="amount">90,000</span><wbr>원</td></tr><tr><th scope="row">원가율</th><td>50.42%</td><td class="chosen">47.17%</td><td>47.62%</td></tr></tbody></table></div>
+    <div><table><caption>10박스 주력형의 방송 방식별 예상 이익</caption><thead><tr><th scope="col">방송 방식</th><th scope="col">정률 방송</th><th scope="col">정액 방송</th></tr></thead><tbody><tr><th scope="row">수수료·방송료</th><td>판매액의 30%</td><td>회당 4,000만 원</td></tr><tr><th scope="row">예상 이익</th><td><span class="amount">408,880,700</span><wbr>원</td><td><span class="amount">968,899,000</span><wbr>원</td></tr></tbody></table><p class="assumptions">방송 1회 매출 20억 원 목표, 광고비 1,000만 원 가정</p></div>
   </div>
   <p>같은 매출 목표를 두고 비교한 결과 정액 방송의 예상 이익이 560,018,300원 더 높았습니다.</p>
   <div class="grid evidence"><figure><button type="button" class="zoom" aria-label="원본 제안서의 묶음별 비교표 확대"><img src="assets/bundle-proposal.webp" alt="원본 제안서의 묶음별 비교표"></button><figcaption>원본 제안서의 묶음별 비교표</figcaption></figure><figure><button type="button" class="zoom" aria-label="원본 제안서의 방송 방식별 예상 이익 확대"><img src="assets/fee-projection.webp" alt="원본 제안서의 방송 방식별 예상 이익"></button><figcaption>원본 제안서의 방송 방식별 예상 이익</figcaption></figure></div>
