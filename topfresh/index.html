@@ -55,7 +55,59 @@ dialog{border:0;border-radius:4px;padding:12px;max-width:min(95vw,1050px);backgr
   .magnesium .comparison th,.magnesium .comparison td{padding:5px 4px}
   .magnesium .comparison table{font-size:14px}
 }
-</style><body><a class="skip" href="#intro">본문 바로가기</a><header class="top"><a class="brand" href="#intro">김우중 <small>콘텐츠 포트폴리오</small></a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#magnesium">상품 제안</a><a href="#youtube">채널 운영</a><a href="#production">콘텐츠 제작</a><a href="#collaboration">협업</a></nav></header><main><section id="intro" class="hero"><header class="label">탑프레쉬 신선도유지제 마케팅 지원</header><h1>시청자가 반응한 이유를,<br>다음 콘텐츠에<br>반영했습니다.</h1><p>김우중 · KIM UJOONG</p><p>유튜브 10만 구독자 채널을 운영했고, 홈쇼핑 상품 구성과 판매 조건을 검토했습니다.</p><div class="stats"><div><strong>105,192명</strong><span>개인 유튜브 채널 구독자</span></div><div><strong>168.4만 회</strong><span>대표 영상 조회수</span></div></div><a class="button" href="#magnesium">상품 제안 보기</a><footer class="page">01 / 15</footer></section><section id="profile" class=""><header class="label">프로필 및 목차</header><h2>김우중의 이력</h2><div class="grid profile"><div><figure><button type="button" class="zoom" aria-label="김우중 프로필 사진 확대"><img class="" src="assets/profile-kuj.webp" alt="김우중 프로필 사진"></button><figcaption>김우중 프로필 사진</figcaption></figure></div><div><p>10만 구독자를 모아본 콘텐츠 기획·운영자입니다. 사람들이 반응한 이유를 찾아 다음 콘텐츠에 반영했습니다.</p><nav class="toc" aria-label="목차">
+:root{
+  --ink:#102d43;--muted:#446073;--line:#d5e2eb;
+  --paper:#eff6fb;--accent:#006b9b;--pale:#e7f5fa;
+}
+.top{background:#006b9b;color:#fff;border:0;min-height:68px;box-shadow:0 3px 14px #13375020}
+.top .brand small{color:#d7f4ff}
+.top nav a{padding-block:5px}
+.top a:focus-visible{outline-color:white}
+main>section{border-radius:4px}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:32px;background:#e3f3fb;color:var(--ink);min-height:min(630px,82vh)}
+.hero h1{font-size:clamp(40px,5vw,74px)}
+.hero .label,.hero .page,.hero .stats span{color:var(--muted)}
+.hero .page,.hero .stats>div{border-color:#b9d7e8}
+.hero .stats strong{color:#006b9b}
+.hero .button,.closing .button{background:#006b9b;color:white}
+.hero .page{grid-column:1/-1}
+.hero-copy{display:grid;gap:14px}
+.hero-copy p{font-size:clamp(16px,1.45vw,21px)}
+.hero-preview{display:grid;grid-template-columns:1fr 1fr;gap:13px;min-width:0}
+.hero-preview a{display:grid;align-content:start;background:white;border:1px solid #cce1ed;text-decoration:none;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.hero-preview a:first-child{grid-column:1/-1}
+.hero-preview a:hover{transform:translateY(-3px);box-shadow:0 8px 22px #254e6b22}
+.hero-preview img{width:100%;height:114px;display:block;object-fit:cover;object-position:center;background:#eaf0f4}
+.hero-preview a:first-child img{height:clamp(130px,16vw,225px);object-fit:contain;background:white}
+.hero-preview strong{padding:10px 12px;font-size:15px}
+.divider{background:#dceff9;border-top:5px solid #007aa7}
+.divider .button{background:#006b9b;color:white}
+.closing{background:#123c55;color:white;border-top-color:#38a4c4}
+.closing h2 em{color:#a2e6f7}
+.closing .label,.closing .page{color:#dbf1fb}
+.closing .page{border-color:#7196aa}
+.magnesium .decision,.magnesium .chosen,.story-hook{background:#dceef8}
+.magnesium thead th{background:#eff6fb}
+@media(max-width:740px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:20px}
+  .hero h1{font-size:clamp(37px,7.3vw,61px)}
+}
+@media(prefers-reduced-motion:reduce){.hero-preview a{transition:none}}
+@media print{
+  .hero{grid-template-columns:1.06fr 1fr;align-content:center;gap:22px}
+  .hero h1{font-size:52px}
+  .hero-preview img{height:85px}
+  .hero-preview a:first-child img{height:165px}
+  .hero-preview strong{padding:7px 8px;font-size:12px}
+  .divider{border-top:0}
+}
+</style><body><a class="skip" href="#intro">본문 바로가기</a><header class="top"><a class="brand" href="#intro">김우중 <small>콘텐츠 포트폴리오</small></a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#magnesium">상품 제안</a><a href="#youtube">채널 운영</a><a href="#production">콘텐츠 제작</a><a href="#collaboration">협업</a></nav></header><main><section id="intro" class="hero"><div class="hero-copy"><header class="label">탑프레쉬 신선도유지제 마케팅 지원</header><h1>시청자가 반응한 이유를,<br>다음 콘텐츠에<br>반영했습니다.</h1><p>김우중 · KIM UJOONG</p><p>유튜브 10만 구독자 채널을 운영했고, 홈쇼핑 상품 구성과 판매 조건을 검토했습니다.</p><div class="stats"><div><strong>105,192명</strong><span>개인 유튜브 채널 구독자</span></div><div><strong>168.4만 회</strong><span>대표 영상 조회수</span></div></div><a class="button" href="#magnesium">상품 제안 보기</a></div>
+<div class="hero-preview" aria-label="대표 프로젝트">
+<a href="#magnesium"><img src="assets/market-research.webp" alt=""><strong>젖산 마그네슘 홈쇼핑 상품 제안</strong></a>
+<a href="#youtube-case"><img src="assets/f1386ccb7f0eed5bafeb.webp" alt=""><strong>유튜브 채널 기획·운영</strong></a>
+<a href="#basap"><img src="assets/basap-meta-poster.webp" alt=""><strong>제품 이미지·영상 제작</strong></a>
+</div>
+<footer class="page">01 / 15</footer></section><section id="profile" class=""><header class="label">프로필 및 목차</header><h2>김우중의 이력</h2><div class="grid profile"><div><figure><button type="button" class="zoom" aria-label="김우중 프로필 사진 확대"><img class="" src="assets/profile-kuj.webp" alt="김우중 프로필 사진"></button><figcaption>김우중 프로필 사진</figcaption></figure></div><div><p>10만 구독자를 모아본 콘텐츠 기획·운영자입니다. 사람들이 반응한 이유를 찾아 다음 콘텐츠에 반영했습니다.</p><nav class="toc" aria-label="목차">
 <a href="#magnesium">젖산 마그네슘 홈쇼핑 상품 제안 <span>03–04</span></a>
 <a href="#youtube">유튜브 채널 운영 <span>05–08</span></a>
 <a href="#production">콘텐츠 기획·제작 <span>09–13</span></a>
