@@ -223,6 +223,40 @@ main>.closing{background:#f4f6f7}
  #jelly .print-media img { max-height: 570px; }
  #compare .print-media img,#scenario img,#collaboration img { max-height: 495px; }
 }
+
+/* Keep the evidence and the explanation in the same reading area. */
+#youtube-case > .grid,#thumbnail > .grid,
+#retention > .grid,#retention > .grid + .grid {
+ grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+ align-items:start;
+}
+#youtube-case > .grid > :has(figure){grid-row:auto;grid-column:1}
+#youtube-case > .grid > :first-child{grid-column:2;grid-row:1}
+#youtube-case > .grid > :has(figure){grid-row:1}
+#retention > .grid + .grid figure{grid-row:auto}
+#youtube-case figure img,#thumbnail figure img,#retention figure img{max-height:435px}
+.basap video{max-height:460px}
+.basap .proof > figure img{max-height:365px}
+.basap details img{max-height:255px}
+#jelly video,#compare video,#scenario img,#collaboration img{max-height:455px}
+@media screen and (max-width:750px){
+ #youtube-case > .grid,#thumbnail > .grid,
+ #retention > .grid,#retention > .grid + .grid{grid-template-columns:1fr}
+ #youtube-case > .grid > :first-child{grid-column:1;grid-row:2}
+}
+@page evidence{size:297mm 255mm;margin:0}
+@media print{
+ #youtube-case,#thumbnail,#jelly{page:auto;height:209.8mm}
+ #retention,#basap{height:254.8mm}
+ #youtube-case figure img,#thumbnail figure img,#retention figure img{max-height:330px}
+ #retention figure{width:100%}
+ #retention > .grid + .grid{margin-top:5px}
+ #basap .print-media,#basap .proof > figure img{max-height:335px}
+ #basap details .grid{grid-template-columns:1fr 1fr}
+ #basap details img{max-height:200px}
+ #jelly .portrait{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+ #jelly .print-media img,#compare .print-media img,#scenario img,#collaboration img{max-height:425px}
+}
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
 <header class="top"><a class="brand" href="#intro" aria-label="김우중 포트폴리오 처음으로">KIM UJOONG</a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#youtube">유튜브</a><a href="#basap">바삽</a><a href="#production">제작</a><a href="#collaboration">협업</a></nav><a class="contact-link" href="#closing">연락하기 ↗</a></header>
