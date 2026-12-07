@@ -29,6 +29,7 @@ jobs:
           cp -R topfresh _site/topfresh
           cp -R topfresh-youtube _site/topfresh-youtube
           cp -R topfresh-marketing _site/topfresh-marketing
+          cp -R apr-forment _site/apr-forment
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
