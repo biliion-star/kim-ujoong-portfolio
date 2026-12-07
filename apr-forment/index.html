@@ -158,22 +158,25 @@ main>.closing{background:#f0f4f7;color:var(--ink)}
  .hero .stats>div{flex-basis:124px}
 }
 .project-link{display:inline-block;margin-top:12px;font-weight:700;text-underline-offset:4px}
-main>.closing{background:#f4f6f7}
-.closing-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(27px,6vw,88px)}
-.closing-media img{width:100%;max-height:min(67vh,620px);object-fit:contain;background:#d9ded8}
-.closing-copy h2{font-size:clamp(31px,3.8vw,61px);line-height:1.17;margin:13px 0 19px}
-.closing-copy>p{max-width:36ch}
-.closing .email-button{display:flex;width:100%;justify-content:space-between;gap:12px;margin-top:24px;padding:15px 17px}
-.closing-copy .email-address{margin:8px 0 20px;font-size:15px;overflow-wrap:anywhere;user-select:text}
-.closing-copy .top-link{display:inline-block;font-size:14px;text-underline-offset:4px}
+main>.closing{background:#f8fafb;justify-content:center}
+.closing-banner{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(330px,42vw,545px);overflow:hidden;background:#131921}
+.closing-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 53%;z-index:-2}
+.closing-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10151be8 0%,#11171dbb 39%,#11171d00 73%)}
+.closing-banner h2{max-width:none;margin:0;padding:clamp(21px,5vw,72px);font-size:clamp(33px,4.2vw,70px);line-height:1.17;color:#fff}
+.closing-actions{display:grid;justify-items:center;gap:8px;padding:14px 8px 4px;text-align:center}
+.closing .email-button{display:flex;justify-content:space-between;gap:16px;width:min(100%,300px);padding:13px 17px;margin:0;align-self:auto}
+.closing-actions .email-address{margin:0;font-size:14px;overflow-wrap:anywhere;user-select:text}
+.closing-actions .top-link{font-size:14px;text-underline-offset:4px}
 @media screen and (max-width:750px){
- .closing-layout{grid-template-columns:1fr}
- .closing-media img{max-height:335px}
+ .closing-banner{align-items:end;min-height:395px}
+ .closing-banner img{object-position:67% center}
+ .closing-banner::after{background:linear-gradient(0deg,#10151bf2 0%,#11171d9e 34%,#11171d00 73%)}
+ .closing-banner h2{padding:22px 20px;font-size:clamp(27px,7.4vw,41px)}
 }
 @media print{
- .closing-layout{grid-template-columns:1fr 1fr;gap:55px}
- .closing-media img{max-height:490px}
- .closing-copy h2{font-size:46px}
+ .closing-banner{height:475px;min-height:0}
+ .closing-banner h2{font-size:51px;padding:48px}
+ .closing-actions{padding-top:9px}
 }
 
 /* Give analytics captures and creative samples space at their original ratios. */
@@ -296,11 +299,12 @@ main>.closing{background:#f4f6f7}
 <section id="compare" class=""><header class="label">개인 기획·제작 실습 · 약 13초</header><h2>반복되는 고객 문의를 제품 비교 숏폼으로 제작</h2><div class="grid portrait"><div><figure><video controls playsinline preload="none" poster="assets/b82e8d6f9c55cd55d92b.webp" src="assets/8d58810d46f617d03b78.mp4" aria-label="AGE-R 제품 기능 비교 영상"></video><div class="print-media"><img class="" src="assets/b82e8d6f9c55cd55d92b.webp" alt="AGE-R 제품 기능 비교 영상"></div><figcaption>AGE-R 제품 기능 비교 영상</figcaption></figure></div><div><div class="cards"><div><h3>“AGE-R, 뭐가 다를까?”</h3><p>제품 문의에서 기능 차이와 제품 선택에 대한 질문이 반복된다는 점을 확인했습니다.</p></div><div><h3>기획</h3><p>각 제품의 역할을 비교하는 영상으로 구성해, 선택에 필요한 정보를 짧게 전달하고자 했습니다.</p></div><div><h3>담당</h3><p>고객 문의 조사, 메시지 구성, 영상 기획·제작</p></div></div></div></div><footer class="page">10 / 13</footer></section>
 <section id="scenario" class=""><header class="label">현대홈쇼핑 H-Academy 광고 시나리오 실습</header><h2>바삽 샴푸·트리트먼트 영상 시나리오</h2><div class="grid portrait"><div><figure><button type="button" class="zoom" aria-label="첫 질문에 활용한 정수리 모델 이미지 확대"><img class="" src="assets/scenario.webp" alt="첫 질문에 활용한 정수리 모델 이미지"></button><figcaption>첫 질문에 활용한 정수리 모델 이미지</figcaption></figure></div><div><blockquote class="story-hook">트리트먼트로 머리끝은 살렸는데…<br><strong>정수리는요?</strong></blockquote><p>염색·탈색 후 정수리 볼륨이 고민인 25~30세 여성을 대상으로, 첫 질문에서 두피 관리 장면과 두 제품의 역할로 이어지는 시나리오를 기획했습니다.</p><div class="cards"><div><h3>머리끝에서 정수리로</h3><p>윤기 나는 머리끝을 비춘 뒤 정수리로 시선을 이동해 첫 질문을 던집니다.</p></div><div><h3>고민에서 관리로</h3><p>정수리 볼륨에 대한 고민을 보여준 뒤, 샴푸 거품으로 두피를 마사지하는 장면으로 이어갑니다.</p></div><div><h3>샴푸에서 트리트먼트로</h3><p>샴푸와 트리트먼트를 나란히 배치하고, 두피와 머리끝을 각각 관리하는 메시지로 마무리합니다.</p></div></div></div></div><footer class="page">11 / 13</footer></section>
 <section id="collaboration" class=""><header class="label">중국인 인플루언서 협업</header><h2>국내 파트너 섭외와 협업 조건 조율</h2><div class="grid portrait"><div><figure><button type="button" class="zoom" aria-label="중국인 인플루언서와 함께한 협업 현장 확대"><img class="" src="assets/1d7bc5099066a4ef7b96.webp" alt="중국인 인플루언서와 함께한 협업 현장"></button><figcaption>중국인 인플루언서와 함께한 협업 현장</figcaption></figure></div><div><p>중국인 인플루언서의 제안으로 시작한 외국인 환자 유치 프로젝트에서 국내 피부과 의료진 섭외와 조건 협의를 맡았습니다.</p><div class="cards"><div><h3>후보 10명 선별 → 최종 1명과 미팅</h3><p>서울 주요 상권의 피부과 의료진을 Instagram에서 찾고, 협업 의향을 확인했습니다.</p></div><div><h3>본인 역할</h3><p>국내 의료진 섭외, 협업 범위와 수익 배분 조건 협의, 미팅 중 한중 통역 지원</p></div><div><h3>파트너 역할</h3><p>중국어권 SNS 콘텐츠 발행·채널 운영</p></div></div></div></div><footer class="page">12 / 13</footer></section>
-<section id="closing" class="closing"><div class="closing-layout">
-<figure class="closing-media"><img src="assets/basap-close.jpg" alt="구조대원이 길게 늘어나는 바삽 샴푸 제형을 타고 오르는 광고 장면"><figcaption>바삽 샴푸 15초 광고 스틸</figcaption></figure>
-<div class="closing-copy"><h2>포맨트의 향을 보여줄<br>첫 장면을 함께<br>이야기하고 싶습니다.</h2>
-<a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88">김우중에게 이메일 보내기 <span aria-hidden="true">↗</span></a>
-<p class="email-address">hightz01@naver.com</p><a class="top-link" href="#profile">대표 사례 다시 보기</a></div></div><footer class="page">13 / 13</footer></section>
+<section id="closing" class="closing">
+<div class="closing-banner"><img src="assets/fragrance-outro.jpg" alt="" width="1536" height="1024"><h2>한 번 더 보고,<br>한 번 맡아보고 싶게.</h2></div>
+<div class="closing-actions">
+<a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88">인터뷰 제안하기 <span aria-hidden="true">↗</span></a>
+<p class="email-address">hightz01@naver.com</p><a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
+<footer class="page">13 / 13</footer></section>
 </main>
 <dialog id="zoom-dialog" aria-label="이미지 확대"><form method="dialog"><button type="submit">닫기</button></form><img alt=""></dialog>
 <script>const dialog = document.querySelector('#zoom-dialog');
