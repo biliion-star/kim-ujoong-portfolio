@@ -26,6 +26,7 @@ jobs:
           cp -R petfriends _site/petfriends
           cp -R snow _site/snow
           cp -R bat _site/bat
+          cp -R topfresh _site/topfresh
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
