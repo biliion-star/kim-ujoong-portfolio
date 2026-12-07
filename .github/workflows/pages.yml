@@ -28,6 +28,7 @@ jobs:
           cp -R bat _site/bat
           cp -R topfresh _site/topfresh
           cp -R topfresh-youtube _site/topfresh-youtube
+          cp -R topfresh-marketing _site/topfresh-marketing
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
