@@ -27,6 +27,7 @@ jobs:
           cp -R snow _site/snow
           cp -R bat _site/bat
           cp -R topfresh _site/topfresh
+          cp -R topfresh-youtube _site/topfresh-youtube
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
