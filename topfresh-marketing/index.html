@@ -100,6 +100,17 @@ dialog{border:0;border-radius:4px;padding:12px;max-width:min(95vw,1050px);backgr
   body>header,#cases,dialog,video{display:none!important}
   section{min-height:0;height:210mm;padding:12mm 16mm;break-after:page;break-inside:avoid}
   section:last-child{break-after:auto}
+  .hero,.closing{grid-template-columns:1fr 1fr;padding-bottom:12mm}
+  .closing{grid-template-columns:1.45fr .8fr}
+  [data-case] .grid{grid-template-columns:1fr 1fr}
+  [data-case] .grid.portrait,[data-case] .grid.profile{grid-template-columns:1fr 1.6fr}
+  [data-case] .three{grid-template-columns:repeat(3,1fr)}
+  [data-case] .magnesium,.magnesium .decision{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .magnesium .zoom img,.magnesium img{max-height:43mm}
+  #retention .zoom img{max-height:46mm}
+  #magnesium-bundles .zoom img{max-height:39mm}
+  [data-case] .button{width:max-content}
+  [data-case] .page{margin-top:2mm;padding-top:1mm}
   h1,h2,.closing h2{font-size:48pt}
   .visual{min-height:125mm}
   [data-case].divider{min-height:0}
