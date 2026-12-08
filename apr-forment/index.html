@@ -322,7 +322,7 @@ main>.closing{background:#eae8e3;color:#181a1b}
  html[data-closing-visible] .top{
   opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none;
  }
- html:has(#closing:target){scroll-padding-top:0}
+ html:has(#closing:target){scroll-padding-top:0;scroll-behavior:auto}
 }
 @media screen and (max-width:750px){
  main>.closing{min-height:100svh;padding-bottom:63px}
@@ -468,8 +468,14 @@ const closingSection = document.querySelector('#closing');
 if (closingSection) {
   const closingObserver = new IntersectionObserver(([entry]) => {
     document.documentElement.toggleAttribute('data-closing-visible',
-      entry.isIntersecting && document.documentElement.dataset.editing !== 'true');
-  }, { rootMargin: '-18% 0px -72% 0px' });
+      entry.intersectionRatio >= .65 && document.documentElement.dataset.editing !== 'true');
+  }, { threshold: [.65] });
   closingObserver.observe(closingSection);
+  function alignClosingAnchor() {
+    if (location.hash !== '#closing') return;
+    closingSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  window.addEventListener('hashchange', alignClosingAnchor);
+  window.addEventListener('load', alignClosingAnchor, { once: true });
 }
 </script></body></html>
