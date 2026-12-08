@@ -330,10 +330,47 @@ main>.closing{background:#eae8e3;color:#181a1b}
  .closing-banner::after{background:linear-gradient(0deg,#eae8e3 0%,#eae8e3 27%,#eae8e300 52%)}
 }
 .closing .email-button{justify-content:center;text-align:center}
+
+.page-controls{display:none}
+@media screen{
+ html[data-carousel],html[data-carousel] body{overflow:hidden}
+ html[data-carousel] .top{position:fixed;inset:0 0 auto;z-index:5}
+ html[data-carousel] main{
+  display:grid;grid-auto-flow:column;grid-auto-columns:100%;
+  width:100%;height:100dvh;max-width:none;gap:0;margin:0;padding:0;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:none;
+ }
+ html[data-carousel] main::-webkit-scrollbar{display:none}
+ html[data-carousel] main>section{
+  height:100%;width:100%;min-height:0;margin:0;border:0;
+  padding:calc(var(--top-height,76px) + 30px) max(24px,calc((100% - 1140px) / 2)) 64px;
+  overflow-y:auto;overscroll-behavior-y:contain;
+  scroll-snap-align:start;scroll-snap-stop:always;
+ }
+ html[data-carousel] main>.divider{justify-content:safe center}
+ html[data-carousel] main>.hero{padding:var(--top-height,76px) 0 52px}
+ html[data-carousel] .hero-layout{min-height:calc(100dvh - var(--top-height,76px) - 108px)}
+ html[data-carousel] main>.closing{padding:42px clamp(22px,7vw,135px) 72px;justify-content:safe center}
+ html[data-carousel] .page-controls{
+  position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:7;
+  display:grid;grid-template-columns:40px minmax(50px,auto) 40px;align-items:center;
+  gap:6px;padding:4px;border:1px solid #d7dde2;background:#fff;color:#171a1d;
+ }
+ .page-controls button{font-size:22px;border:0;background:#fff;color:#171a1d;height:37px;padding:0}
+ .page-controls button:hover:not(:disabled){background:#e5edf3}
+ .page-controls button:disabled{opacity:.35;cursor:default}
+ .page-position{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+}
+@media screen and (max-width:750px){
+ html[data-carousel] main>section{padding-inline:18px}
+ html[data-carousel] .hero-layout{min-height:0}
+ html[data-carousel] main>.closing{justify-content:safe flex-end;padding-bottom:88px}
+}
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
 <header class="top"><a class="brand" href="#intro" aria-label="김우중 포트폴리오 처음으로">KIM UJOONG</a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#youtube">유튜브</a><a href="#basap">바삽</a><a href="#production">제작</a><a href="#collaboration">협업</a></nav><a class="contact-link" href="#closing">연락하기 ↗</a></header>
-<main><section id="intro" class="hero">
+<main id="portfolio-pages"><section id="intro" class="hero">
 <div class="hero-layout"><div class="hero-copy"><header class="label">에이피알 · 포맨트 온라인 마케팅</header>
 <h1>시선을 멈추게<br> 하는 장면을<br>만듭니다.</h1>
 <p>김우중 · 콘텐츠 기획 및 제작</p>
@@ -374,6 +411,11 @@ main>.closing{background:#eae8e3;color:#181a1b}
 <a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
 <footer class="page">13 / 13</footer></section>
 </main>
+<nav class="page-controls" aria-label="포트폴리오 페이지 이동">
+<button type="button" data-page-change="-1" aria-controls="portfolio-pages" aria-label="이전 페이지">←</button>
+<span class="page-position" aria-live="polite" aria-atomic="true">1 / 13</span>
+<button type="button" data-page-change="1" aria-controls="portfolio-pages" aria-label="다음 페이지">→</button>
+</nav>
 <dialog id="zoom-dialog" aria-label="이미지 확대"><form method="dialog"><button type="submit">닫기</button></form><img alt=""></dialog>
 <script>const dialog = document.querySelector('#zoom-dialog');
 const enlarged = dialog.querySelector('img');
@@ -392,6 +434,7 @@ const sections = document.querySelectorAll('main > section');
 const links = document.querySelectorAll('.top nav a');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const navObserver = new IntersectionObserver(entries => {
+  if (document.documentElement.hasAttribute('data-carousel')) return;
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     const active = '#' + (entry.target.dataset.tocGroup || entry.target.id);
@@ -465,18 +508,115 @@ function number() {
   });
 }
 
-const closingSection = document.querySelector('#closing');
-if (closingSection) {
-  const closingObserver = new IntersectionObserver(([entry]) => {
-    document.documentElement.toggleAttribute('data-closing-visible',
-      entry.intersectionRatio >= .65 && document.documentElement.dataset.editing !== 'true');
-  }, { threshold: [.65] });
-  closingObserver.observe(closingSection);
-  function alignClosingAnchor() {
-    if (location.hash !== '#closing') return;
-    closingSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+const root = document.documentElement;
+const track = document.querySelector('#portfolio-pages');
+const controls = document.querySelector('.page-controls');
+
+if (track && controls && sections.length && root.dataset.editing !== 'true') {
+  root.setAttribute('data-carousel', '');
+  const topBar = document.querySelector('.top');
+  const status = controls.querySelector('.page-position');
+  const previous = controls.querySelector('[data-page-change="-1"]');
+  const next = controls.querySelector('[data-page-change="1"]');
+  let selected = -1;
+  let requested = null;
+  let settleTimer;
+  let mode = 'replaceState';
+  const videos = track.querySelectorAll('video');
+
+  new ResizeObserver(() => {
+    root.style.setProperty('--top-height', topBar.offsetHeight + 'px');
+  }).observe(topBar);
+
+  function updatePage(index, updateAddress = true) {
+    const section = sections[index];
+    if (!section || selected === index) return;
+    selected = index;
+    status.textContent = (index + 1) + ' / ' + sections.length;
+    previous.disabled = index === 0;
+    next.disabled = index === sections.length - 1;
+    root.toggleAttribute('data-closing-visible', section.id === 'closing');
+    const active = '#' + (section.dataset.tocGroup || section.id);
+    links.forEach(link => {
+      if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    videos.forEach(video => {
+      if (!section.contains(video) && !video.paused) video.pause();
+    });
+    if (updateAddress && location.protocol !== 'about:' && location.hash !== '#' + section.id) {
+      history[mode](null, '', '#' + section.id);
+    }
   }
-  window.addEventListener('hashchange', alignClosingAnchor);
-  window.addEventListener('load', alignClosingAnchor, { once: true });
+
+  function nearestPage() {
+    return Math.max(0, Math.min(sections.length - 1,
+      Math.round(track.scrollLeft / track.clientWidth)));
+  }
+
+  function settlePage() {
+    clearTimeout(settleTimer);
+    updatePage(nearestPage());
+    requested = null;
+    mode = 'replaceState';
+  }
+
+  function moveTo(index, historyMode = 'replaceState', instant = false) {
+    if (index < 0 || index >= sections.length) return;
+    requested = index;
+    mode = historyMode;
+    const left = index * track.clientWidth;
+    if (Math.abs(track.scrollLeft - left) < 1) {
+      settlePage();
+      return;
+    }
+    track.scrollTo({left, behavior: instant || reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+
+  function indexForHash(hash) {
+    return Array.from(sections).findIndex(section => '#' + section.id === hash);
+  }
+
+  track.addEventListener('scroll', () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settlePage, 130);
+  }, {passive:true});
+
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-page-change]');
+    if (button) moveTo((requested ?? selected) + Number(button.dataset.pageChange));
+  });
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const index = indexForHash(link.hash);
+    if (index < 0) return;
+    event.preventDefault();
+    moveTo(index, 'pushState');
+  });
+
+  document.addEventListener('keydown', event => {
+    if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.closest('video, input, textarea, select, [contenteditable="true"]')) return;
+    const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    moveTo((requested ?? selected) + delta);
+  });
+
+  function alignHash() {
+    moveTo(Math.max(0, indexForHash(location.hash)), 'replaceState', true);
+  }
+  window.addEventListener('hashchange', alignHash);
+  window.addEventListener('popstate', alignHash);
+  window.addEventListener('resize', () => {
+    track.scrollTo({left: (requested ?? selected) * track.clientWidth, behavior: 'instant'});
+  });
+
+  const initial = Math.max(0, indexForHash(location.hash));
+  track.scrollTo({left: initial * track.clientWidth, behavior: 'instant'});
+  updatePage(initial, false);
 }
 </script></body></html>
