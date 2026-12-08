@@ -280,6 +280,32 @@ main>.closing{position:relative;isolation:isolate;overflow:hidden;background:#10
  .closing-banner h2{font-size:54px}
  .closing>.page{left:52px;right:52px;bottom:21px}
 }
+.closing-banner h2{font-size:clamp(31px,3.9vw,65px)}
+.closing-banner .closing-statement{max-width:31ch;margin:11px 0 0;color:#f0f4f7;font-weight:400;font-size:clamp(15px,1.35vw,20px);line-height:1.5}
+@media screen and (max-width:750px){
+ .closing-banner h2{font-size:clamp(25px,7.3vw,45px)}
+ .closing-banner .closing-statement{margin-top:8px}
+}
+@media print{
+ .closing-banner h2{font-size:52px}
+ .closing-banner .closing-statement{font-size:16px}
+}
+
+/* Fit the portrait official product photograph into a full-bleed closing. */
+main>.closing{background:#eae8e3;color:#181a1b}
+.closing-banner img{inset:0 0 0 auto;width:58%;object-position:center 59%}
+.closing-banner::after{background:linear-gradient(90deg,#eae8e3 0%,#eae8e3 39%,#eae8e300 59%)}
+.closing-banner h2{position:relative;color:#171a1d;width:57%;font-size:clamp(28px,3.85vw,64px)}
+.closing-banner .closing-statement{position:relative;color:#303539}
+.closing .email-button{background:#171a1d;color:#fff}
+.closing-actions .email-address,.closing-actions .top-link,.closing>.page{color:#25282a}
+.closing>.page{border-color:#26282a55}
+@media screen and (max-width:750px){
+ .closing-banner img{width:100%;height:76%;object-position:center 68%}
+ .closing-banner::after{background:linear-gradient(0deg,#eae8e3 0%,#eae8e3 27%,#eae8e300 52%)}
+ .closing-banner h2{width:auto;font-size:clamp(25px,7.1vw,41px)}
+}
+@media print{.closing-banner h2{font-size:50px}}
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
 <header class="top"><a class="brand" href="#intro" aria-label="김우중 포트폴리오 처음으로">KIM UJOONG</a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#youtube">유튜브</a><a href="#basap">바삽</a><a href="#production">제작</a><a href="#collaboration">협업</a></nav><a class="contact-link" href="#closing">연락하기 ↗</a></header>
@@ -318,7 +344,7 @@ main>.closing{position:relative;isolation:isolate;overflow:hidden;background:#10
 <section id="scenario" class=""><header class="label">현대홈쇼핑 H-Academy 광고 시나리오 실습</header><h2>바삽 샴푸·트리트먼트 영상 시나리오</h2><div class="grid portrait"><div><figure><button type="button" class="zoom" aria-label="첫 질문에 활용한 정수리 모델 이미지 확대"><img class="" src="assets/scenario.webp" alt="첫 질문에 활용한 정수리 모델 이미지"></button><figcaption>첫 질문에 활용한 정수리 모델 이미지</figcaption></figure></div><div><blockquote class="story-hook">트리트먼트로 머리끝은 살렸는데…<br><strong>정수리는요?</strong></blockquote><p>염색·탈색 후 정수리 볼륨이 고민인 25~30세 여성을 대상으로, 첫 질문에서 두피 관리 장면과 두 제품의 역할로 이어지는 시나리오를 기획했습니다.</p><div class="cards"><div><h3>머리끝에서 정수리로</h3><p>윤기 나는 머리끝을 비춘 뒤 정수리로 시선을 이동해 첫 질문을 던집니다.</p></div><div><h3>고민에서 관리로</h3><p>정수리 볼륨에 대한 고민을 보여준 뒤, 샴푸 거품으로 두피를 마사지하는 장면으로 이어갑니다.</p></div><div><h3>샴푸에서 트리트먼트로</h3><p>샴푸와 트리트먼트를 나란히 배치하고, 두피와 머리끝을 각각 관리하는 메시지로 마무리합니다.</p></div></div></div></div><footer class="page">11 / 13</footer></section>
 <section id="collaboration" class=""><header class="label">중국인 인플루언서 협업</header><h2>국내 파트너 섭외와 협업 조건 조율</h2><div class="grid portrait"><div><figure><button type="button" class="zoom" aria-label="중국인 인플루언서와 함께한 협업 현장 확대"><img class="" src="assets/1d7bc5099066a4ef7b96.webp" alt="중국인 인플루언서와 함께한 협업 현장"></button><figcaption>중국인 인플루언서와 함께한 협업 현장</figcaption></figure></div><div><p>중국인 인플루언서의 제안으로 시작한 외국인 환자 유치 프로젝트에서 국내 피부과 의료진 섭외와 조건 협의를 맡았습니다.</p><div class="cards"><div><h3>후보 10명 선별 → 최종 1명과 미팅</h3><p>서울 주요 상권의 피부과 의료진을 Instagram에서 찾고, 협업 의향을 확인했습니다.</p></div><div><h3>본인 역할</h3><p>국내 의료진 섭외, 협업 범위와 수익 배분 조건 협의, 미팅 중 한중 통역 지원</p></div><div><h3>파트너 역할</h3><p>중국어권 SNS 콘텐츠 발행·채널 운영</p></div></div></div></div><footer class="page">12 / 13</footer></section>
 <section id="closing" class="closing">
-<div class="closing-banner"><img src="assets/fragrance-outro.jpg" alt="" width="1536" height="1024"><h2>한 번 더 보고,<br>한 번 맡아보고 싶게.</h2></div>
+<div class="closing-banner"><img src="assets/forment-cotton-hug.jpg" alt="포맨트 시그니처 퍼퓸 코튼허그" width="720" height="907"><h2>향이 궁금해지는 데는,<br>15초면 충분하니까.</h2><p class="closing-statement">영상을 본 사람이 포맨트의 향을 직접 맡아보고 싶게 만들겠습니다.</p></div>
 <div class="closing-actions">
 <a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88">인터뷰 제안하기 <span aria-hidden="true">↗</span></a>
 <p class="email-address">hightz01@naver.com</p><a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
