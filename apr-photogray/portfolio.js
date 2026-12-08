@@ -139,12 +139,48 @@
   };
   const mix = (from, to, amount) => from + (to - from) * amount;
   const px = value => value.toFixed(2) + 'px';
+  const shutterPoint = .92;
+  const flashDelay = 120;
+  const flashRise = 45;
   let scheduled = false;
   let previous = -1;
   let armed = true;
   let exposure;
   let flare;
+  let releaseShutter;
   let holdFraction = 0;
+
+  function releaseCamera() {
+    clearTimeout(releaseShutter);
+    stage.classList.remove('is-shooting');
+  }
+
+  function resetFlash() {
+    releaseCamera();
+    exposure?.cancel();
+    flare?.cancel();
+  }
+
+  function fireShutter() {
+    resetFlash();
+    stage.classList.add('is-shooting');
+    flare = lens?.animate([
+      { opacity:0, scale:.5, offset:0 },
+      { opacity:1, scale:1, offset:.22 },
+      { opacity:.85, scale:1.13, offset:.52 },
+      { opacity:0, scale:1.43, offset:1 },
+    ], { duration:280, easing:'linear' });
+    exposure = flash.animate([
+      { opacity:0, offset:0 },
+      { opacity:1, offset:flashRise / 780 },
+      { opacity:1, offset:.12 },
+      { opacity:.42, offset:.43 },
+      { opacity:.12, offset:.71 },
+      { opacity:0, offset:1 },
+    ], { delay:flashDelay, duration:780, easing:'linear' });
+    // Release the shot at peak exposure, while the screen is entirely white.
+    releaseShutter = setTimeout(releaseCamera, flashDelay + flashRise + 10);
+  }
 
   function render() {
     scheduled = false;
@@ -158,31 +194,15 @@
     const heldDistance = Math.min(holdLength, Math.max(0, distance - travel * .86));
     const progress = clamp((distance - heldDistance) / travel);
 
-    if (progress < .68) {
+    if (progress < .68 && !armed) {
       armed = true;
-      exposure?.cancel();
-      flare?.cancel();
+      resetFlash();
     }
-    // Fire before the sticky shot turns fully white. The white frame then
-    // continues in normal scroll flow even after the timed flash has faded.
-    if (armed && progress >= .92) {
+    // Accept a fast swipe into the white interlude, while skipping direct
+    // jumps to the profile or later cases.
+    if (armed && progress >= shutterPoint) {
       armed = false;
-      if (previous >= .50 && rect.bottom > height * .25 && flash.animate) {
-        flare = lens?.animate([
-          { opacity:0, scale:.5, offset:0 },
-          { opacity:1, scale:1, offset:.24 },
-          { opacity:.45, scale:1.22, offset:.61 },
-          { opacity:0, scale:1.4, offset:1 },
-        ], { duration:145, easing:'linear' });
-        exposure = flash.animate([
-          { opacity:0, offset:0 },
-          { opacity:.88, offset:.06 },
-          { opacity:.84, offset:.16 },
-          { opacity:.42, offset:.43 },
-          { opacity:.12, offset:.71 },
-          { opacity:0, offset:1 },
-        ], { delay:45, duration:780, easing:'linear' });
-      }
+      if (previous >= 0 && rect.bottom > -height * .5 && flash.animate) fireShutter();
     }
     if (progress === previous && progress !== 0) return;
 
@@ -224,7 +244,7 @@
       'booth-shade': (ease(progress, .25, .50) * (1 - booth)).toFixed(3),
       'interior-scale': (1 + booth * (narrow ? .24 : .35)).toFixed(3),
       'monitor-power': ease(progress, .77, .83).toFixed(3),
-      'whiteout': ease(progress, .945, .985).toFixed(3),
+      'whiteout': progress >= shutterPoint ? '1' : '0',
     };
     for (const [key, value] of Object.entries(frame)) {
       stage.style.setProperty('--' + key, value);
@@ -242,8 +262,7 @@
   function applyPreference() {
     intro.classList.toggle('intro-motion', !motion.matches);
     if (motion.matches) {
-      exposure?.cancel();
-      flare?.cancel();
+      resetFlash();
       stage.removeAttribute('style');
       previous = 0;
       armed = true;
@@ -263,10 +282,7 @@
   addEventListener('resize', refreshGeometry);
   entrance.addEventListener('load', refreshGeometry, { once:true });
   motion.addEventListener('change', applyPreference);
-  addEventListener('beforeprint', () => {
-    exposure?.cancel();
-    flare?.cancel();
-  });
+  addEventListener('beforeprint', resetFlash);
 })();
 
 (() => {

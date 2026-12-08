@@ -506,6 +506,12 @@ dialog button {display:block;margin:0 0 8px auto;cursor:pointer;border:0;backgro
     height:118svh;
     background:#fff;
   }
+  .intro-motion .hero-stage.is-shooting {
+    position:fixed;
+    inset:0 0 auto;
+    z-index:35;
+    pointer-events:none;
+  }
   .intro-motion .booth-whiteout {
     position:absolute;
     display:block;
@@ -515,6 +521,7 @@ dialog button {display:block;margin:0 0 8px auto;cursor:pointer;border:0;backgro
     opacity:var(--whiteout,0);
     background:#fff;
   }
+  .intro-motion .hero-stage.is-shooting .booth-whiteout {opacity:0}
   .intro-motion .hero-stage::before {opacity:var(--intro-copy,1)}
   .intro-motion .studio-image {
     transform:translate3d(var(--photo-x,0px),var(--photo-y,0px),0) scale(var(--photo-scale,1));
@@ -575,7 +582,7 @@ dialog button {display:block;margin:0 0 8px auto;cursor:pointer;border:0;backgro
     margin:0;
     transform:translate(-50%,-50%);
     opacity:0;
-    background:radial-gradient(circle,#fff 0 7%,#f6fbff 10%,#dae8ffd9 16%,#e8f1ff4d 35%,transparent 69%);
+    background:radial-gradient(circle,#fff 0 11%,#f6fbf5 16%,#dae8ffd9 26%,#e8f6ff46 45%,transparent 72%);
     mix-blend-mode:screen;
     pointer-events:none;
   }
