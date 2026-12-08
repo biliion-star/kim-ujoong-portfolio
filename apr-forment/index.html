@@ -338,7 +338,7 @@ main>.closing{background:#eae8e3;color:#181a1b}
  html[data-carousel] main{
   display:grid;grid-auto-flow:column;grid-auto-columns:100%;
   width:100%;height:100dvh;max-width:none;gap:0;margin:0;padding:0;
-  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  overflow-x:auto;overflow-y:hidden;
   overscroll-behavior-x:contain;scrollbar-width:none;
  }
  html[data-carousel] main::-webkit-scrollbar{display:none}
@@ -346,21 +346,27 @@ main>.closing{background:#eae8e3;color:#181a1b}
   height:100%;width:100%;min-height:0;margin:0;border:0;
   padding:calc(var(--top-height,76px) + 30px) max(24px,calc((100% - 1140px) / 2)) 64px;
   overflow-y:auto;overscroll-behavior-y:contain;
-  scroll-snap-align:start;scroll-snap-stop:always;
  }
  html[data-carousel] main>.divider{justify-content:safe center}
  html[data-carousel] main>.hero{padding:var(--top-height,76px) 0 52px}
  html[data-carousel] .hero-layout{min-height:calc(100dvh - var(--top-height,76px) - 108px)}
  html[data-carousel] main>.closing{padding:42px clamp(22px,7vw,135px) 72px;justify-content:safe center}
  html[data-carousel] .page-controls{
-  position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:7;
-  display:grid;grid-template-columns:40px minmax(50px,auto) 40px;align-items:center;
-  gap:6px;padding:4px;border:1px solid #d7dde2;background:#fff;color:#171a1d;
+  position:fixed;right:clamp(10px,2.1vw,30px);bottom:max(9px,env(safe-area-inset-bottom));z-index:7;
+  display:flex;align-items:center;gap:2px;
  }
- .page-controls button{font-size:22px;border:0;background:#fff;color:#171a1d;height:37px;padding:0}
- .page-controls button:hover:not(:disabled){background:#e5edf3}
- .page-controls button:disabled{opacity:.35;cursor:default}
- .page-position{text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+ .page-controls button{
+  width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;
+  color:#181b1e;font-size:19px;line-height:1;text-align:center;
+ }
+ .page-controls button:hover:not(:disabled){background:#d9e1e68c}
+ .page-controls button:disabled{opacity:.25;cursor:default}
+ .page-position{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+ }
+ html[data-carousel] main>section>.page{display:none}
+ html[data-carousel][data-closing-visible] .page-controls button{background:#f9f8f2b5}
 }
 @media screen and (max-width:750px){
  html[data-carousel] main>section{padding-inline:18px}
@@ -563,6 +569,8 @@ if (track && controls && sections.length && root.dataset.editing !== 'true') {
 
   function moveTo(index, historyMode = 'replaceState', instant = false) {
     if (index < 0 || index >= sections.length) return;
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
     requested = index;
     mode = historyMode;
     const left = index * track.clientWidth;
@@ -581,6 +589,50 @@ if (track && controls && sections.length && root.dataset.editing !== 'true') {
     clearTimeout(settleTimer);
     settleTimer = setTimeout(settlePage, 130);
   }, {passive:true});
+
+  let wheelFrame = 0;
+  let wheelTarget = 0;
+  let lastFrameTime = 0;
+
+  function animateWheel(time) {
+    const elapsed = lastFrameTime ? Math.min(40, time - lastFrameTime) : 16;
+    const remaining = wheelTarget - track.scrollLeft;
+    if (Math.abs(remaining) < 1) {
+      track.scrollLeft = wheelTarget;
+      wheelFrame = 0;
+      return;
+    }
+    const step = remaining * (1 - Math.exp(-elapsed / 80));
+    track.scrollLeft += Math.sign(step) * Math.max(1, Math.abs(step));
+    lastFrameTime = time;
+    wheelFrame = requestAnimationFrame(animateWheel);
+  }
+
+  window.addEventListener('wheel', event => {
+    if (dialog.open || event.ctrlKey || event.metaKey || event.shiftKey ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const section = sections[nearestPage()];
+    if (!section) return;
+    const withinOnePage = Math.abs(track.scrollLeft - nearestPage() * track.clientWidth) < 14;
+    const canReadMore = event.deltaY > 0
+      ? section.scrollHeight - section.clientHeight - section.scrollTop > 2
+      : section.scrollTop > 2;
+    if (!wheelFrame && withinOnePage && section.contains(event.target) && canReadMore) return;
+
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+    const end = track.scrollWidth - track.clientWidth;
+    wheelTarget = Math.max(0, Math.min(end,
+      (wheelFrame ? wheelTarget : track.scrollLeft) + event.deltaY * unit * 1.4));
+    if (reducedMotion.matches) {
+      track.scrollLeft = wheelTarget;
+    } else if (!wheelFrame) {
+      requested = null;
+      mode = 'replaceState';
+      lastFrameTime = 0;
+      wheelFrame = requestAnimationFrame(animateWheel);
+    }
+  }, {passive:false});
 
   controls.addEventListener('click', event => {
     const button = event.target.closest('[data-page-change]');
