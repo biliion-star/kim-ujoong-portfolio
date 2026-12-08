@@ -331,47 +331,77 @@ main>.closing{background:#eae8e3;color:#181a1b}
 }
 .closing .email-button{justify-content:center;text-align:center}
 
-.page-controls{display:none}
+/* The storefront-style preview is the only horizontal surface. */
+.cover-gallery{min-width:0}
+.cover-track{display:grid;grid-auto-columns:100%;grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cover-track::-webkit-scrollbar{display:none}
+.cover-slide{min-width:0;scroll-snap-align:start;overflow:hidden}
+.cover-slide a{position:relative;display:block;text-decoration:none;min-width:0}
+.cover-slide img{width:100%;aspect-ratio:1.07;max-height:none;object-fit:cover}
+.cover-slide .cover-caption{position:absolute;bottom:16px;right:16px;display:flex;gap:14px;align-items:center;padding:8px 11px;margin:0;color:#171a1d;background:#fafaf9;font-size:13px}
+.cover-slide-data img{object-fit:contain;background:#f2f3f2}
+.cover-slide-video img{object-fit:contain;background:#e5cfd3}
+.cover-navigation{display:none}
+.cover-gallery[data-cover-ready] .cover-navigation{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:8px 0 0}
+.cover-navigation button{width:37px;height:37px;padding:0;border:1px solid #c6cfd2;background:transparent;color:#171a1d;font-size:19px;line-height:1}
+.cover-navigation button:disabled{opacity:.35;cursor:default}
+.cover-navigation button:hover:not(:disabled){background:#fff}
+.cover-indicators{display:flex;gap:4px}
+.cover-indicators i{width:11px;height:2px;background:#aebbbf}
+.cover-indicators .is-current{background:#171a1d}
+
 @media screen{
- html[data-carousel],html[data-carousel] body{overflow:hidden}
- html[data-carousel] .top{position:fixed;inset:0 0 auto;z-index:5}
- html[data-carousel] main{
-  display:grid;grid-auto-flow:column;grid-auto-columns:100%;
-  width:100%;height:100dvh;max-width:none;gap:0;margin:0;padding:0;
-  overflow-x:auto;overflow-y:hidden;
-  overscroll-behavior-x:contain;scrollbar-width:none;
- }
- html[data-carousel] main::-webkit-scrollbar{display:none}
- html[data-carousel] main>section{
-  height:100%;width:100%;min-height:0;margin:0;border:0;
-  padding:calc(var(--top-height,76px) + 30px) max(24px,calc((100% - 1140px) / 2)) 64px;
-  overflow-y:auto;overscroll-behavior-y:contain;
- }
- html[data-carousel] main>.divider{justify-content:safe center}
- html[data-carousel] main>.hero{padding:var(--top-height,76px) 0 52px}
- html[data-carousel] .hero-layout{min-height:calc(100dvh - var(--top-height,76px) - 108px)}
- html[data-carousel] main>.closing{padding:42px clamp(22px,7vw,135px) 72px;justify-content:safe center}
- html[data-carousel] .page-controls{
-  position:fixed;right:clamp(10px,2.1vw,30px);bottom:max(9px,env(safe-area-inset-bottom));z-index:7;
-  display:flex;align-items:center;gap:2px;
- }
- .page-controls button{
-  width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;
-  color:#181b1e;font-size:19px;line-height:1;text-align:center;
- }
- .page-controls button:hover:not(:disabled){background:#d9e1e68c}
- .page-controls button:disabled{opacity:.25;cursor:default}
- .page-position{
-  position:absolute;width:1px;height:1px;overflow:hidden;
-  clip-path:inset(50%);white-space:nowrap;
- }
- html[data-carousel] main>section>.page{display:none}
- html[data-carousel][data-closing-visible] .page-controls button{background:#f9f8f2b5}
+ :root{--paper:#f7f7f4;--line:#e1e3de;--muted:#515856}
+ body{background:#fdfdfb}
+ .top{min-height:65px;padding-block:11px;background:#fdfdfbf5;border-color:#e2e4df}
+ .top .brand{font-size:clamp(18px,2.2vw,28px);letter-spacing:-.045em}
+ main{max-width:1258px;padding:21px 24px 0;gap:0}
+ main>section{border:0;border-bottom:1px solid var(--line);background:transparent;padding:clamp(29px,5vw,67px) clamp(0px,2vw,26px);gap:10px}
+ main>section:not(.hero):not(.closing)>.label{font-size:13px}
+ main>section:not(.hero):not(.closing)>.page{display:none}
+ main>section:not(.hero):not(.closing) h2{margin:3px 0 13px}
+ main>.hero{margin:0 0 14px;background:#e7eff1;padding:clamp(18px,3.1vw,43px);border:0}
+ .hero-layout{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(22px,4.2vw,60px);min-height:0;align-items:center}
+ .hero-copy{padding:clamp(4px,2vw,27px) 0}
+ .hero h1{font-size:clamp(35px,4.12vw,65px);line-height:1.09;letter-spacing:-.056em;margin:14px 0 16px}
+ .hero p{font-size:17px}
+ .hero .stats{max-width:340px;margin:23px 0 17px}
+ .hero .stats strong{font-size:clamp(30px,4vw,46px)}
+ .hero .page{display:none}
+ #profile .case-gallery{gap:12px;margin-top:16px}
+ .case-gallery a{background:transparent;border-top:1px solid #dcdfda;text-align:left;padding:12px 0 0}
+ .case-gallery img{background:#f0f1ee;height:clamp(120px,15vw,200px);margin-bottom:4px;mix-blend-mode:normal}
+ main>.divider{background:transparent;min-height:0;padding-block:clamp(36px,5.4vw,76px)}
+ .divider h2{font-size:clamp(31px,4.8vw,60px)}
+ .divider>.button{margin-top:4px}
+ main>.closing{padding-block:clamp(65px,9vw,125px);border:0}
+ main>.closing>.page{display:none}
 }
 @media screen and (max-width:750px){
- html[data-carousel] main>section{padding-inline:18px}
- html[data-carousel] .hero-layout{min-height:0}
- html[data-carousel] main>.closing{justify-content:safe flex-end;padding-bottom:88px}
+ main{padding-inline:15px;padding-top:12px}
+ main>section{padding-inline:5px}
+ main>.hero{padding:20px}
+ .hero-layout{grid-template-columns:1fr;gap:18px}
+ .hero h1{font-size:clamp(39px,9vw,57px)}
+ .hero .stats{margin:16px 0 12px}
+ .cover-slide img{aspect-ratio:1.18}
+ .cover-slide .cover-caption{bottom:8px;right:8px;padding:6px 8px}
+ .cover-gallery[data-cover-ready] .cover-navigation{padding-top:6px}
+ .case-gallery a{padding:8px 0;gap:2px 12px}
+ .case-gallery img{height:70px;margin:0}
+ main>.closing{padding-block:48px 70px}
+}
+@media print{
+ .cover-track{display:block;overflow:visible}
+ .cover-slide:not(:first-child),.cover-gallery[data-cover-ready] .cover-navigation{display:none}
+ .cover-slide img{height:430px;max-height:430px;aspect-ratio:auto;object-fit:cover}
+}
+
+@media screen{
+ html[data-editing="true"] main>section>.page{display:block}
+}
+@media screen and (max-width:750px){
+ .hero h1 br:first-of-type{display:initial}
 }
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
@@ -380,9 +410,19 @@ main>.closing{background:#eae8e3;color:#181a1b}
 <div class="hero-layout"><div class="hero-copy"><header class="label">에이피알 · 포맨트 온라인 마케팅</header>
 <h1>시선을 멈추게<br> 하는 장면을<br>만듭니다.</h1>
 <p>김우중 · 콘텐츠 기획 및 제작</p>
-<div class="stats"><div><strong data-count="105192" data-unit="명">105,192명</strong><span>개인 유튜브 채널 구독자</span><span class="hero-role">기획·제작·운영 전 과정 단독</span></div></div>
+<div class="stats"><div><strong>105,192명</strong><span>개인 유튜브 채널 구독자</span><span class="hero-role">기획·제작·운영 전 과정 단독</span></div></div>
 <a class="button" href="#youtube-case">유튜브 사례 보기 <span aria-hidden="true">↘</span></a></div>
-<figure class="hero-media"><img src="assets/basap-frame.jpg" alt="샴푸 제형을 타고 오르는 구조대원들이 등장하는 바삽 광고 장면"><figcaption>바삽 샴푸 15초 광고 제작</figcaption></figure></div>
+<div class="cover-gallery" aria-label="대표 사례 미리보기">
+<div class="cover-track" id="cover-track">
+<figure class="cover-slide cover-slide-product"><a href="#basap" aria-label="바삽 샴푸 15초 광고 사례 보기"><img src="assets/basap-frame.jpg" alt="샴푸 제형을 타고 오르는 구조대원"><span class="cover-caption">바삽 샴푸 15초 광고 <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="cover-slide cover-slide-data"><a href="#youtube-case"><img src="assets/f1386ccb7f0eed5bafeb.webp" alt="대표 영상의 조회수 추이"><span class="cover-caption">유튜브 채널 단독 운영 <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="cover-slide cover-slide-video"><a href="#jelly"><img src="assets/8aabde06c375fccab2cc.webp" alt="리뷰에서 착안한 젤리 숏폼 광고 장면"><span class="cover-caption">리뷰 기반 숏폼 제작 <span aria-hidden="true">↗</span></span></a></figure>
+</div>
+<div class="cover-navigation" aria-label="미리보기 이동">
+<button type="button" data-cover-move="-1" aria-label="이전 미리보기" aria-controls="cover-track">←</button>
+<span aria-hidden="true" class="cover-indicators"><i></i><i></i><i></i></span>
+<button type="button" data-cover-move="1" aria-label="다음 미리보기" aria-controls="cover-track">→</button>
+</div></div></div>
 <footer class="page">01 / 13</footer></section>
 <section id="profile" class=""><header class="label">프로필 및 목차</header><h2>김우중의 이력</h2><div class="grid profile"><div><figure><button type="button" class="zoom" aria-label="김우중 프로필 사진 확대"><img class="" src="assets/profile-kuj.webp" alt="김우중 프로필 사진"></button><figcaption>김우중 프로필 사진</figcaption></figure></div><div><p>10만 구독자를 모아본 콘텐츠 기획·운영자입니다. 사람들이 반응한 이유를 찾아 다음 콘텐츠에 반영했습니다.</p><nav class="toc" aria-label="목차"><a href="#youtube">유튜브 채널 운영 <span>03–06</span></a><a href="#basap">바삽 샴푸 광고 제작 <span>07</span></a><a href="#production">콘텐츠 기획·제작 <span>08–11</span></a><a href="#collaboration">파트너 섭외·협업 <span>12</span></a></nav><p>중앙대학교 동물생명공학 전공 · HSK 6급</p><p>YouTube Studio · 스니핏 · Premiere Pro · CapCut · Photoshop · Figma · Google Flow · Higgsfield</p></div></div><nav class="case-gallery" aria-label="대표 사례 바로가기">
 <a href="#youtube-case"><img src="assets/f1386ccb7f0eed5bafeb.webp" alt=""><strong>유튜브 채널 운영</strong><span>구독자 105,192명 · 대표 영상 168.4만 회</span></a>
@@ -417,11 +457,7 @@ main>.closing{background:#eae8e3;color:#181a1b}
 <a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
 <footer class="page">13 / 13</footer></section>
 </main>
-<nav class="page-controls" aria-label="포트폴리오 페이지 이동">
-<button type="button" data-page-change="-1" aria-controls="portfolio-pages" aria-label="이전 페이지">←</button>
-<span class="page-position" aria-live="polite" aria-atomic="true">1 / 13</span>
-<button type="button" data-page-change="1" aria-controls="portfolio-pages" aria-label="다음 페이지">→</button>
-</nav>
+
 <dialog id="zoom-dialog" aria-label="이미지 확대"><form method="dialog"><button type="submit">닫기</button></form><img alt=""></dialog>
 <script>const dialog = document.querySelector('#zoom-dialog');
 const enlarged = dialog.querySelector('img');
@@ -440,7 +476,6 @@ const sections = document.querySelectorAll('main > section');
 const links = document.querySelectorAll('.top nav a');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const navObserver = new IntersectionObserver(entries => {
-  if (document.documentElement.hasAttribute('data-carousel')) return;
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     const active = '#' + (entry.target.dataset.tocGroup || entry.target.id);
@@ -462,7 +497,7 @@ const contentObserver = new IntersectionObserver(entries => {
       {duration:530, easing:'ease-out'});
   }
 }, {threshold:.1});
-sections.forEach(section => section.querySelectorAll('h1,h2,.hero-media,.contact,.case-layout,.grid').forEach(element => contentObserver.observe(element)));
+sections.forEach(section => section.querySelectorAll('h2,.case-layout,.grid').forEach(element => contentObserver.observe(element)));
 
 const formatter = new Intl.NumberFormat('ko-KR');
 const countObserver = new IntersectionObserver(entries => {
@@ -515,160 +550,51 @@ function number() {
 }
 
 const root = document.documentElement;
-const track = document.querySelector('#portfolio-pages');
-const controls = document.querySelector('.page-controls');
+const closing = document.querySelector('#closing');
+if (closing && root.dataset.editing !== 'true') {
+  const observer = new IntersectionObserver(([entry]) => {
+    root.toggleAttribute('data-closing-visible', entry.intersectionRatio >= .62);
+  }, {threshold: [.62]});
+  observer.observe(closing);
 
-if (track && controls && sections.length && root.dataset.editing !== 'true') {
-  root.setAttribute('data-carousel', '');
-  const topBar = document.querySelector('.top');
-  const status = controls.querySelector('.page-position');
-  const previous = controls.querySelector('[data-page-change="-1"]');
-  const next = controls.querySelector('[data-page-change="1"]');
-  let selected = -1;
-  let requested = null;
-  let settleTimer;
-  let mode = 'replaceState';
-  const videos = track.querySelectorAll('video');
+  function alignClosing() {
+    if (location.hash === '#closing') closing.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  window.addEventListener('hashchange', alignClosing);
+  window.addEventListener('load', alignClosing, {once:true});
+}
 
-  new ResizeObserver(() => {
-    root.style.setProperty('--top-height', topBar.offsetHeight + 'px');
-  }).observe(topBar);
+const preview = document.querySelector('.cover-gallery');
+if (preview && root.dataset.editing !== 'true') {
+  const track = preview.querySelector('.cover-track');
+  const previous = preview.querySelector('[data-cover-move="-1"]');
+  const next = preview.querySelector('[data-cover-move="1"]');
+  const indicators = preview.querySelectorAll('.cover-indicators i');
+  const frames = track.querySelectorAll('.cover-slide');
+  const activeFrame = () => Math.round(track.scrollLeft / track.clientWidth);
 
-  function updatePage(index, updateAddress = true) {
-    const section = sections[index];
-    if (!section || selected === index) return;
-    selected = index;
-    status.textContent = (index + 1) + ' / ' + sections.length;
+  function syncPreview() {
+    const index = activeFrame();
     previous.disabled = index === 0;
-    next.disabled = index === sections.length - 1;
-    root.toggleAttribute('data-closing-visible', section.id === 'closing');
-    const active = '#' + (section.dataset.tocGroup || section.id);
-    links.forEach(link => {
-      if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    videos.forEach(video => {
-      if (!section.contains(video) && !video.paused) video.pause();
-    });
-    if (updateAddress && location.protocol !== 'about:' && location.hash !== '#' + section.id) {
-      history[mode](null, '', '#' + section.id);
-    }
+    next.disabled = index >= frames.length - 1;
+    indicators.forEach((indicator, i) => indicator.classList.toggle('is-current', i === index));
   }
 
-  function nearestPage() {
-    return Math.max(0, Math.min(sections.length - 1,
-      Math.round(track.scrollLeft / track.clientWidth)));
+  function movePreview(direction) {
+    const index = Math.max(0, Math.min(frames.length - 1, activeFrame() + direction));
+    track.scrollTo({left: index * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
 
-  function settlePage() {
-    clearTimeout(settleTimer);
-    updatePage(nearestPage());
-    requested = null;
-    mode = 'replaceState';
-  }
-
-  function moveTo(index, historyMode = 'replaceState', instant = false) {
-    if (index < 0 || index >= sections.length) return;
-    cancelAnimationFrame(wheelFrame);
-    wheelFrame = 0;
-    requested = index;
-    mode = historyMode;
-    const left = index * track.clientWidth;
-    if (Math.abs(track.scrollLeft - left) < 1) {
-      settlePage();
-      return;
-    }
-    track.scrollTo({left, behavior: instant || reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-
-  function indexForHash(hash) {
-    return Array.from(sections).findIndex(section => '#' + section.id === hash);
-  }
-
-  track.addEventListener('scroll', () => {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(settlePage, 130);
-  }, {passive:true});
-
-  let wheelFrame = 0;
-  let wheelTarget = 0;
-  let lastFrameTime = 0;
-
-  function animateWheel(time) {
-    const elapsed = lastFrameTime ? Math.min(40, time - lastFrameTime) : 16;
-    const remaining = wheelTarget - track.scrollLeft;
-    if (Math.abs(remaining) < 1) {
-      track.scrollLeft = wheelTarget;
-      wheelFrame = 0;
-      return;
-    }
-    const step = remaining * (1 - Math.exp(-elapsed / 80));
-    track.scrollLeft += Math.sign(step) * Math.max(1, Math.abs(step));
-    lastFrameTime = time;
-    wheelFrame = requestAnimationFrame(animateWheel);
-  }
-
-  window.addEventListener('wheel', event => {
-    if (dialog.open || event.ctrlKey || event.metaKey || event.shiftKey ||
-        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-    const section = sections[nearestPage()];
-    if (!section) return;
-    const withinOnePage = Math.abs(track.scrollLeft - nearestPage() * track.clientWidth) < 14;
-    const canReadMore = event.deltaY > 0
-      ? section.scrollHeight - section.clientHeight - section.scrollTop > 2
-      : section.scrollTop > 2;
-    if (!wheelFrame && withinOnePage && section.contains(event.target) && canReadMore) return;
-
+  preview.setAttribute('data-cover-ready', '');
+  previous.addEventListener('click', () => movePreview(-1));
+  next.addEventListener('click', () => movePreview(1));
+  preview.addEventListener('keydown', event => {
+    const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
+    if (!direction) return;
     event.preventDefault();
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
-    const end = track.scrollWidth - track.clientWidth;
-    wheelTarget = Math.max(0, Math.min(end,
-      (wheelFrame ? wheelTarget : track.scrollLeft) + event.deltaY * unit * 1.4));
-    if (reducedMotion.matches) {
-      track.scrollLeft = wheelTarget;
-    } else if (!wheelFrame) {
-      requested = null;
-      mode = 'replaceState';
-      lastFrameTime = 0;
-      wheelFrame = requestAnimationFrame(animateWheel);
-    }
-  }, {passive:false});
-
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('[data-page-change]');
-    if (button) moveTo((requested ?? selected) + Number(button.dataset.pageChange));
+    movePreview(direction);
   });
-
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    const index = indexForHash(link.hash);
-    if (index < 0) return;
-    event.preventDefault();
-    moveTo(index, 'pushState');
-  });
-
-  document.addEventListener('keydown', event => {
-    if (dialog.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-        event.target.closest('video, input, textarea, select, [contenteditable="true"]')) return;
-    const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-    if (!delta) return;
-    event.preventDefault();
-    moveTo((requested ?? selected) + delta);
-  });
-
-  function alignHash() {
-    moveTo(Math.max(0, indexForHash(location.hash)), 'replaceState', true);
-  }
-  window.addEventListener('hashchange', alignHash);
-  window.addEventListener('popstate', alignHash);
-  window.addEventListener('resize', () => {
-    track.scrollTo({left: (requested ?? selected) * track.clientWidth, behavior: 'instant'});
-  });
-
-  const initial = Math.max(0, indexForHash(location.hash));
-  track.scrollTo({left: initial * track.clientWidth, behavior: 'instant'});
-  updatePage(initial, false);
+  track.addEventListener('scroll', syncPreview, {passive:true});
+  syncPreview();
 }
 </script></body></html>
