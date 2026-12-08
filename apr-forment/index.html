@@ -306,6 +306,29 @@ main>.closing{background:#eae8e3;color:#181a1b}
  .closing-banner h2{width:auto;font-size:clamp(25px,7.1vw,41px)}
 }
 @media print{.closing-banner h2{font-size:50px}}
+
+@media screen{
+ body{container-type:inline-size}
+ main{padding-bottom:0}
+ main>.closing{
+  width:100cqw;
+  margin-inline:calc((100% - 100cqw) / 2);
+  min-height:100svh;
+  padding-inline:clamp(22px,7vw,135px);
+ }
+ .closing-banner img{width:63%}
+ .closing-banner::after{background:linear-gradient(90deg,#eae8e3 0%,#eae8e3 35%,#eae8e300 60%)}
+ .top{transition:opacity .32s ease,transform .32s ease,visibility .32s}
+ html[data-closing-visible] .top{
+  opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none;
+ }
+ html:has(#closing:target){scroll-padding-top:0}
+}
+@media screen and (max-width:750px){
+ main>.closing{min-height:100svh;padding-bottom:63px}
+ .closing-banner img{width:100%;height:76%}
+ .closing-banner::after{background:linear-gradient(0deg,#eae8e3 0%,#eae8e3 27%,#eae8e300 52%)}
+}
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
 <header class="top"><a class="brand" href="#intro" aria-label="김우중 포트폴리오 처음으로">KIM UJOONG</a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#youtube">유튜브</a><a href="#basap">바삽</a><a href="#production">제작</a><a href="#collaboration">협업</a></nav><a class="contact-link" href="#closing">연락하기 ↗</a></header>
@@ -346,7 +369,7 @@ main>.closing{background:#eae8e3;color:#181a1b}
 <section id="closing" class="closing">
 <div class="closing-banner"><img src="assets/forment-cotton-hug.jpg" alt="포맨트 시그니처 퍼퓸 코튼허그" width="720" height="907"><h2>향이 궁금해지는 데는,<br>15초면 충분하니까.</h2><p class="closing-statement">영상을 본 사람이 포맨트의 향을 직접 맡아보고 싶게 만들겠습니다.</p></div>
 <div class="closing-actions">
-<a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88">인터뷰 제안하기 <span aria-hidden="true">↗</span></a>
+<a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88" aria-label="지금 알아보기 — 이메일 작성">지금 알아보기 <span aria-hidden="true">↗</span></a>
 <p class="email-address">hightz01@naver.com</p><a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
 <footer class="page">13 / 13</footer></section>
 </main>
@@ -439,5 +462,14 @@ function number() {
     label.textContent = groups.map(([first, last]) =>
       first === last ? format(first) : format(first) + '–' + format(last)).join(', ');
   });
+}
+
+const closingSection = document.querySelector('#closing');
+if (closingSection) {
+  const closingObserver = new IntersectionObserver(([entry]) => {
+    document.documentElement.toggleAttribute('data-closing-visible',
+      entry.isIntersecting && document.documentElement.dataset.editing !== 'true');
+  }, { rootMargin: '-18% 0px -72% 0px' });
+  closingObserver.observe(closingSection);
 }
 </script></body></html>
