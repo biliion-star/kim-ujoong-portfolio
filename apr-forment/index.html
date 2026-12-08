@@ -403,32 +403,72 @@ main>.closing{background:#eae8e3;color:#181a1b}
 @media screen and (max-width:750px){
  .hero h1 br:first-of-type{display:initial}
 }
+
+/* The campaign opens the portfolio. The collection lets readers choose a case. */
+main>.campaign-cover{position:relative;isolation:isolate;overflow:hidden;align-items:center;justify-content:center;text-align:center;background:#e9e7e2;color:#171a1d}
+.campaign-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:48% center}
+.campaign-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:#f3f1eb55}
+.campaign-copy{max-width:1080px;padding:24px}
+.campaign-cover .label{color:#222825;font-size:14px;font-weight:700}
+.campaign-cover h1{font-size:clamp(43px,6.8vw,103px);line-height:1.03;margin:20px 0 26px}
+.campaign-cover .button{color:#fff;background:#171a1d;padding:12px 20px}
+.campaign-cover .page{color:#3e4240}
+.case-explorer{margin:0 0 27px}
+.case-tabs{display:none}
+.case-explorer[data-case-ready] .case-tabs{display:flex;gap:0;border-bottom:1px solid #dce0da}
+.case-tabs button{flex:1;padding:12px 8px;border:0;border-bottom:2px solid transparent;background:none;color:#505752;font-weight:700}
+.case-tabs button[aria-selected="true"]{border-color:#171a1d;color:#171a1d}
+.case-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;min-height:285px;background:#f2f3f0}
+.case-panel[hidden]{display:none}
+.case-panel:not([hidden])+.case-panel:not([hidden]){margin-top:12px}
+.case-panel img{width:100%;height:290px;max-height:none;object-fit:contain;background:#e9ece6}
+.case-advertising img{object-fit:cover;object-position:50% 42%}
+.case-reviews img{background:#e9dce0}
+.case-summary{padding:clamp(22px,4vw,48px)}
+.case-summary h3{margin-bottom:7px;font-size:clamp(22px,3vw,34px);letter-spacing:-.035em}
+.case-summary strong{display:block;font-size:17px;color:#292e2b}
+.case-summary p{margin:7px 0 13px;color:#3f4742}
+.case-summary a{font-weight:700;text-underline-offset:4px}
+#profile>.grid{padding-top:22px;border-top:1px solid #dce0da}
+@media screen{
+ main>.campaign-cover{width:100cqw;min-height:calc(91svh - 60px);margin:-21px calc((100% - 100cqw) / 2) 0;padding:30px 20px}
+ .campaign-cover h1{font-size:clamp(42px,6.25vw,92px)}
+ .campaign-cover h1 br:first-of-type{display:initial}
+}
+@media screen and (max-width:750px){
+ main>.campaign-cover{margin-top:-12px;min-height:calc(84svh - 65px)}
+ .campaign-copy{padding:12px 0}
+ .campaign-cover h1{font-size:clamp(29px,8.2vw,53px);margin:16px 0 23px}
+ .case-panel{grid-template-columns:1fr;min-height:0}
+ .case-panel img{height:220px}
+ .case-summary{padding:17px 18px 20px}
+}
+@media print{
+ .case-explorer{display:none}
+ main>.campaign-cover{padding:36px;min-height:0}
+ .campaign-cover h1{font-size:84px}
+ .campaign-cover .page{border-color:#acaeaa}
+}
 </style></head><body>
 <a class="skip" href="#intro">본문 바로가기</a>
 <header class="top"><a class="brand" href="#intro" aria-label="김우중 포트폴리오 처음으로">KIM UJOONG</a><nav aria-label="주요 사례"><a href="#profile">목차</a><a href="#youtube">유튜브</a><a href="#basap">바삽</a><a href="#production">제작</a><a href="#collaboration">협업</a></nav><a class="contact-link" href="#closing">연락하기 ↗</a></header>
-<main id="portfolio-pages"><section id="intro" class="hero">
-<div class="hero-layout"><div class="hero-copy"><header class="label">에이피알 · 포맨트 온라인 마케팅</header>
-<h1>시선을 멈추게<br> 하는 장면을<br>만듭니다.</h1>
-<p>김우중 · 콘텐츠 기획 및 제작</p>
-<div class="stats"><div><strong>105,192명</strong><span>개인 유튜브 채널 구독자</span><span class="hero-role">기획·제작·운영 전 과정 단독</span></div></div>
-<a class="button" href="#youtube-case">유튜브 사례 보기 <span aria-hidden="true">↘</span></a></div>
-<div class="cover-gallery" aria-label="대표 사례 미리보기">
-<div class="cover-track" id="cover-track">
-<figure class="cover-slide cover-slide-product"><a href="#basap" aria-label="바삽 샴푸 15초 광고 사례 보기"><img src="assets/basap-frame.jpg" alt="샴푸 제형을 타고 오르는 구조대원"><span class="cover-caption">바삽 샴푸 15초 광고 <span aria-hidden="true">↗</span></span></a></figure>
-<figure class="cover-slide cover-slide-data"><a href="#youtube-case"><img src="assets/f1386ccb7f0eed5bafeb.webp" alt="대표 영상의 조회수 추이"><span class="cover-caption">유튜브 채널 단독 운영 <span aria-hidden="true">↗</span></span></a></figure>
-<figure class="cover-slide cover-slide-video"><a href="#jelly"><img src="assets/8aabde06c375fccab2cc.webp" alt="리뷰에서 착안한 젤리 숏폼 광고 장면"><span class="cover-caption">리뷰 기반 숏폼 제작 <span aria-hidden="true">↗</span></span></a></figure>
-</div>
-<div class="cover-navigation" aria-label="미리보기 이동">
-<button type="button" data-cover-move="-1" aria-label="이전 미리보기" aria-controls="cover-track">←</button>
-<span aria-hidden="true" class="cover-indicators"><i></i><i></i><i></i></span>
-<button type="button" data-cover-move="1" aria-label="다음 미리보기" aria-controls="cover-track">→</button>
-</div></div></div>
-<footer class="page">01 / 13</footer></section>
-<section id="profile" class=""><header class="label">프로필 및 목차</header><h2>김우중의 이력</h2><div class="grid profile"><div><figure><button type="button" class="zoom" aria-label="김우중 프로필 사진 확대"><img class="" src="assets/profile-kuj.webp" alt="김우중 프로필 사진"></button><figcaption>김우중 프로필 사진</figcaption></figure></div><div><p>10만 구독자를 모아본 콘텐츠 기획·운영자입니다. 사람들이 반응한 이유를 찾아 다음 콘텐츠에 반영했습니다.</p><nav class="toc" aria-label="목차"><a href="#youtube">유튜브 채널 운영 <span>03–06</span></a><a href="#basap">바삽 샴푸 광고 제작 <span>07</span></a><a href="#production">콘텐츠 기획·제작 <span>08–11</span></a><a href="#collaboration">파트너 섭외·협업 <span>12</span></a></nav><p>중앙대학교 동물생명공학 전공 · HSK 6급</p><p>YouTube Studio · 스니핏 · Premiere Pro · CapCut · Photoshop · Figma · Google Flow · Higgsfield</p></div></div><nav class="case-gallery" aria-label="대표 사례 바로가기">
-<a href="#youtube-case"><img src="assets/f1386ccb7f0eed5bafeb.webp" alt=""><strong>유튜브 채널 운영</strong><span>구독자 105,192명 · 대표 영상 168.4만 회</span></a>
-<a href="#basap"><img src="assets/basap-frame.jpg" alt=""><strong>바삽 샴푸 15초 광고</strong><span>와디즈 오픈예정 · 노출 순위 상위 24%</span></a>
-<a href="#jelly"><img src="assets/8aabde06c375fccab2cc.webp" alt=""><strong>리뷰 기반 숏폼 제작</strong><span>리뷰 500건 분석 · AI 영상 제작</span></a>
-</nav><footer class="page">02 / 13</footer></section>
+<main id="portfolio-pages"><section id="intro" class="hero campaign-cover">
+<img class="campaign-photo" src="assets/forment-brandstory.jpg" width="2085" height="595" alt="">
+<div class="campaign-copy">
+<header class="label">김우중 · 포맨트 온라인 마케팅</header>
+<h1>보는 순간,<br>제품이 궁금해지도록.</h1>
+<a class="button" href="#profile">대표 사례 둘러보기 <span aria-hidden="true">↓</span></a>
+</div><footer class="page">01 / 13</footer></section>
+<section id="profile" class=""><header class="label">프로필 및 목차</header><h2>대표 사례 둘러보기</h2><div class="case-explorer" aria-label="대표 사례 둘러보기"><div class="case-tabs"><button type="button" id="select-channel" aria-controls="case-channel">채널 운영</button><button type="button" id="select-advertising" aria-controls="case-advertising">광고 제작</button><button type="button" id="select-reviews" aria-controls="case-reviews">리뷰 분석</button></div><article class="case-panel case-channel" id="case-channel" aria-labelledby="select-channel">
+ <figure><img src="assets/f1386ccb7f0eed5bafeb.webp" alt=""></figure>
+ <div class="case-summary"><h3>유튜브 채널 단독 운영</h3><strong>구독자 105,192명</strong><p>기획·제작·게시·분석을 혼자 맡았습니다.</p>
+ <a href="#youtube-case">사례 자세히 보기 <span aria-hidden="true">↗</span></a></div></article><article class="case-panel case-advertising" id="case-advertising" aria-labelledby="select-advertising">
+ <figure><img src="assets/basap-frame.jpg" alt=""></figure>
+ <div class="case-summary"><h3>바삽 샴푸 15초 광고</h3><strong>노출 순위 상위 24%</strong><p>와디즈 오픈예정 캠페인에 실제 집행된 15초 광고를 제작했습니다.</p>
+ <a href="#basap">사례 자세히 보기 <span aria-hidden="true">↗</span></a></div></article><article class="case-panel case-reviews" id="case-reviews" aria-labelledby="select-reviews">
+ <figure><img src="assets/8aabde06c375fccab2cc.webp" alt=""></figure>
+ <div class="case-summary"><h3>리뷰 기반 숏폼</h3><strong>고객 리뷰 500건 분석</strong><p>후기에서 찾은 탄력과 수분감의 단서를 영상에 담았습니다.</p>
+ <a href="#jelly">사례 자세히 보기 <span aria-hidden="true">↗</span></a></div></article></div><div class="grid profile"><div><figure><button type="button" class="zoom" aria-label="김우중 프로필 사진 확대"><img class="" src="assets/profile-kuj.webp" alt="김우중 프로필 사진"></button><figcaption>김우중 프로필 사진</figcaption></figure></div><div><p>10만 구독자를 모아본 콘텐츠 기획·운영자입니다. 사람들이 반응한 이유를 찾아 다음 콘텐츠에 반영했습니다.</p><nav class="toc" aria-label="목차"><a href="#youtube">유튜브 채널 운영 <span>03–06</span></a><a href="#basap">바삽 샴푸 광고 제작 <span>07</span></a><a href="#production">콘텐츠 기획·제작 <span>08–11</span></a><a href="#collaboration">파트너 섭외·협업 <span>12</span></a></nav><p>중앙대학교 동물생명공학 전공 · HSK 6급</p><p>YouTube Studio · 스니핏 · Premiere Pro · CapCut · Photoshop · Figma · Google Flow · Higgsfield</p></div></div><footer class="page">02 / 13</footer></section>
 <section id="youtube" class="divider"><header class="label">유튜브 채널 운영</header><h2>시청자가 남긴 반응을<br>다음 영상의 출발점으로</h2><p>시청자 반응을 살피며 채널을 운영하고, 다음 콘텐츠를 개선한 경험입니다.</p><a class="button" href="#youtube-case">채널 성과 보기</a><footer class="page">03 / 13</footer></section>
 <section id="youtube-case" class=""><header class="label">개인 유튜브 채널 기획·운영 · 2022.12–2026.08</header><h2>해외 뉴스 기반 스토리텔링 채널 기획·운영</h2><div class="grid "><div><p>35~44세 남성 중심의 시청층을 대상으로 해외 뉴스의 사건·배경을 연결한 8~10분 스토리텔링 영상을 만들었습니다.</p><p><b>채널 전 과정 단독 운영</b>　채널 기획부터 소재 발굴, 자료 조사, 대본 구성, 영상 편집, 제목·썸네일 제작, 게시, 성과 분석까지 혼자 맡았습니다.</p><p><b>이야기 구성</b>　첫 질문 → 배경·단서 → 해석. 궁금증이 생기는 순서로 정보를 배치했습니다.</p></div><div><figure><button type="button" class="zoom" aria-label="YouTube Analytics · 대표 영상 조회수 확대"><img class="graph-reveal" src="assets/f1386ccb7f0eed5bafeb.webp" alt="YouTube Analytics · 대표 영상 조회수"></button><figcaption>YouTube Analytics · 대표 영상 조회수</figcaption></figure></div></div><div class="stats"><div><strong>105,192명</strong><span>채널 구독자</span></div><div><strong>168.4만 회</strong><span>대표 영상 조회수</span></div><div><strong>11.9%</strong><span>대표 영상 노출 클릭률</span></div><div><strong>4분 18초</strong><span>대표 영상 평균 시청 지속 시간</span></div><div><strong>약 1,900명</strong><span>대표 영상으로 증가한 구독자</span></div></div><footer class="page">04 / 13</footer></section>
 <section id="thumbnail" class=""><header class="label">유튜브 채널 운영 · 제목과 썸네일</header><h2>댓글 반응을 반영한 썸네일 문구 개선</h2><p class="case-lead">댓글에서 시청자가 주목한 대목을 찾아 썸네일 문구에 반영했습니다.</p><div class="grid "><div><figure><button type="button" class="zoom" aria-label="썸네일 변경 시점과 노출 클릭률 추이 확대"><img class="graph-reveal" src="assets/youtube-thumbnail-reach.webp" alt="썸네일 변경 시점과 노출 클릭률 추이"></button><figcaption>썸네일 변경 시점과 노출 클릭률 추이</figcaption></figure></div><div><div class="cards"><div><h3>기획 근거</h3><p>목표 시청층이 볼 만한 뉴스의 댓글에서 관심 주제와 감정이 드러나는 표현을 찾았습니다.</p></div><div><h3>본인 판단·수정</h3><p>제목이 다룬 소재와 댓글의 반응 지점을 비교해, 댓글이 주로 반응한 사건의 대목을 골라, 그 대목이 썸네일에서 먼저 읽히도록 문구를 바꿨습니다.</p></div><div><h3>반응 확인</h3><p>YouTube Studio에서 변경 전후를 비교해, 변경 후 클릭률이 높아지고 이어 조회수도 상승한 것을 확인했습니다. 이 영상의 게시 이후 전체 기간 클릭률은 9.7%입니다.</p></div></div></div></div><footer class="page">05 / 13</footer></section>
@@ -454,7 +494,7 @@ main>.closing{background:#eae8e3;color:#181a1b}
 <div class="closing-banner"><img src="assets/forment-cotton-hug.jpg" alt="포맨트 시그니처 퍼퓸 코튼허그" width="720" height="907"><h2>향이 궁금해지는 데는,<br>15초면 충분하니까.</h2><p class="closing-statement">영상을 본 사람이 포맨트의 향을 직접 맡아보고 싶게 만들겠습니다.</p></div>
 <div class="closing-actions">
 <a class="button email-button" href="mailto:hightz01@naver.com?subject=%ED%8F%AC%EB%A7%A8%ED%8A%B8%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EC%A0%9C%EC%95%88" aria-label="지금 알아보기 — 이메일 작성">지금 알아보기</a>
-<a class="top-link" href="#profile">대표 사례 다시 보기</a></div>
+<a class="top-link" href="#profile">사례 다시 보기</a></div>
 <footer class="page">13 / 13</footer></section>
 </main>
 
@@ -564,37 +604,41 @@ if (closing && root.dataset.editing !== 'true') {
   window.addEventListener('load', alignClosing, {once:true});
 }
 
-const preview = document.querySelector('.cover-gallery');
-if (preview && root.dataset.editing !== 'true') {
-  const track = preview.querySelector('.cover-track');
-  const previous = preview.querySelector('[data-cover-move="-1"]');
-  const next = preview.querySelector('[data-cover-move="1"]');
-  const indicators = preview.querySelectorAll('.cover-indicators i');
-  const frames = track.querySelectorAll('.cover-slide');
-  const activeFrame = () => Math.round(track.scrollLeft / track.clientWidth);
+const explorer = document.querySelector('.case-explorer');
+if (explorer && root.dataset.editing !== 'true') {
+  const tablist = explorer.querySelector('.case-tabs');
+  const tabs = [...tablist.querySelectorAll('button')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  tablist.setAttribute('role', 'tablist');
+  tablist.setAttribute('aria-label', '대표 사례 분류');
+  tabs.forEach(tab => tab.setAttribute('role', 'tab'));
+  panels.forEach(panel => panel.setAttribute('role', 'tabpanel'));
 
-  function syncPreview() {
-    const index = activeFrame();
-    previous.disabled = index === 0;
-    next.disabled = index >= frames.length - 1;
-    indicators.forEach((indicator, i) => indicator.classList.toggle('is-current', i === index));
+  function selectCase(index) {
+    tabs.forEach((tab, i) => {
+      const selected = index === i;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
   }
 
-  function movePreview(direction) {
-    const index = Math.max(0, Math.min(frames.length - 1, activeFrame() + direction));
-    track.scrollTo({left: index * track.clientWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-
-  preview.setAttribute('data-cover-ready', '');
-  previous.addEventListener('click', () => movePreview(-1));
-  next.addEventListener('click', () => movePreview(1));
-  preview.addEventListener('keydown', event => {
-    const direction = {ArrowLeft:-1, ArrowRight:1}[event.key];
-    if (!direction) return;
-    event.preventDefault();
-    movePreview(direction);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectCase(index));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectCase(next);
+      tabs[next].focus();
+    });
   });
-  track.addEventListener('scroll', syncPreview, {passive:true});
-  syncPreview();
+  explorer.setAttribute('data-case-ready', '');
+  selectCase(0);
 }
 </script></body></html>
