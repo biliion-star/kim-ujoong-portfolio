@@ -31,6 +31,7 @@ jobs:
           cp -R topfresh-marketing _site/topfresh-marketing
           cp -R apr-forment _site/apr-forment
           cp -R apr-photogray _site/apr-photogray
+          cp -R basap-shampoo _site/basap-shampoo
       - name: Add NextChapter portfolio
         run: |
           mkdir -p _site/nextchapter
