@@ -32,13 +32,6 @@ projects.shoot.title='바삽 촬영 컷을 검토하고 모델의 헤어를 연�
 projects.partnership.title='후보 10명을 추려 의료진 1명과 미팅을 진행했습니다';
 projects.story={tag:'유튜브 · 스토리 구성',title:'여러 자료를 하나의 이야기로 구성한 방식',summary:'자료 조사에서 중심 질문과 정보 배치까지의 기획 과정입니다.',keywords:'스토리 스토리텔링 자료 조사 기획 구성',meta:['개인 채널 기획·운영'],body:()=>document.querySelector('#story').innerHTML};
 projects.proposal={tag:'펫프렌즈 · 브랜드 숏폼 제안',title:'강아지가 더 잘 안다',summary:'자기 택배인 줄 아는 듯 상자를 먼저 물고 오는 강아지가 주인공인 브랜드 숏폼입니다.',keywords:'펫프렌즈 강아지 반려동물 택배 장난감 숏폼 제안',meta:['브랜드 숏폼','약 21초'],body:()=>document.querySelector('#proposal').innerHTML};
-const galleryIds=['review','faq'];
-const grid=document.querySelector('#video-grid');
-function workCard(id){const p=projects[id];return `<button class="work-card" data-open="${id}" data-category="${p.category}"><div class="thumb"><img src="${p.poster}" alt="${p.title}" loading="lazy"><span class="type-label">${id==='usp'?'이미지 제작':'영상 제작'}</span>${id==='usp'?'':'<span class="play" aria-hidden="true">▶</span>'}</div><span class="work-tag">${p.tag}</span><h3>${p.cardTitle}</h3><p>${p.cardDescription}</p><span class="small-proof">${p.proof}</span></button>`;}
-grid.innerHTML=galleryIds.map(workCard).join('');
-document.querySelector('#extra-video-grid').innerHTML=['family','urgency','reference','usp'].map(workCard).join('');
-
-
 const aprSource='https://kim-ujoong-portfolio.springycandy1.chatgpt.site/assets/';
 const intentData={
  review:{flow:'‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화',rows:[
@@ -71,20 +64,6 @@ const intentData={
  ['기획 판단','제품 특장점을 문장으로 설명하기보다, 분사 거리라는 사용 조건에 따라 달라지는 모습을 한눈에 보여주고자 했습니다.'],
  ['이미지에 반영','올리브영의 해당 제품 썸네일 문구를 참고해 5cm와 20cm를 나란히 배치했습니다. 거리별 차이를 비교하며 호기심을 느끼도록 구성했습니다.']
  ],proofs:[['baf3154c88c3fc82580b.png','제형 차이 기획의 출발점이 된 제품 참고 화면']],refs:[['7b963cd430e073f25cdd.png','카피 레퍼런스 · 올리브영 제품 썸네일']]},
- detail:{flow:'두피·모발 고민에서 출발 → 제품 이해와 구매 제안으로 이어지는 상세페이지',rows:[
- ['기획 의도','두피·모발 고민에 먼저 공감한 뒤, 제품의 역할과 강점을 이해할 수 있도록 정보의 순서를 설계했습니다.'],
- ['구성에 반영','고민 공감 → 해결 방향 → 제품 강점 → 신뢰 근거 → 구매 제안 순서로 흐름을 만들고, 각 구간의 헤드라인을 작성했습니다.'],
- ['피드백 반영','와디즈에 맞는 구성이 필요하다는 피드백을 받았습니다. 같은 라인 제품의 상세페이지를 참고해 첫 헤드라인에서 두피 고민과 샴푸의 역할이 바로 연결되도록 문구와 정보 배치를 다듬었습니다.']
- ]},
- 'basap-ad':{flow:'개비스콘 광고의 긴급 구조 연출 관찰 → 바삽의 ‘모발 재건축’ 장면으로 응용',rows:[
- ['이미지 기획','이미지에는 ‘황결합’을 핵심 문구로 배치해 모발 결합 케어라는 제품 메시지를 담았습니다.'],
- ['레퍼런스 선택','개비스콘 광고에서 작은 소방수들이 긴급하게 투입되는 구조 장면에 주목했습니다. 문제 상황과 해결을 짧게 보여주는 방식이 제품 메시지와 연결된다고 판단했습니다.'],
- ['영상에 반영','작은 구조대원이 길게 늘어나는 샴푸 제형을 타고 오르는 장면으로 ‘모발 재건축’을 표현했습니다. 직접 제작한 15초 영상은 와디즈 출시 사전 캠페인의 Meta 광고로 집행됐습니다.']
- ]},
- shoot:{flow:'상세페이지에 필요한 장면 검토 → 제품 중심의 컷과 현장 헤어 연출',rows:[
- ['촬영 준비','팀은 5시간 촬영을 전제로 모델과 촬영 컷을 구성했습니다. 저는 로고가 정면으로 보이는 컷과 모델이 제품을 손에 든 컷처럼 상세페이지에 쓸 구도를 검토했습니다.'],
- ['현장에 반영','필요한 장면과 조원들의 요청에 맞춰 모델의 머리 모양을 정돈하고, 컷마다 헤어 상태를 조정했습니다.']
- ]},
  partnership:{flow:'국내 의료진 후보 탐색 → 협업 의향 확인 → 역할·배분 조건 조율',rows:[
  ['섭외 기준','성수·홍대·명동·강남 등 서울 주요 상권의 의료진을 Instagram에서 탐색하고 후보 10명을 추렸습니다.'],
  ['협업 진행','중국인 환자 유치 의향과 협업 가능성을 확인한 뒤 최종 1명과 미팅을 진행했습니다. 국내 의료진과 역할·배분 조건을 협의하고 한중 통역을 지원했습니다.']
@@ -98,57 +77,48 @@ function renderIntent(id){
 }
 
 function inlineCase(id){
- const p=projects[id], source=document.createElement('div');source.innerHTML=p.body();
- const visuals=[...source.querySelectorAll('.detail-figure,.video-stage')].map(el=>{
- el.querySelectorAll('[data-zoom]').forEach(img=>{img.removeAttribute('data-zoom');img.removeAttribute('role');img.removeAttribute('tabindex');img.removeAttribute('aria-label');});
- el.querySelectorAll('video').forEach(v=>{v.setAttribute('muted','');v.setAttribute('autoplay','');v.setAttribute('loop','');v.muted=true;v.autoplay=true;v.loop=true;});
- return el.outerHTML;
- }).join('');
- const notes={
- youtube:['질문 → 배경·단서 → 해석','자료 조사 · 구성 · 제목·썸네일 · 편집 · 게시 · 반응 분석'],
- review:['탱탱·탄력 → 젤리의 움직임 / 촉촉 → 광택','리뷰 수집·분석 · 장면 기획 · AI 제작·편집'],
- faq:['“AGE-R, 뭐가 다를까?” → 제품별 역할 비교','고객 문의 조사 · 비교 구성 · 영상 제작·편집'],
- family:['부모가 자녀를 위해 구매한 후기 → 가족 타깃 가설','후기 관찰 · 콘셉트 · AI 영상·음악 · 편집'],
- urgency:['레퍼런스의 마감 연출 → 빨라지는 초침 소리','광고 탐색 · 장면·사운드 기획 · 편집'],
- reference:['반려견 오메가3 광고의 표현 → 뷰티 제품 영상에 응용','레퍼런스 탐색 · 제품 자료 확인 · 제작'],
- usp:['5cm / 20cm → 분사 거리별 제형 비교','제품 특장점 선정 · 비교 이미지 기획·제작'],
- detail:['고민 공감 → 해결 방향 → 강점·근거 → 구매 제안','흐름 설계 · 카피 작성 · Figma 제작'],
- 'basap-ad':['황결합 메시지 → 이미지 광고 / 모발 재건축 → 15초 영상','이미지·영상 콘셉트 기획 · 소재 제작'],
- shoot:['5시간 촬영 계획 / 제품 로고·손에 든 컷 검토','모델 헤어 정돈 · 조원 요청에 따른 컷별 상태 조정'],
- partnership:['서울 주요 상권 조사 → 후보 10명 → 최종 1명 미팅','국내 의료진 섭외 · 조건 협상 · 한중 통역 지원']
+ const project=projects[id];
+ const source=document.createElement('div');
+ source.innerHTML=project.body();
+ const visuals=[...source.querySelectorAll('.detail-figure,.video-stage')].map(element=>element.outerHTML).join('');
+ const roles={
+  faq:'고객 문의 조사 · 비교 구성 · 영상 제작·편집',
+  review:'리뷰 수집·분석 · 장면 기획 · AI 제작·편집',
+  family:'후기 관찰 · 콘셉트 · AI 영상·음악 · 편집',
+  urgency:'광고 탐색 · 장면·사운드 기획 · 편집',
+  reference:'레퍼런스 탐색 · 제품 자료 확인 · 제작',
+  usp:'제품 특장점 선정 · 비교 이미지 기획·제작',
+  partnership:'국내 의료진 섭외 · 조건 협상 · 한중 통역 지원'
  };
- const n=notes[id];
- const extra=id==='youtube'?source.querySelector('.detail-metrics').outerHTML:
- id==='review'?'<div class="detail-metrics"><div><b>500건</b><span>분석 리뷰</span></div><div><b>158건</b><span>관련 표현 포함</span></div><div><b>31.6%</b><span>분석 표본 내 비율</span></div></div>':
- id==='basap-ad'?'<p class="detail-key"><b>15초 영상 광고 집행 결과</b><br>제작한 영상은 와디즈 오픈예정 광고 노출 순위 상위 24% (636개 중 152위)를 기록했습니다.</p>':'';
- const learning=id==='youtube'?'<div class="visual-caption"><p><b>채널 운영</b>2022.12–2026.08 · 해외 뉴스·사건 기반 스토리텔링</p><p><b>시청층·형식</b>35~44세 남성 중심 · 8~10분 영상</p><p><b>대표 영상 구독 증가</b>약 1,900명</p></div>':id==='shoot'?'<div class="visual-caption shoot-learning"><p><b>배운 점</b>제품이 화면의 중심이 되도록 컷을 구성하는 법을 배웠습니다. 모델의 동작과 시선도 제품이 돋보이도록 설계해야 한다는 점을 배웠습니다.</p></div>':'';
- const reference=id==='basap-ad'?'<a class="source-link" href="https://www.youtube.com/watch?v=GW5BTiqjbxA" target="_blank" rel="noopener">연출 레퍼런스 · 개비스콘 광고 ↗</a>':'';
- return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+p.tag+'</span><h3>'+p.title+'</h3>'+extra+visuals+renderIntent(id)+'<div class="visual-caption">'+(intentData[id]?'':'<p><b>기획</b>'+n[0]+'</p>')+'<p><b>담당</b>'+n[1]+'</p></div>'+learning+reference+(source.querySelector('.detail-note')?.outerHTML||'')+'</article>';
+ const evidence=id==='review'?'<div class="detail-metrics"><div><b>500건</b><span>분석 리뷰</span></div><div><b>158건</b><span>관련 표현 포함</span></div><div><b>31.6%</b><span>분석 표본 내 비율</span></div></div>':'';
+ return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+project.tag+'</span><h3>'+project.title+'</h3>'+evidence+visuals+renderIntent(id)+'<p class="project-role"><strong>담당</strong> '+roles[id]+'</p></article>';
 }
-const inlineSections={youtube:['youtube'],videos:['review','faq','family','urgency','reference','usp'],commerce:['detail','basap-ad','shoot'],collaboration:['partnership']};
-for(const [target,ids] of Object.entries(inlineSections)){
- const el=document.getElementById(target),heading=el.querySelector('.section-title')?.outerHTML||'';
- el.innerHTML=heading+ids.map(inlineCase).join('');
-}
-document.querySelector('#case-youtube > h3')?.remove();
-document.querySelector('#case-youtube > .eyebrow')?.remove();
-const profileSource=document.createElement('div');profileSource.innerHTML=projects.profile.body();
-document.querySelector('#about').insertAdjacentHTML('afterend','<div class="inline-profile">'+profileSource.querySelector('.detail-table').outerHTML+'</div>');
-document.querySelectorAll('[data-open]').forEach(el=>{
- const id=el.dataset.open;const a=document.createElement('a');a.className=el.className;a.href=id==='profile'?'#about':'#case-'+id;a.textContent=id==='profile'?'소개·이력':'대표 성과';el.replaceWith(a);
+document.querySelector('#customer-cases').innerHTML=['faq','review'].map(inlineCase).join('');
+document.querySelector('#additional-cases').innerHTML=['family','urgency','reference','usp'].map(inlineCase).join('');
+const collaboration=document.querySelector('#collaboration');
+collaboration.querySelector('.partner-card').outerHTML=inlineCase('partnership');
+const profileSource=document.createElement('div');
+profileSource.innerHTML=projects.profile.body();
+document.querySelector('#about').insertAdjacentHTML('beforeend','<div class="inline-profile">'+profileSource.querySelector('.detail-table').outerHTML+'</div>');
+document.querySelectorAll('.intro-panel [data-open="profile"]').forEach(button=>{
+ const link=document.createElement('a');
+ link.href='#about';
+ link.textContent='소개·이력';
+ button.replaceWith(link);
 });
-document.querySelector('#story .story-workflow').classList.add('compact-workflow');
-document.querySelectorAll('#story .case-step p,#story .case-lead,#story .case-insight').forEach(el=>el.remove());
-const projectDialog=document.querySelector('#project-dialog');
-const projectBody=document.querySelector('#project-body');
+
 const searchDialog=document.querySelector('#search-dialog');
 const imageDialog=document.querySelector('#image-dialog');
 let lastFocused=null;
-function openProject(id){if(searchDialog.open)searchDialog.close();const el=document.getElementById(id==='profile'?'about':id==='story'?'story':id==='proposal'?'proposal':id==='thumbnail'?'improvement':'case-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+el.id);}}
+function openProject(id){
+ const specialTargets={profile:'about',story:'story',proposal:'proposal',thumbnail:'improvement'};
+ const target=document.getElementById(specialTargets[id]||'case-'+id);
+ if(searchDialog.open){lastFocused=null;searchDialog.close();}
+ if(target)goToSection(target);
+}
 function lockScroll(){document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';}
 document.addEventListener('click',e=>{const open=e.target.closest('[data-open]');if(open){openProject(open.dataset.open);return;}const zoom=e.target.closest('[data-zoom]');if(zoom){const z=document.querySelector('#zoom-image');z.src=zoom.src;z.alt=zoom.alt;imageDialog.showModal();lockScroll();return;}const close=e.target.closest('.close-dialog');if(close){close.closest('dialog').close();}});
 document.querySelectorAll('dialog').forEach(dialog=>{dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());lockScroll();if(!document.querySelector('dialog[open]')&&lastFocused&&document.contains(lastFocused))lastFocused.focus({preventScroll:true});});});
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('selected',b===btn);b.setAttribute('aria-pressed',String(b===btn));});grid.querySelectorAll('[data-category]').forEach(card=>card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter);}));
 const queryInput=document.querySelector('#modal-query');
 function renderResults(q){const words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);const hits=Object.entries(projects).filter(([id,p])=>words.every(w=>(p.title+' '+p.summary+' '+p.keywords).toLowerCase().includes(w)));const container=document.querySelector('#search-results');container.replaceChildren();const summary=document.createElement('p');summary.className='result-summary';summary.textContent=words.length?`“${q}” 검색 결과 ${hits.length}건`:'관심 있는 경험을 골라보세요.';container.append(summary);if(!hits.length){const el=document.createElement('p');el.className='no-results';el.textContent='일치하는 경험이 없어요. 유튜브, 리뷰, 영상, 상세페이지로 검색해보세요.';container.append(el);}hits.forEach(([id,p])=>{const btn=document.createElement('button');btn.className='search-result';btn.dataset.open=id;const tag=document.createElement('small');tag.textContent=p.tag;const name=document.createElement('b');name.textContent=p.title;const description=document.createElement('p');description.textContent=p.summary;btn.append(tag,name,description);container.append(btn);});}
 function openSearch(q=''){lastFocused=document.activeElement;queryInput.value=q;renderResults(q);if(!searchDialog.open)searchDialog.showModal();lockScroll();queryInput.focus();}
@@ -157,43 +127,105 @@ document.querySelector('.intro-panel .search-form').addEventListener('submit',e=
 document.querySelector('.modal-search').addEventListener('submit',e=>{e.preventDefault();renderResults(queryInput.value);});
 queryInput.addEventListener('input',()=>renderResults(queryInput.value));
 document.querySelectorAll('[data-search]').forEach(btn=>btn.addEventListener('click',()=>openSearch(btn.dataset.search)));
-const navLinks=[...document.querySelectorAll('.tabs a')];
+const layout=document.querySelector('.layout');
+const introPanel=document.querySelector('.intro-panel');
+const canExpand=window.matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)');
+let spread=-1;
+
+function updateExpansion(){
+ const enabled=canExpand.matches;
+ layout.classList.toggle('has-scroll-expansion',enabled);
+ const distance=Math.min(window.innerHeight*.72,560);
+ const progress=enabled?Math.min(1,Math.max(0,window.scrollY/distance)):0;
+ if(progress===spread)return;
+ spread=progress;
+ layout.style.setProperty('--spread',progress*progress*(3-2*progress));
+ layout.style.setProperty('--fold',4*progress*(1-progress));
+ layout.style.setProperty('--intro-opacity',Math.max(0,1-progress*1.35));
+ introPanel.inert=enabled&&progress>=.76;
+}
+
+const tabs=document.querySelector('.tabs');
+const navLinks=[...tabs.querySelectorAll('a')];
 const trackedSections=[...document.querySelectorAll('#home,main > section[id]')];
-const sectionGroups={home:'home',youtube:'youtube',story:'youtube',improvement:'youtube',retention:'youtube',followup:'youtube',videos:'videos',commerce:'commerce',collaboration:'collaboration',proposal:'proposal'};
 let currentNavGroup='';
+
 function updateNav(){
- const tabs=document.querySelector('.tabs');
- const marker=tabs.getBoundingClientRect().bottom+20;
+ const marker=tabs.getBoundingClientRect().bottom+16;
  document.documentElement.style.setProperty('--navigation-height',Math.ceil(marker)+'px');
  let active='home';
- for(const sec of trackedSections){if(sec.getBoundingClientRect().top<=marker+1)active=sec.id;}
- const group=sectionGroups[active]||'home';
- navLinks.forEach(a=>{const selected=a.getAttribute('href')==='#'+group;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
- if(currentNavGroup!==group){
-  currentNavGroup=group;
-  const selected=navLinks.find(a=>a.getAttribute('href')==='#'+group);
-  if(selected){const tr=tabs.getBoundingClientRect(),ar=selected.getBoundingClientRect();if(ar.left<tr.left+12)tabs.scrollLeft-=tr.left+12-ar.left;else if(ar.right>tr.right-12)tabs.scrollLeft+=ar.right-tr.right+12;}
+ for(const section of trackedSections){
+  if(section.getBoundingClientRect().top<=marker+1)active=section.id;
+ }
+ if(currentNavGroup===active)return;
+ currentNavGroup=active;
+ navLinks.forEach(link=>{
+  const selected=link.hash==='#'+active;
+  link.classList.toggle('active',selected);
+  if(selected)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
+  if(selected){
+   const container=tabs.getBoundingClientRect(),item=link.getBoundingClientRect();
+   if(item.left<container.left+12)tabs.scrollLeft-=container.left+12-item.left;
+   else if(item.right>container.right-12)tabs.scrollLeft+=item.right-container.right+12;
+  }
+ });
+}
+
+function updatePage(){
+ updateExpansion();
+ updateNav();
+}
+let frame=0;
+function scheduleUpdate(){
+ if(frame)return;
+ frame=requestAnimationFrame(()=>{
+  frame=0;
+  updatePage();
+ });
+}
+window.addEventListener('scroll',scheduleUpdate,{passive:true});
+window.addEventListener('resize',scheduleUpdate,{passive:true});
+canExpand.addEventListener('change',scheduleUpdate);
+updatePage();
+
+function revealSection(target){
+ for(let ancestor=target;ancestor;ancestor=ancestor.parentElement){
+  if(ancestor instanceof HTMLDetailsElement)ancestor.open=true;
  }
 }
-let scrollTick=false;
-function scheduleNav(){if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{updateNav();scrollTick=false;});}}
-window.addEventListener('scroll',scheduleNav,{passive:true});
-window.addEventListener('resize',scheduleNav,{passive:true});
-updateNav();
-let anchorRequest=0;
-document.addEventListener('click',async e=>{
- const link=e.target.closest('a[href^="#"]');if(!link)return;
- const href=link.getAttribute('href');if(!href||href==='#')return;
- const target=document.getElementById(href.slice(1));if(!target)return;
- e.preventDefault();const request=++anchorRequest;
- const before=[...document.querySelectorAll('main img')].filter(img=>Boolean(img.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING));
- before.forEach(img=>img.loading='eager');
- await Promise.allSettled(before.map(img=>img.decode()));
- if(request!==anchorRequest)return;
- updateNav();
- target.scrollIntoView({behavior:'instant',block:'start'});
- history.replaceState(null,'',href);updateNav();
+
+function goToSection(target){
+ revealSection(target);
+ const isHome=target.id==='home'||target.id==='main';
+ if(isHome)window.scrollTo({top:0,behavior:'instant'});
+ else {
+  target.scrollIntoView({behavior:'instant',block:'start'});
+  updatePage();
+  target.scrollIntoView({behavior:'instant',block:'start'});
+ }
+ updatePage();
+ history.replaceState(null,'','#'+target.id);
+}
+
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const target=document.getElementById(link.hash.slice(1));
+ if(!target)return;
+ event.preventDefault();
+ goToSection(target);
 });
+
+function followHash(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target)goToSection(target);
+}
+window.addEventListener('hashchange',followHash);
+if(location.hash){
+ followHash();
+ window.addEventListener('load',followHash,{once:true});
+}
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
 
 
@@ -213,7 +245,7 @@ document.querySelectorAll('[data-download]').forEach(link=>link.addEventListener
   }else{
    const fetchText=async path=>{const r=await fetch(new URL(path,location.href));if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.text();};
    const [page,css,script]=await Promise.all(['index.html','style.css','app.js'].map(fetchText));
-   output=page.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>');
+   output=page.replace(/<link rel="stylesheet" href="style\.css(?:\?[^"<>]*)?">/,'<style>'+css+'</style>');
    output=output.replace(/<script src="app\.js(?:\?[^"<>]*)?"><\/script>/,'<scr'+'ipt>'+script+'</scr'+'ipt>');
    const refs=[...new Set(output.match(/assets\/[A-Za-z0-9_.-]+/g)||[])];
    const embedded=new Map();let next=0;
