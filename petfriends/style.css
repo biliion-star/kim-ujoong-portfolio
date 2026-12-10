@@ -54,12 +54,22 @@
   padding-inline: max(clamp(20px, 4vw, 32px), calc((100% - 1060px) / 2));
 }
 
-.portfolio > .content-section {
-  padding-block: clamp(34px, 4vw, 58px);
+.portfolio {
+  --section-space: clamp(54px, 6.25vw, 92px);
+  --chapter-space: clamp(30px, 3.5vw, 50px);
+}
+
+.portfolio > .content-section,
+.portfolio > .contact-section {
+  padding-block: var(--section-space);
+}
+
+.portfolio > footer {
+  padding-block: clamp(37px, 4vw, 58px);
 }
 
 .portfolio .section-title {
-  margin-bottom: 15px;
+  margin-bottom: clamp(19px, 2vw, 28px);
 }
 
 .portfolio .tabs {
@@ -68,10 +78,13 @@
 
 .portfolio .home-content {
   --intro-padding: clamp(25px, 5vw, 72px);
+  --intro-end-space: clamp(24px, 4vw, 56px);
+  --intro-tail: 0px;
   container-type: inline-size;
   display: grid;
-  min-height: 100svh;
+  min-height: calc(100svh + var(--intro-end-space) + var(--intro-tail));
   padding: var(--intro-padding);
+  padding-block-end: calc(var(--intro-padding) + var(--intro-end-space) + var(--intro-tail));
   align-content: center;
   background: linear-gradient(145deg, #fff6fa, #f9e4ee);
 }
@@ -79,8 +92,6 @@
 @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
   .has-scroll-expansion .portfolio .home-content {
     --intro-tail: max(0px, calc(min(54svh, 420px) - var(--navigation-height, 124px)));
-    min-height: calc(100svh + var(--intro-tail));
-    padding-bottom: calc(var(--intro-padding) + var(--intro-tail));
   }
 }
 
@@ -152,7 +163,7 @@
 .profile-section {
   display: grid;
   align-items: start;
-  gap: 12px 28px;
+  gap: clamp(18px, 2vw, 25px) 28px;
 }
 
 .portfolio .profile-section .section-title {
@@ -222,7 +233,7 @@
 }
 
 .youtube-chapter {
-  padding-block: clamp(23px, 2.3vw, 34px);
+  padding-block: var(--chapter-space);
 }
 
 .youtube-chapter + .youtube-chapter {
@@ -418,7 +429,8 @@
 }
 
 .proposal-test {
-  padding-top: 12px;
+  margin-top: 17px;
+  padding-top: 17px;
   border-top: 1px solid #eee5ea;
 }
 
@@ -429,12 +441,12 @@
 .basap-work {
   display: grid;
   align-items: start;
-  gap: 16px;
+  gap: 28px;
 }
 
 .basap-step + .basap-step {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: max(20px, calc(var(--chapter-space) / 2));
+  padding-top: max(20px, calc(var(--chapter-space) / 2));
   border-top: 1px solid #eddee5;
 }
 
@@ -548,11 +560,11 @@
 }
 
 .portfolio .inline-case {
-  padding-block: 8px 16px;
+  padding-block: calc(var(--chapter-space) * .65);
 }
 
 .portfolio .inline-case + .inline-case {
-  margin-top: 15px;
+  margin-top: calc(var(--chapter-space) / 2);
 }
 
 .portfolio .inline-case > h3 {
@@ -601,7 +613,7 @@
 @container basap (min-width: 780px) {
   .basap-work {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 18px;
+    column-gap: 18px;
   }
 }
 
@@ -615,7 +627,15 @@
 }
 
 @media print {
-  .portfolio .home-content { min-height: auto; }
+  .portfolio {
+    --section-space: 34px;
+    --chapter-space: 23px;
+  }
+
+  .portfolio .home-content {
+    min-height: auto;
+    padding-block-end: var(--intro-padding);
+  }
 
   body .layout.has-scroll-expansion {
     display: block;
