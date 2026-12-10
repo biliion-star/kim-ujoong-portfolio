@@ -175,20 +175,23 @@ function updateExpansion(){
  introPanel.inert=enabled&&progress>=.76;
 }
 
+const mainHeader=document.querySelector('.mobile-header');
 const tabs=document.querySelector('.tabs');
 const navLinks=[...tabs.querySelectorAll('a')];
 const trackedSections=[...document.querySelectorAll('#home,main > section[id]')];
 let currentNavGroup='';
 
 function updateNav(){
- const marker=tabs.getBoundingClientRect().bottom+16;
- document.documentElement.style.setProperty('--navigation-height',Math.ceil(marker)+'px');
+ const navigationHeight=mainHeader.offsetHeight+tabs.offsetHeight;
+ const marker=navigationHeight+16;
+ document.documentElement.style.setProperty('--navigation-height',navigationHeight+'px');
  let active='home';
  for(const section of trackedSections){
   if(section.getBoundingClientRect().top<=marker+1)active=section.id;
  }
  if(currentNavGroup===active)return;
  currentNavGroup=active;
+ layout.dataset.section=active;
  navLinks.forEach(link=>{
   const selected=link.hash==='#'+active;
   link.classList.toggle('active',selected);
