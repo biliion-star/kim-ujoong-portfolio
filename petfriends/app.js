@@ -20,16 +20,17 @@ const projects={
 projects.youtube.title='유튜브 콘텐츠 기획·운영 성과';
 projects.thumbnail.title='댓글 관찰을 통한 썸네일 문구 개선';
 projects.review.title='리뷰 속 탄력과 촉촉함을 17초 영상으로';
+projects.review.summary='리뷰 500건 중 158건에 탄력·촉촉함 등 관련 표현이 나왔습니다. 이 사용감을 젤리의 움직임과 광택으로 표현했습니다.';
 projects.review.cardTitle='리뷰 500건 분석을 활용한<br>사용감 표현 영상';
 projects.review.cardDescription='약 17초 · 젤리의 움직임과 광택으로 표현';
-projects.faq.title='“AGE-R, 뭐가 다를까?”에 답하는 12초 영상';
+projects.faq.title='AGE-R 제품을 고르는 고객에게 12초 비교 영상으로 답했습니다.';
 projects.faq.cardTitle='제품 차이를 묻는 문의를<br>비교형 영상으로 구성';
 projects.faq.cardDescription='약 12초 · AGE-R 제품의 역할 비교';
 projects.detail.title='두피 고민에서 시작하는 바삽 상세페이지';
 projects['basap-ad'].title='바삽 샴푸 15초 광고, 노출 순위 상위 24%';
 projects['basap-ad'].summary='와디즈 출시 사전 캠페인에 집행한 15초 영상 광고가 스니핏 노출 순위 636개 중 152위를 기록했습니다.';
 projects.shoot.title='바삽 촬영 컷을 검토하고 모델의 헤어를 연출했습니다';
-projects.partnership.title='후보 10명을 추려 의료진 1명과 미팅을 진행했습니다';
+projects.partnership.title='국내 의료진 후보 10명 중 1명과 미팅했습니다.';
 projects.story={tag:'유튜브 · 스토리 구성',title:'여러 자료를 하나의 이야기로 구성한 방식',summary:'자료 조사에서 중심 질문과 정보 배치까지의 기획 과정입니다.',keywords:'스토리 스토리텔링 자료 조사 기획 구성',meta:['개인 채널 기획·운영'],body:()=>document.querySelector('#story').innerHTML};
 projects.proposal={tag:'펫프렌즈 · 브랜드 숏폼 제안',title:'강아지가 더 잘 안다',summary:'자기 택배인 줄 아는 듯 상자를 먼저 물고 오는 강아지가 주인공인 브랜드 숏폼입니다.',keywords:'펫프렌즈 강아지 반려동물 택배 장난감 숏폼 제안',meta:['브랜드 숏폼','약 21초'],body:()=>document.querySelector('#proposal').innerHTML};
 const aprSource='https://kim-ujoong-portfolio.springycandy1.chatgpt.site/assets/';
@@ -80,7 +81,7 @@ function inlineCase(id){
  const project=projects[id];
  const source=document.createElement('div');
  source.innerHTML=project.body();
- const visuals=[...source.querySelectorAll('.detail-figure,.video-stage')].map(element=>element.outerHTML).join('');
+ const [result,...evidence]=source.querySelectorAll('.detail-figure,.video-stage');
  const roles={
   faq:'고객 문의 조사 · 비교 구성 · 영상 제작·편집',
   review:'리뷰 수집·분석 · 장면 기획 · AI 제작·편집',
@@ -90,8 +91,21 @@ function inlineCase(id){
   usp:'제품 특장점 선정 · 비교 이미지 기획·제작',
   partnership:'국내 의료진 섭외 · 조건 협상 · 한중 통역 지원'
  };
- const evidence=id==='review'?'<div class="detail-metrics"><div><b>500건</b><span>분석 리뷰</span></div><div><b>158건</b><span>관련 표현 포함</span></div><div><b>31.6%</b><span>분석 표본 내 비율</span></div></div>':'';
- return '<article class="inline-case" id="case-'+id+'"><span class="eyebrow">'+project.tag+'</span><h3>'+project.title+'</h3>'+evidence+visuals+renderIntent(id)+'<p class="project-role"><strong>담당</strong> '+roles[id]+'</p></article>';
+ const proof=evidence.map(element=>element.outerHTML).join('');
+ const evidenceLabel=id==='partnership'?'섭외 기준과 진행 과정 보기':'기획 과정과 참고 자료 보기';
+ return `<article class="inline-case" id="case-${id}">
+  <span class="eyebrow">${project.tag}</span><h3>${project.title}</h3>
+  <div class="inline-case-layout">
+   ${result.outerHTML}
+   <div class="inline-case-copy">
+    <p class="case-lead">${project.summary}</p>
+    <p class="project-role"><strong>담당</strong> ${roles[id]}</p>
+   </div>
+  </div>
+  <details class="disclosure case-disclosure"><summary>${evidenceLabel}</summary>
+   <div class="disclosure-body">${proof}${renderIntent(id)}</div>
+  </details>
+ </article>`;
 }
 document.querySelector('#customer-cases').innerHTML=['faq','review'].map(inlineCase).join('');
 document.querySelector('#additional-cases').innerHTML=['family','urgency','reference','usp'].map(inlineCase).join('');
@@ -117,7 +131,23 @@ function openProject(id){
  if(target)goToSection(target);
 }
 function lockScroll(){document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';}
-document.addEventListener('click',e=>{const open=e.target.closest('[data-open]');if(open){openProject(open.dataset.open);return;}const zoom=e.target.closest('[data-zoom]');if(zoom){const z=document.querySelector('#zoom-image');z.src=zoom.src;z.alt=zoom.alt;imageDialog.showModal();lockScroll();return;}const close=e.target.closest('.close-dialog');if(close){close.closest('dialog').close();}});
+document.addEventListener('click',event=>{
+ const open=event.target.closest('[data-open]');
+ if(open){openProject(open.dataset.open);return;}
+ const zoom=event.target.closest('[data-zoom]');
+ if(zoom){
+  const source=zoom.matches('img')?zoom:zoom.querySelector('img');
+  const image=document.querySelector('#zoom-image');
+  image.src=source.currentSrc||source.src;
+  image.alt=source.alt||zoom.getAttribute('aria-label');
+  lastFocused=zoom;
+  imageDialog.showModal();
+  lockScroll();
+  return;
+ }
+ const close=event.target.closest('.close-dialog');
+ if(close)close.closest('dialog').close();
+});
 document.querySelectorAll('dialog').forEach(dialog=>{dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());lockScroll();if(!document.querySelector('dialog[open]')&&lastFocused&&document.contains(lastFocused))lastFocused.focus({preventScroll:true});});});
 const queryInput=document.querySelector('#modal-query');
 function renderResults(q){const words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);const hits=Object.entries(projects).filter(([id,p])=>words.every(w=>(p.title+' '+p.summary+' '+p.keywords).toLowerCase().includes(w)));const container=document.querySelector('#search-results');container.replaceChildren();const summary=document.createElement('p');summary.className='result-summary';summary.textContent=words.length?`“${q}” 검색 결과 ${hits.length}건`:'관심 있는 경험을 골라보세요.';container.append(summary);if(!hits.length){const el=document.createElement('p');el.className='no-results';el.textContent='일치하는 경험이 없어요. 유튜브, 리뷰, 영상, 상세페이지로 검색해보세요.';container.append(el);}hits.forEach(([id,p])=>{const btn=document.createElement('button');btn.className='search-result';btn.dataset.open=id;const tag=document.createElement('small');tag.textContent=p.tag;const name=document.createElement('b');name.textContent=p.title;const description=document.createElement('p');description.textContent=p.summary;btn.append(tag,name,description);container.append(btn);});}
@@ -135,7 +165,7 @@ let spread=-1;
 function updateExpansion(){
  const enabled=canExpand.matches;
  layout.classList.toggle('has-scroll-expansion',enabled);
- const distance=Math.min(window.innerHeight*.72,560);
+ const distance=Math.min(window.innerHeight*.54,420);
  const progress=enabled?Math.min(1,Math.max(0,window.scrollY/distance)):0;
  if(progress===spread)return;
  spread=progress;
@@ -226,7 +256,7 @@ if(location.hash){
  followHash();
  window.addEventListener('load',followHash,{once:true});
 }
-document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
+document.addEventListener('keydown',e=>{if(e.target.matches('img[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
 
 
 // Export a self-contained copy using the public files on this page.
