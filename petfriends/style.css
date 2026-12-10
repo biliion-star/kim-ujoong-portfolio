@@ -149,12 +149,42 @@
   padding: 0 16px 16px;
 }
 
-.profile-details {
-  margin: 0 max(clamp(16px, 3vw, 24px), calc((100% - 980px) / 2)) 22px;
+.profile-section {
+  display: grid;
+  align-items: start;
+  gap: 12px 28px;
 }
 
-.profile-details .entry-profile {
-  margin-top: 5px;
+.portfolio .profile-section .section-title {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.profile-section .entry-profile {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.profile-section .entry-profile h3 {
+  margin: 0 0 3px;
+  font-size: 21px;
+}
+
+.profile-section .inline-profile {
+  min-width: 0;
+  padding: 0;
+}
+
+.profile-section .detail-table dt,
+.profile-section .detail-table dd {
+  padding-block: 8px;
+}
+
+@media (min-width: 601px) {
+  .profile-section {
+    grid-template-columns: minmax(175px, 1fr) minmax(0, 2.5fr);
+  }
 }
 
 .case-disclosure {
