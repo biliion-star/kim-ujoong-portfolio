@@ -1,292 +1,119 @@
-const figure=(src,alt,caption='')=>`<figure class="detail-figure"><img src="${src}" alt="${alt}" loading="lazy" data-zoom tabindex="0" role="button" aria-label="${alt} 확대 보기"><figcaption>${caption}</figcaption></figure>`;
-const section=(title,body)=>`<section class="detail-section"><h3>${title}</h3>${body}</section>`;
-const video=(src,poster,square=false)=>`<div class="video-stage${square?' square':''}"><video controls playsinline preload="metadata" poster="${poster}" aria-label="직접 기획·제작한 포트폴리오 영상"><source src="${src}" type="video/mp4">브라우저에서 동영상을 재생할 수 없습니다. <a href="${src}">영상 파일 열기</a></video></div>`;
-const projects={
- youtube:{tag:'개인 유튜브 채널 기획·운영',title:'시청자가 궁금해할 질문부터 설계했습니다.',summary:'구독자 105,192명. 대표 영상 조회수 168.4만 회, 클릭률 11.9%.',keywords:'유튜브 구독자 10만 영상 성과 데이터 스토리텔링 클릭률',meta:['본인 기획·운영','해외 뉴스·사건 스토리텔링','주 시청층 35~44세 남성'],body:()=>`<p class="detail-intro">해외 사건에 관한 여러 기사를 읽고, 인물·시점·배경을 연결해 8~10분 분량의 영상으로 구성했습니다. 주제 선정부터 게시 후 반응 분석까지 직접 운영했습니다.</p><div class="detail-key">채널 구독자 <b>105,192명</b><br>사람들이 클릭할 이유를 찾고, 다음 영상을 볼 이유까지 만들었습니다.</div><div class="detail-metrics"><div><b>168.4만</b><span>대표 영상 조회수</span></div><div><b>11.9%</b><span>대표 영상 노출 클릭률</span></div><div><b>4분 18초</b><span>평균 시청 지속 시간</span></div></div>${figure('assets/f1386ccb7f0eed5bafeb.webp','대표 영상 조회수 168.4만 회의 실제 분석 그래프','대표 영상의 실제 YouTube Analytics 화면. 해당 영상 구독자 증가 약 1,900명.')} ${section('기획의 출발점 | 정보보다 먼저, 질문 하나','<p>기사에 흩어진 인물과 사건을 모은 뒤 “왜 이런 일이 생겼을까?”라는 중심 질문을 골랐습니다. 첫 장면에서 궁금증을 만들고, 그 답을 이해하는 데 필요한 단서를 순서대로 배치했습니다.</p>')}${section('구성 방식 | 단서를 따라갈 수 있게','<ul><li><b>자료 조사:</b> 여러 해외 보도의 인물·사건·시점을 정리하고 연결되는 지점을 찾았습니다.</li><li><b>이야기 설계:</b> 질문 → 배경과 단서 → 해석 → 첫 질문에 대한 답 순서로 구성했습니다.</li><li><b>제목·썸네일:</b> 목표 시청층의 관심사와 댓글 반응을 참고해 클릭할 이유를 문구에 담았습니다.</li><li><b>게시 후 점검:</b> 클릭률과 시청 지속 시간, 댓글을 보며 다음 기획에 반영했습니다.</li></ul>')}${section('직접 맡은 범위','<p>자료 조사 · 스토리 구성 · 제목·썸네일 기획 · 영상 편집 · 업로드 · 반응 분석</p>')}`},
- thumbnail:{tag:'댓글 관찰 · 썸네일 개선',title:'타깃이 클릭할 이유는 댓글에 있었습니다.',summary:'뉴스 댓글에서 관심사와 감정 반응을 읽고 썸네일 문구를 변경했습니다.',keywords:'유튜브 썸네일 클릭률 개선 댓글 타깃 분석 데이터',meta:['실제 채널 개선 사례','문구 변경 전후 추이 관찰'],body:()=>`<p class="detail-intro">목표 시청층인 35~44세 남성이 관심을 가질 만한 뉴스와 댓글을 살폈습니다. 뉴스가 앞세운 소재와 댓글이 반응한 대목을 비교해, 썸네일에 넣을 표현을 찾았습니다.</p>${figure('assets/youtube-thumbnail-reach.webp','썸네일 문구 변경 시점을 표시한 YouTube Studio 도달범위 화면','빨간 화살표는 썸네일 문구를 변경한 시점입니다. 화면의 9.7%는 게시 이후 전체 기간 클릭률입니다.')} ${section('관찰 | 어떤 대목에서 반응하는가','<p>댓글에서 자주 언급되는 주제와 감정 표현을 확인했습니다. 댓글의 내용과 말투로 시청층을 가늠했으며, 이를 제 채널의 목표 시청층과 겹칠 수 있다는 가설로 삼았습니다.</p>')}${section('실행 | 같은 내용도 다르게 소개하기','<p>목표 시청층이 관심을 보일 만한 단어를 골라 기존 썸네일 문구를 바꿨습니다. 이후 YouTube Studio에서 변경 전후 클릭률 추이를 비교했고, 변경 이후 이전보다 높아진 흐름을 확인했습니다.</p>')}${section('배운 점 | 수치를 해석하는 범위까지','<p>시청자 반응에서 다음 표현의 실마리를 찾을 수 있었습니다. 다만 단일 영상의 전후 비교이므로 노출 대상이나 시점의 영향까지 분리한 실험은 아닙니다. 문구 변경만의 효과라고 단정하지 않습니다.</p>')}`},
- review:{tag:'리뷰 분석 기반 · 17초 영상',title:'고객이 반복한 말을, 눈에 보이는 장면으로.',summary:'리뷰 500건 중 158건에서 반복된 표현을 찾아 영상의 질감으로 바꿨습니다.',keywords:'영상 숏폼 리뷰 분석 고객 후기 탄력 촉촉 콜라겐 데이터',meta:['개인 분석·기획·제작 실습','약 17초','뷰티 제품'],poster:'assets/8aabde06c375fccab2cc.webp',category:'customer',cardTitle:'500건의 리뷰에서<br>영상의 질감을 찾다',cardDescription:'‘탱탱·촉촉’이라는 말을 장면으로',proof:'분석 리뷰 500건 · 관련 리뷰 158건',body:()=>`<p class="detail-intro">전체 리뷰 2,693건 중 수집한 500건을 분석했습니다. 그중 158건에서 ‘탱탱·탄력·촉촉·콜라겐’ 관련 키워드가 반복된 점에 주목했습니다.</p>${video('assets/974ac48b1addd5e40d9a.mp4','assets/8aabde06c375fccab2cc.webp')}<div class="detail-key"><b>500건 중 158건, 31.6%</b><br>반복되는 고객 표현을 영상의 색감·움직임·광택으로 바꿨습니다.</div>${figure('assets/e4746892a068e015df4c.webp','수집 리뷰 500건 중 관련 키워드가 포함된 리뷰 158건의 분석표','관련 키워드가 하나 이상 등장한 리뷰를 중복 없이 집계했습니다.')} ${section('인사이트 | 제품 설명보다 고객의 표현','<p>고객은 성분명뿐 아니라 사용 후 느낀 탄력과 수분감을 반복해서 말했습니다. 이 감각을 영상에서도 바로 떠올릴 수 있도록 만드는 것을 목표로 잡았습니다.</p>')}${section('표현 | 탄력은 움직임으로, 수분감은 광택으로','<p>분홍색 공장과 생산 라인을 공간 레퍼런스로 삼았습니다. 젤리가 눌렸다 돌아오는 움직임과 촉촉한 광택을 통해 탄력과 수분감을 직관적으로 연상시키고자 했습니다.</p>')}${section('본인 역할','<p>리뷰 수집·분석, 반복 키워드 선정, 콘셉트 기획, AI 영상 제작 및 편집을 담당했습니다.</p>')}`},
- faq:{tag:'고객 문의 기반 · 12초 영상',title:'“뭐가 다를까?” 구매 전 질문에 먼저 답하다.',summary:'AGE-R 제품 간 차이를 묻는 고객 문의를 비교형 영상으로 구성했습니다.',keywords:'영상 숏폼 문의 질문 FAQ 비교 에이지알 제품 선택',meta:['개인 기획·제작 실습','약 12초','제품 비교'],poster:'assets/b82e8d6f9c55cd55d92b.webp',category:'customer',cardTitle:'“AGE-R, 뭐가 다를까?”<br>문의가 기획이 되다',cardDescription:'기능 차이를 묻는 고객을 위한 비교 영상',proof:'제품 선택 질문 → 비교 콘텐츠',body:()=>`<p class="detail-intro">제품 문의에서 기능의 차이와 선택을 묻는 질문이 반복됐습니다. 소비자가 각 제품의 역할을 쉽게 비교할 수 있도록 약 12초의 영상으로 구성했습니다.</p>${video('assets/8d58810d46f617d03b78.mp4','assets/b82e8d6f9c55cd55d92b.webp')}${section('관찰 | 관심은 있지만 고르기 어려운 고객','<p>제품 자체를 모르는 고객뿐 아니라, 제품군 사이에서 선택을 망설이는 고객의 질문에 주목했습니다.</p>')}${section('기획 | 질문을 그대로 제목으로','<p>“AGE-R, 뭐가 다를까?”라는 질문으로 시작했습니다. 제품을 함께 보여주고 각 역할을 비교하는 방식으로, 선택에 필요한 정보를 짧게 전달하고자 했습니다.</p>')}${section('본인 역할','<p>고객 문의 관찰, 비교 콘텐츠 기획, 영상 제작·편집을 담당했습니다.</p>')}`},
- family:{tag:'구매자 맥락 기반 · 타깃 가설',title:'자녀를 위해 제품을 고르는 부모에게 주목했습니다',summary:'부모가 자녀에게 구매한 후기에서 가족 타깃 확장 가설을 찾았습니다.',keywords:'영상 숏폼 리뷰 후기 가족 타깃 구매자 선물',meta:['개인 기획·제작 실습','후기 관찰','타깃 확장 가설'],poster:'assets/dd254b2388ac6c15e642.webp',category:'customer',cardTitle:'사용자 뒤의 구매자,<br>가족을 발견하다',cardDescription:'부모가 자녀를 위해 구매한 후기에서 출발',proof:'구매 맥락을 콘텐츠로',body:()=>`<p class="detail-intro">메디큐브 레드라인 후기를 살피며 부모가 자녀를 위해 구매한 사례에 주목했습니다. 제품 사용자와 구매자가 다를 수 있다는 점을 타깃 확장 가설로 삼았습니다.</p>${video('assets/38b571f30164dbfd9708.mp4','assets/dd254b2388ac6c15e642.webp')}${section('기획 | 구매에 담긴 마음을 읽기','<p>사용자의 피부 고민과 함께 가족이 대신 고민하고 제품을 골라주는 마음을 연결했습니다. 제품의 기능 설명 외에도 구매 이유가 될 수 있는 맥락을 탐색했습니다.</p>')}${section('표현 | 가족을 향한 마음과 제품 연결','<p>가족을 향한 마음을 제품과 연결하는 정관장 광고의 음악적 분위기를 참고해, AI를 활용한 배경음악과 영상을 제작했습니다.</p>')}${section('본인 역할','<p>후기 관찰, 타깃 가설, 콘셉트 기획, AI 영상·음악 제작 및 편집을 담당했습니다.</p>')}`},
- urgency:{tag:'광고 레퍼런스 응용',title:'빨라지는 초침 소리로 광고의 마감을 알렸습니다',summary:'샴푸 광고 레퍼런스에 초침 소리와 마감 요소를 더해 제작했습니다.',keywords:'영상 숏폼 광고 레퍼런스 스니핏 마감 긴박감',meta:['개인 기획·제작 실습','레퍼런스 분석','표현 방식 응용'],poster:'assets/f49b0c58ec3fc59fc23d.webp',category:'reference',cardTitle:'초침 소리로<br>마감의 긴박감을',cardDescription:'샴푸 광고의 표현을 다른 제품에 적용',proof:'레퍼런스 → 연출 아이디어',body:()=>`<p class="detail-intro">스니핏에서 샴푸 광고의 노출 관련 지표와 게시 기간을 참고해 표현 방식을 살폈습니다. 이를 메디큐브 제품 영상에 응용하고, 점점 빨라지는 초침 소리와 마감 요소를 더했습니다.</p>${video('assets/70d0aa58b4022513b303.mp4','assets/f49b0c58ec3fc59fc23d.webp')}${section('기획 | 제품이 달라도 참고할 수 있는 구조','<p>레퍼런스의 제품군보다 “관심을 어떻게 만들고 행동을 촉구하는가”에 집중했습니다. 시간의 흐름을 소리로 느끼게 해 긴박감을 강화하고자 했습니다.</p>')}${section('본인 역할','<p>광고 레퍼런스 탐색, 장면과 사운드 기획, 영상 제작·편집을 담당했습니다.</p>')}`},
- reference:{tag:'타 분야 레퍼런스 응용',title:'반려견 영양제 광고의 연출을 뷰티 영상에 응용했습니다',summary:'반려견 오메가3 광고의 표현과 제품 공식 자료를 참고해 제작한 영상입니다.',keywords:'영상 숏폼 광고 레퍼런스 반려견 오메가3 스니핏',meta:['개인 기획·제작 실습','카테고리를 넘은 레퍼런스'],poster:'assets/abdfaaee4f395b615168.webp',category:'reference',cardTitle:'카테고리를 넘어<br>연출의 힌트를 찾다',cardDescription:'반려견 오메가3 광고를 표현 레퍼런스로',proof:'타 분야 표현을 제품에 응용',body:()=>`<p class="detail-intro">스니핏에서 반려견 오메가3 광고의 노출 관련 지표와 게시 기간을 확인하고, 표현 방식을 살폈습니다. 이 구조와 메디큐브 공식 홈페이지의 제품 자료를 참고해 영상을 제작했습니다.</p>${video('assets/05ea074abdcde125754b.mp4','assets/abdfaaee4f395b615168.webp')}${section('기획 | 같은 업종 안에서만 찾지 않기','<p>다른 제품군이라도 제품의 특징을 장면으로 보여주는 방식은 참고할 수 있다고 봤습니다. 전달할 메시지에 맞춰 표현을 다시 구성했습니다.</p>')}${section('본인 역할','<p>레퍼런스 탐색, 제품 자료 확인, 영상 기획·제작을 담당했습니다.</p>')}`},
- usp:{tag:'제품 USP 기반 · 이미지 콘텐츠',title:'미스트를 5cm와 20cm에서 뿌리면 어떻게 다를까?',summary:'미스트 분사 거리 5cm와 20cm에 따른 제형 차이를 비교하는 이미지입니다.',keywords:'영상 이미지 광고 USP 미스트 제형 비교 제품 특장점',meta:['개인 기획·제작 실습','제품 특장점 시각화'],poster:'assets/usp.webp',category:'reference',cardTitle:'5cm와 20cm,<br>제형의 차이를 한눈에',cardDescription:'분사 거리별 사용 장면을 비교한 이미지',proof:'제품 USP → 시각적 비교',body:()=>`<p class="detail-intro">제품의 독특한 제형을 시각적으로 보여주는 데 주목했습니다. 분사 거리에 따른 차이를 한 화면에서 비교해 호기심을 만들고자 했습니다.</p>${figure('assets/usp.webp','미스트의 5cm와 20cm 분사 거리에 따른 제형 차이 비교 이미지','제품의 분사 거리별 차이를 보여주기 위해 제작한 개인 실습 이미지.')} ${section('기획 | 기능을 읽기 전에 차이를 보게','<p>제품 썸네일의 문구를 참고해 5cm와 20cm를 비교하는 구성을 만들었습니다. 추상적인 특장점 대신 눈으로 구별할 수 있는 사용 조건을 보여주고자 했습니다.</p>')}`},
- detail:{tag:'현대홈쇼핑 H-Academy · 상세페이지 실습',title:'제품 설명 전에, 내 고민이라고 느끼게.',summary:'바삽 샴푸의 상세페이지 흐름·카피·Figma 제작을 담당했습니다.',keywords:'상세페이지 피그마 Figma 카피 샴푸 바삽 커머스 기획',meta:['상세페이지 흐름 설계','카피 작성','Figma 제작'],body:()=>`<p class="detail-intro">바삽 샴푸를 가상으로 소개하는 실습에서 두피·모발 고민에 대한 공감부터 제품 이해, 구매 제안으로 이어지는 상세페이지를 기획했습니다.</p>${figure('assets/614d50940cf393d417ef.webp','두피·모발 고민에서 시작하는 상세페이지 도입 구성','공포·공감·해결 순서로 구성한 상세페이지 첫 화면.')} ${section('흐름 | 고객이 이해할 순서로','<p>고민에 대한 공감 → 해결 방향 → 제품 강점 → 신뢰 근거 → 구매 제안 → 행동 촉구의 순서로 구성했습니다. 각 구간에서 다음 내용을 읽을 이유가 생기도록 헤드라인을 작성했습니다.</p>')}${section('피드백 | 판매 플랫폼에 맞게 수정하기','<p>플랫폼 특성에 맞는 구성이 필요하다는 피드백을 받았습니다. 기존 같은 라인 제품의 전개 방식을 참고해 첫 헤드라인과 정보 배치를 다듬었습니다.</p>')}${figure('assets/e92e85c4aa7ef6bb25a7.webp','바삽 샴푸 상세페이지 Figma 전체 작업 구성','이미지를 눌러 전체 작업 구성을 확대할 수 있습니다.')} ${section('본인 역할','<p>상세페이지 흐름 설계, 카피 작성, Figma 제작을 담당했습니다.</p>')}`},
- 'basap-ad':{tag:'현대홈쇼핑 H-Academy · 광고 제작 실습',title:'‘모발 재건축’을 이미지와 15초 영상으로.',summary:'바삽 제품 메시지를 이미지 광고 1종과 영상 광고 1종으로 확장했습니다.',keywords:'광고 메타 Meta 바삽 샴푸 영상 이미지 황결합 모발 재건축',meta:['본인 소재 기획·제작','이미지 1종','15초 영상 1종'],body:()=>`<p class="detail-intro">바삽 샴푸의 와디즈 출시를 알리기 위해 이미지 광고와 15초 영상 광고를 제작했습니다. 영상은 출시 사전 캠페인의 Meta 광고로 집행됐습니다.</p>${video('assets/basap-meta-video.mp4','assets/basap-meta-poster.webp',true)}${figure('assets/basap-video-exposure-result.webp','바삽 15초 영상 광고의 스니핏 노출 순위: 상위 24%, 636개 중 152위','15초 영상 광고 집행 결과 · 와디즈 오픈예정 광고 노출 순위 상위 24% (636개 중 152위) · 스니핏, 2026.12.01 확인')}${section('15초 영상 | 설명을 구조 장면으로 바꾸기','<p>개비스콘 광고의 긴급 구조 연출에서 착안했습니다. 머리카락이 끊어지는 순간 작은 작업자들이 출동하는 장면으로 바삽의 ‘모발 재건축’ 콘셉트를 전달했습니다.</p>')}${section('본인 역할','<p>이미지·영상 광고 소재의 콘셉트 기획과 제작을 담당했습니다.</p>')}`},
- shoot:{tag:'현대홈쇼핑 H-Academy · 팀 촬영 실습',title:'제품이 중심인 장면을 준비했습니다.',summary:'필요한 촬영 컷을 검토하고, 현장에서 모델 헤어 연출을 맡았습니다.',keywords:'촬영 디렉션 기획 바삽 모델 헤어 연출 협업 팀',meta:['팀 촬영 참여','5시간 촬영 계획','모델 헤어 연출'],body:()=>`<p class="detail-intro">상세페이지에 필요한 장면을 먼저 정하고, 5시간의 촬영을 전제로 모델과 컷을 구성한 팀 프로젝트입니다. 현장에서는 모델의 헤어 연출을 담당했습니다.</p>${figure('assets/basap-academy-shoot.webp','현대홈쇼핑 H-Academy 바삽 샴푸 팀 촬영 현장','팀 촬영 실습 현장. 본인은 모델의 헤어 정돈과 컷별 헤어 상태 조정을 담당했습니다.')} ${section('준비 | 어떤 정보가 장면에 담겨야 하는가','<p>제품 로고가 정면으로 보이는 컷과 손에 든 컷 등, 제품을 명확하게 보여주는 구도를 검토했습니다.</p>')}${section('현장 역할 | 컷마다 헤어 상태를 맞추기','<p>필요한 장면에 맞춰 모델의 머리 모양을 정돈했습니다. 조원들의 요청에 따라 촬영 중 헤어 상태를 조정했습니다.</p>')}${section('배운 점','<p>모델의 동작과 시선도 제품을 잘 보여주기 위한 요소라는 점을 배웠습니다. 촬영 전에 필요한 장면을 정리해야 제한된 시간 안에서 결과물을 만들 수 있었습니다.</p>')}`},
- partnership:{tag:'중국인 인플루언서·국내 의료진 협업',title:'함께할 사람을 찾고, 협업 조건을 맞추다.',summary:'국내 의료진 후보 10명 탐색, 섭외·역할·수익 배분 조건 협상을 맡았습니다.',keywords:'협업 인플루언서 중국어 HSK 섭외 협상 의료진 피부과 통역',meta:['국내 의료진 섭외 주도','조건 협상','한중 통역 지원'],body:()=>`<p class="detail-intro">중국인 인플루언서가 제안한 외국인 환자 유치 프로젝트에서 국내 피부과 의료진을 직접 탐색하고 섭외했습니다. 양측의 역할과 배분 조건을 협의하고 미팅에서 한중 통역을 지원했습니다.</p>${figure('assets/1d7bc5099066a4ef7b96.webp','중국인 인플루언서와 진행한 국내 의료진 협업 미팅','프로젝트 협업 현장. 중국어권 SNS 운영은 중국인 파트너가 담당했습니다.')} ${section('탐색 | 협업 의지가 있는 파트너 찾기','<p>성수·홍대·명동·강남 등 서울 주요 상권을 중심으로 Instagram에서 피부과 의료진 후보 10명을 추렸습니다. 복수 후보에게 협업 가능성과 중국인 환자 유치 의향을 확인한 뒤, 최종 1명과 미팅을 진행했습니다.</p>')}${section('협의 | 역할과 조건을 구체적으로','<p>의료진과 협업 범위와 참여자별 역할을 정리하고 수익 배분 조건을 협상했습니다. 양측이 취지를 이해할 수 있도록 미팅에서 간단한 한중 통역도 맡았습니다.</p>')}${section('본인과 파트너의 역할','<ul><li><b>본인:</b> 국내 의료진 탐색·섭외, 협업 범위와 배분 조건 협의, 미팅 한중 통역 지원</li><li><b>중국인 파트너:</b> 중국어권 SNS 채널 운영</li></ul>')}`},
- profile:{tag:'PROFILE · 김우중',title:'콘텐츠를 끝까지 만드는 사람, 김우중.',summary:'동물생명공학 전공, 유튜브 10만 구독자, 커머스 콘텐츠 제작 경험.',keywords:'소개 이력 전공 동물생명공학 도구 자격 학력 HSK 중국어',meta:[],body:()=>`<div class="profile-big"><img src="assets/profile-kuj.webp" alt="김우중 프로필"><div><h2 class="project-title">김우중</h2><p>콘텐츠 마케터 지원</p></div></div><div class="detail-key">관심을 끄는 표현을 찾고,<br>자료를 이야기로 엮고,<br>직접 만든 뒤 반응을 확인합니다.</div><dl class="detail-table"><dt>학력</dt><dd>중앙대학교 동물생명공학 전공<br>2013.03 ~ 2020.02</dd><dt>콘텐츠 운영</dt><dd>개인 유튜브 채널 기획·운영<br>채널 구독자 105,192명</dd><dt>직무 교육</dt><dd>현대홈쇼핑 H-Academy<br>MD &amp; 바잉 트랙 · 2026.09 ~ 교육 중</dd><dt>협업</dt><dd>중국인 인플루언서 협업<br>국내 의료진 섭외 · 조건 협상 · 한중 통역 지원</dd><dt>활용 도구</dt><dd>CapCut · Premiere Pro · Photoshop<br>Figma · Google Flow · Higgsfield</dd><dt>자격·어학</dt><dd>HSK 6급 · 축산기사 · 컴퓨터활용능력 2급</dd><dt>연락처</dt><dd><a href="mailto:hightz01@naver.com">hightz01@naver.com</a></dd></dl>${section('펫프렌즈에서 만들고 싶은 콘텐츠','<p>보호자가 실제로 궁금해하는 질문에서 시작하고 싶습니다. 제품을 고르는 기준, 사용하면서 겪는 불편, 리뷰에서 반복되는 만족을 쉬운 정보와 생생한 장면으로 풀겠습니다.</p>')}${section('전공을 연결하는 방식','<p>동물생명공학 전공의 배경지식은 자료를 이해하고 추가로 확인할 지점을 찾는 데 활용하겠습니다. 건강·영양 콘텐츠는 정확한 근거와 전문가 검토를 바탕으로 제작하겠습니다.</p>')}<a class="source-link" href="mailto:hightz01@naver.com">김우중에게 이메일 보내기</a>`}
-};
+'use strict';
+const $=s=>document.querySelector(s);
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// A downloaded single-file copy resolves the same media without a network connection.
+const assetCache=new Map();
+function assetURL(path){
+ const data=window.PORTFOLIO_ASSETS?.[path];if(!data)return path;
+ if(assetCache.has(path))return assetCache.get(path);
+ const [header,base64]=data.split(',');const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+ const url=URL.createObjectURL(new Blob([bytes],{type:header.slice(5,header.indexOf(';'))}));assetCache.set(path,url);return url;
+}
+const intentRows=id=>intentData[id]?section('관찰에서 콘텐츠로',`<div class="intent-explanation"><dl>${intentData[id].rows.map(([label,text])=>`<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(text)}</dd></div>`).join('')}</dl></div>`):'';
 
-projects.youtube.title='유튜브 콘텐츠 기획·운영 성과';
-projects.thumbnail.title='댓글 관찰을 통한 썸네일 문구 개선';
-projects.review.title='리뷰 속 탄력과 촉촉함을 17초 영상으로';
-projects.review.summary='리뷰 500건 중 158건에 탄력·촉촉함 등 관련 표현이 나왔습니다. 이 사용감을 젤리의 움직임과 광택으로 표현했습니다.';
-projects.review.cardTitle='리뷰 500건 분석을 활용한<br>사용감 표현 영상';
-projects.review.cardDescription='약 17초 · 젤리의 움직임과 광택으로 표현';
-projects.faq.title='AGE-R 제품을 고르는 고객에게 12초 비교 영상으로 답했습니다.';
-projects.faq.cardTitle='제품 차이를 묻는 문의를<br>비교형 영상으로 구성';
-projects.faq.cardDescription='약 12초 · AGE-R 제품의 역할 비교';
+projects.youtube.title='질문으로 시작하고, 반응으로 개선한 유튜브 채널';
+projects.youtube.body=()=>originalSections.youtube;
+projects.proposal={tag:'펫프렌즈 · 브랜드 숏폼 제안',title:'강아지가 더 잘 안다',summary:'보호자보다 먼저 택배를 반기고, 장난감을 즐기는 강아지로 전하는 브랜드 메시지.',keywords:'펫프렌즈 강아지 반려동물 택배 장난감 숏폼 제안',meta:['개인 기획·제작','콘셉트 · 장면 구성 · 영상 제작'],body:()=>originalSections.proposal};
 projects.detail.title='두피 고민에서 시작하는 바삽 상세페이지';
-projects['basap-ad'].title='바삽 샴푸 15초 광고, 노출 순위 상위 24%';
-projects['basap-ad'].summary='와디즈 출시 사전 캠페인에 집행한 15초 영상 광고가 스니핏 노출 순위 636개 중 152위를 기록했습니다.';
-projects.shoot.title='바삽 촬영 컷을 검토하고 모델의 헤어를 연출했습니다';
-projects.partnership.title='국내 의료진 후보 10명 중 1명과 미팅했습니다.';
-projects.story={tag:'유튜브 · 스토리 구성',title:'여러 자료를 하나의 이야기로 구성한 방식',summary:'자료 조사에서 중심 질문과 정보 배치까지의 기획 과정입니다.',keywords:'스토리 스토리텔링 자료 조사 기획 구성',meta:['개인 채널 기획·운영'],body:()=>document.querySelector('#story').innerHTML};
-projects.proposal={tag:'펫프렌즈 · 브랜드 숏폼 제안',title:'강아지가 더 잘 안다',summary:'자기 택배인 줄 아는 듯 상자를 먼저 물고 오는 강아지가 주인공인 브랜드 숏폼입니다.',keywords:'펫프렌즈 강아지 반려동물 택배 장난감 숏폼 제안',meta:['브랜드 숏폼','약 21초'],body:()=>document.querySelector('#proposal').innerHTML};
-const aprSource='https://kim-ujoong-portfolio.springycandy1.chatgpt.site/assets/';
-const intentData={
- review:{flow:'‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화',rows:[
- ['관찰한 내용','전체 리뷰 2,693건 중 Apify로 수집한 500건을 분석했습니다. 158건(31.6%)에 ‘탱탱·탄력·촉촉·콜라겐’ 중 하나 이상이 등장했습니다.'],
- ['기획 판단','고객이 후기에 남긴 사용감이 첫 장면에서 드러나도록 기획했습니다.'],
- ['영상에 반영','분홍색 공장과 생산라인을 공간 레퍼런스로 삼았습니다. 젤리가 눌리는 움직임으로 탄력을, 촉촉한 광택으로 수분감을 표현했습니다.']
- ],proofs:[['e74ef118e274cbc5063b.png','‘쫀쫀·촉촉’을 언급한 실제 후기']],refs:[['de785af525e0696569d6.jpg','공간·색감 레퍼런스 · 분홍색 공장']]},
- faq:{flow:'“AGE-R, 뭐가 다를까?”에 관한 문의글 관찰 → 제품별 역할 비교',rows:[
- ['관찰한 내용','제품 문의란에서 “어떤 제품을 추천하나요?”, “기능이 다른가요?”, “제품 간 차이점이 뭔가요?”처럼 선택과 기능 차이를 묻는 질문을 반복해서 확인했습니다.'],
- ['기획 판단','구매 전에 헷갈리는 제품별 역할을 비교할 수 있도록, 같은 기준으로 각 제품을 보여주기로 했습니다.'],
- ['영상에 반영','고객의 질문으로 영상을 열고, 약 12초 동안 각 제품과 역할을 순서대로 보여줬습니다.']
- ],proofs:[['36613b772953bec88e42.png','AGE-R 제품 선택·기능 비교에 관한 실제 문의글 6건']]},
- family:{flow:'부모가 자녀를 위해 구매한 후기 관찰 → 사용자와 구매자를 나눈 가족 타깃 기획',rows:[
- ['관찰한 내용','레드라인 후기에서 부모가 자녀의 피부 고민 때문에 제품을 고르고, 사용 후 경험을 남긴 사례를 확인했습니다.'],
- ['기획 판단','자녀의 피부 고민을 덜어주려는 부모도 콘텐츠의 독자가 될 수 있다고 보고, 가족을 대상으로 한 영상을 기획했습니다.'],
- ['레퍼런스 적용','정관장 광고에서 가족을 향한 마음을 제품과 연결하는 배경음악의 분위기를 참고했습니다. 이 감정의 흐름을 AI 영상과 음악으로 옮겼습니다.']
- ],proofs:[['6203cbb75577ddabf7b3.png','부모의 자녀용 레드라인 구매·사용 경험 후기 6건']],refs:[['53754630c43b5ca92a09.mp4','음악·감정 표현 레퍼런스 · 정관장 광고']]},
- urgency:{flow:'TS샴푸 광고의 마감 연출 관찰 → 초침 소리를 더해 긴박감 강화',rows:[
- ['레퍼런스 선정','APR 제작 당시 스니핏에서 TS샴푸 광고의 상위 4% 표시와 112일간 게시 기록을 확인하고, 관심을 끄는 표현을 살펴볼 대상으로 골랐습니다.'],
- ['기획 판단','제품 종류보다 “시간이 지나면 기회를 놓친다”는 마감 구조에 주목했습니다. 이 구조를 뷰티 제품 영상에 응용하고자 했습니다.'],
- ['영상에 반영','마감 요소에 점점 빨라지는 초침 소리를 더했습니다. 시간이 흐르는 감각을 시각과 소리로 함께 전달해 긴박감을 강화했습니다.']
- ],proofs:[['b76ad883d201cf932586.png','APR 제작 당시 확보한 TS샴푸 광고 참고 화면']],refs:[['2275cdd28d75e6157a5b.mp4','연출 레퍼런스 · TS샴푸 광고']]},
- reference:{flow:'반려견 오메가3 광고 표현 분석 → 제품 공식 B/F 자료를 활용한 뷰티 영상',rows:[
- ['레퍼런스 선정','스니핏에서 반려견 오메가3 광고의 상위 1% 표시와 446일간 게시 기록을 확인한 뒤, 다른 제품군에서도 응용할 표현을 찾았습니다.'],
- ['기획 판단','같은 업종의 광고에만 한정하지 않고, 제품의 특징과 변화를 장면으로 전달하는 방식에 주목했습니다.'],
- ['영상에 반영','광고의 표현 방식을 참고하고, 메디큐브 공식 홈페이지의 비포·애프터 자료를 제작에 활용했습니다.']
- ],proofs:[['0a7eede8a60c4cc0299a.png','APR 제작 당시 확보한 오메가3 광고 참고 지표'],['33a28399673de25138e5.png','영상 제작에 참고한 메디큐브 공식 비포·애프터 자료']],refs:[['d051a851323448bd7974.mp4','표현 레퍼런스 · 반려견 오메가3 광고']]},
- usp:{flow:'제품의 분사 거리별 제형 차이 관찰 → 5cm·20cm 비교 이미지',rows:[
- ['관찰한 내용','제품의 독특한 제형이 충분히 드러나지 않는다는 점에 주목했습니다.'],
- ['기획 판단','제품 특장점을 문장으로 설명하기보다, 분사 거리라는 사용 조건에 따라 달라지는 모습을 한눈에 보여주고자 했습니다.'],
- ['이미지에 반영','올리브영의 해당 제품 썸네일 문구를 참고해 5cm와 20cm를 나란히 배치했습니다. 거리별 차이를 비교하며 호기심을 느끼도록 구성했습니다.']
- ],proofs:[['baf3154c88c3fc82580b.png','제형 차이 기획의 출발점이 된 제품 참고 화면']],refs:[['7b963cd430e073f25cdd.png','카피 레퍼런스 · 올리브영 제품 썸네일']]},
- partnership:{flow:'국내 의료진 후보 탐색 → 협업 의향 확인 → 역할·배분 조건 조율',rows:[
- ['섭외 기준','성수·홍대·명동·강남 등 서울 주요 상권의 의료진을 Instagram에서 탐색하고 후보 10명을 추렸습니다.'],
- ['협업 진행','중국인 환자 유치 의향과 협업 가능성을 확인한 뒤 최종 1명과 미팅을 진행했습니다. 국내 의료진과 역할·배분 조건을 협의하고 한중 통역을 지원했습니다.']
- ]}
-};
-function renderIntent(id){
- const data=intentData[id];if(!data)return '';
- return '<div class="intent-explanation"><h4>콘텐츠 기획 의도</h4><p class="intent-flow">'+data.flow+'</p><dl>'+data.rows.map(([label,text])=>'<div><dt>'+label+'</dt><dd>'+text+'</dd></div>').join('')+'</dl></div>'+
- (data.proofs||[]).map(([file,label])=>'<figure class="intent-proof"><figcaption>'+label+'</figcaption><img src="'+aprSource+file+'" alt="'+label+'" loading="lazy" decoding="async"></figure>').join('')+
- ((data.refs||[]).length?'<div class="intent-references">'+data.refs.map(([file,label])=>'<a class="source-link" href="'+aprSource+file+'" target="_blank" rel="noopener">'+label+' ↗</a>').join('')+'</div>':'');
+projects.detail.body=()=>originalSections.detail;
+projects.shoot.title='팀 촬영 컷 세 장, 와디즈 상세페이지에 반영';
+projects.shoot.body=()=>originalSections.shoot+section('촬영 현장에서 맡은 역할','<p>필요한 촬영 컷을 검토하고, 현장에서는 모델의 헤어 상태를 정돈했습니다. 팀의 촬영 결과물 중 세 장이 실제 와디즈 상세페이지에 반영됐습니다.</p>')+figure('assets/basap-academy-shoot.webp','바삽 샴푸 팀 촬영 현장','촬영 컷 검토 · 현장 모델 헤어 연출');
+projects['basap-ad'].title='바삽 15초 광고, 노출 순위 상위 24%';
+projects['basap-ad'].summary='이미지·영상 소재를 기획·제작하고, 와디즈 출시 사전 Meta 광고에 활용했습니다.';
+projects['basap-ad'].body=()=>originalSections['basap-ad'];
+projects.faq.title='제품명만으로 알기 어려운 차이, 12초 비교 영상으로';
+projects.faq.summary='메디큐브 뷰티 디바이스의 제품별 용도를 묻는 질문에서 출발한 비교형 콘텐츠입니다.';
+projects.faq.body=()=>`<p class="detail-intro">제품 문의에서 “어떤 제품을 추천하나요?”, “기능이 다른가요?”, “제품 간 차이점이 뭔가요?”처럼 선택과 용도를 묻는 질문을 반복해서 확인했습니다. 제품명만으로 용도를 구분하기 어려운 고객에게 각 제품의 기능과 사용 목적을 간단히 설명하고자 했습니다.</p>${video('assets/8d58810d46f617d03b78.mp4','assets/b82e8d6f9c55cd55d92b.webp')}${section('기획 목적 | 반복되는 질문에 먼저 답하기','<p>제품별 용도를 묻는 반복 문의를 줄이고, 고객이 자신에게 맞는 제품을 고르는 데 도움이 되는 영상을 기획했습니다. “AGE-R, 뭐가 다를까?”라는 질문으로 시작해 각 제품과 역할을 약 12초 동안 비교했습니다.</p>')}${intentRows('faq')}${section('본인 역할','<p>고객 문의 관찰 · 비교 콘텐츠 기획 · 영상 제작·편집</p>')}<p class="detail-note">개인 기획·제작 실습입니다. 실제 문의 감소량이나 구매 전환 성과를 측정한 결과는 아닙니다.</p>`;
+projects.partnership.title='직접 찾은 파트너, 25%에서 32%로 높인 배분율';
+projects.partnership.summary='의료진 후보 10명 중 협업 대상 1명을 선정하고, 매출 확대 방향을 제안해 수익 배분 조건을 개선했습니다.';
+projects.partnership.meta=['국내 의료진 발굴·섭외','협업 조건 협상','한중 통역 지원'];
+projects.partnership.body=()=>`<p class="detail-intro">중국인 인플루언서와 외국인 환자 유치 관련 사업을 추진하며 국내에서 협업할 피부과 의료진을 찾았습니다.</p><div class="detail-metrics"><div><b>10명 → 1명</b><span>후보 조사 → 협업 대상 선정</span></div><div><b>25% → 32%</b><span>수익 배분율 협상</span></div><div><b>+7%p</b><span>최초 제안 대비 상향</span></div></div>${figure('assets/1d7bc5099066a4ef7b96.webp','중국인 인플루언서와 국내 의료진 협업 미팅','국내 의료진 섭외 · 조건 협의 · 미팅 한중 통역 지원')}${section('상황·과제 | 협업할 상대를 직접 찾기','<p>사업 취지에 맞는 의료진을 발굴하고, 협업 의사를 확인한 뒤 참여 조건과 수익 배분 비율을 협의하는 역할을 맡았습니다.</p>')}${section('행동 | 후보 조사에서 직접 제안까지','<p>성수·홍대·명동·강남 등 서울 주요 상권을 중심으로 피부과 의료진 후보 10명을 조사했습니다. 젊은 원장이 직접 운영하는 병원을 중심으로 후보를 검토하고, 인스타그램으로 연락해 협업 취지와 참여 방식을 설명했습니다. 협업 대상 1명을 선정한 뒤 역할과 참여 조건을 협의했습니다.</p>')}${section('협상 | 상대의 매출 확대와 연결한 제안','<p>상대 측이 처음 제시한 수익 배분율은 25%였습니다. 매출을 높여 상대방의 수익도 확대하는 방향으로 제안하며 배분율 상향을 협상했고, 최종적으로 32%의 조건을 확보했습니다.</p>')}${section('결과 | 배분율 7%p 상향','<p>의료진 후보 10명 중 협업 대상 1명을 선정하고, 수익 배분율을 25%에서 32%로 높였습니다. 상대의 이익과 연결한 제안으로 협업 조건을 개선했습니다.</p>')}${section('역할 구분','<ul><li><b>본인:</b> 국내 의료진 조사·섭외, 역할과 배분 조건 협상, 미팅 한중 통역 지원</li><li><b>중국인 파트너:</b> 중국어권 SNS 채널 운영</li></ul>')}`;
+projects.china={tag:'중국 어학연수 · 중국어 활용',title:'베이징과 상하이에서 쌓은 중국어 경험',summary:'세 차례의 중국 어학연수와 HSK 6급, 중국인 유학생 지원 및 협업 경험.',keywords:'중국 중국어 어학연수 유학 HSK 베이징 상하이 수도경제무역 화동이공 봉사',meta:['어학연수 3회','HSK 6급 · 185점','중국인 유학생 적응 지원'],body:()=>`<p class="detail-intro">베이징과 상하이에서 세 차례 어학연수를 했습니다. 이후 중국인 유학생의 학교생활 적응을 돕고, 중국인 인플루언서 협업 미팅에서 한중 통역을 지원했습니다.</p><div class="detail-key"><b>新 HSK 6급 · 185점</b><br>응시일 2019.10.13</div>${[['2017.12–2018.02','수도경제무역대학 · 베이징','language-study-2017-beijing.webp'],['2018.06–2018.08','화동이공대학 · 상하이','language-study-2018-shanghai.webp'],['2019.06–2019.08','수도경제무역대학 · 베이징','language-study-2019-beijing.webp']].map(([date,school,img])=>`<article class="study-entry"><span class="eyebrow">${date}</span><h3>${school}</h3>${figure('assets/'+img,school+' 어학연수 당시 사진',date+' · '+school)}</article>`).join('')}${section('중앙대학교 청룡봉사단 | 중국인 유학생 적응 지원','<p>2018.09–2018.12, 중국인 유학생 2명을 담당해 교내 시설을 안내하고 학교생활과 한국 생활에 적응할 수 있도록 지원했습니다.</p>')}${section('협업에서 활용한 중국어','<p>중국인 인플루언서와 국내 의료진이 협업 취지와 조건을 이해할 수 있도록 미팅에서 한중 통역을 지원했습니다.</p>')}`};
+projects.skills={tag:'업무 방식 · 활용 도구',title:'새롭게 시도하고, 함께 만들고, 반응으로 개선합니다.',summary:'목표지향성 · 협동성 · 추진력 · 새로운 시도를 선호하는 성향을 실제 행동으로 연결합니다.',keywords:'역량 도구 툴 포토샵 피그마 Figma 프리미어 캡컷 구글 플로우 Higgsfield 목표 협동 추진 도전',meta:['콘텐츠 기획·제작','고객 반응 분석','외부 파트너 협업'],body:()=>`<div class="skills-grid"><div><b>목표지향성</b><p>유튜브 운영 과정에서 클릭률과 시청 지속 시간을 확인하고, 클릭과 지속 시청을 위해 제목·썸네일·도입부를 수정했습니다.</p></div><div><b>협동성</b><p>중국인 인플루언서·의료진과 역할과 조건을 협의하고, 바삽 팀 촬영에서 컷 검토와 모델 헤어 연출을 맡았습니다.</p></div><div><b>추진력</b><p>의료진 후보를 직접 조사하고 SNS로 연락했으며, 협업 제안과 배분 조건 협상까지 진행했습니다.</p></div><div><b>새로운 시도</b><p>다른 분야의 광고 표현을 참고하고, Google Flow 등 생성형 AI 도구를 활용해 기획을 영상으로 제작했습니다.</p></div></div>${section('활용 도구','<dl class="detail-table"><dt>영상·편집</dt><dd>CapCut · Premiere Pro</dd><dt>이미지·구성</dt><dd>Photoshop · Figma</dd><dt>AI 제작</dt><dd>Google Flow · Higgsfield</dd><dt>분석·참고</dt><dd>YouTube Studio · 스니핏 · Excel</dd></dl>')}`};
+const oldProfile=projects.profile.body;
+projects.profile.title='새로운 시도를 콘텐츠로 만드는 김우중입니다.';
+projects.profile.body=()=>oldProfile().replace(/<dt>연락처<\/dt><dd>[\s\S]*?<\/dd>/,'').replace(/<a class="source-link" href="mailto:[\s\S]*?<\/a>/,'')+section('경험을 이어 온 방식','<p>콘텐츠를 직접 만들고 반응을 확인하며 다음 기획에 반영했습니다. 고객이 궁금해하는 것을 찾고, 필요한 사람과 협업해 결과물로 만드는 일을 계속하고 싶습니다.</p>');
+
+const cards=[
+ {id:'youtube',group:'experience',title:'유튜브 채널 운영',desc:'기획·제작·반응 분석',proof:'구독자 105,192명',type:'youtube'},
+ {id:'china',group:'experience',title:'중국 어학연수',desc:'베이징·상하이 / HSK 6급',img:'assets/language-study-2017-beijing.webp',className:'study-tile'},
+ {id:'partnership',group:'experience',title:'파트너 발굴·협상',desc:'후보 10명 → 1명 선정',proof:'배분율 25% → 32%',img:'assets/1d7bc5099066a4ef7b96.webp'},
+ {id:'proposal',group:'content',title:'펫프렌즈 광고 제안',desc:'강아지가 먼저 반기는 택배',img:'assets/petfriends-proposal-cover.jpg',badge:'브랜드 숏폼'},
+ {id:'faq',group:'content',title:'메디큐브 비교 영상',desc:'고객 질문에서 출발한 12초',img:'assets/b82e8d6f9c55cd55d92b.webp'},
+ {id:'basap-ad',group:'content',title:'바삽 광고 제작',desc:'15초 Meta 영상·이미지',proof:'노출 순위 상위 24%',img:'assets/basap-meta-poster.webp'},
+ {id:'detail',group:'content',title:'상세페이지 기획',desc:'흐름·카피·Figma',img:'assets/614d50940cf393d417ef.webp'},
+ {id:'review',group:'content',title:'리뷰 기반 영상',desc:'리뷰 500건 분석 → 17초',img:'assets/8aabde06c375fccab2cc.webp'},
+ {id:'shoot',group:'content',title:'제품 촬영 협업',desc:'촬영 컷 검토·모델 헤어 연출',img:'assets/basap-academy-shoot.webp'},
+ {id:'family',group:'more',title:'가족 타깃 콘텐츠',desc:'후기에서 발견한 구매 맥락',img:'assets/dd254b2388ac6c15e642.webp'},
+ {id:'urgency',group:'more',title:'마감 연출 영상',desc:'장면·초침 소리로 긴박감 표현',img:'assets/f49b0c58ec3fc59fc23d.webp'},
+ {id:'reference',group:'more',title:'타 분야 광고 응용',desc:'반려견 광고에서 얻은 힌트',img:'assets/abdfaaee4f395b615168.webp'},
+ {id:'usp',group:'more',title:'제품 USP 시각화',desc:'5cm·20cm 분사 거리 비교',img:'assets/usp.webp'},
+ {id:'skills',group:'profile',title:'업무 방식·도구',desc:'직접 만들고, 함께 개선하기',img:'assets/e92e85c4aa7ef6bb25a7.webp'},
+ {id:'profile',group:'profile',title:'김우중 소개',desc:'전공·교육·자격·경험',img:'assets/profile-kuj.webp',className:'profile-card-image'}
+];
+let filter='all',query='';
+const catalog=$('#catalog');
+function cardHTML(c){
+ const visual=c.type==='youtube'?'<small>CONTENTS CREATOR</small><strong>10만</strong><span class="tile-line"></span>':`<img src="${assetURL(c.img)}" alt="${escapeHTML(c.title)}" loading="lazy" decoding="async">`;
+ return `<button class="experience-card" data-open="${c.id}" aria-label="${escapeHTML(c.title)} 상세 보기" aria-haspopup="dialog"><span class="card-image ${c.className||''} ${c.type==='youtube'?'youtube-tile':''}">${visual}${c.badge?`<span class="card-badge">${c.badge}</span>`:''}<span class="card-plus" aria-hidden="true">＋</span></span><span class="card-title">${c.title}</span><span class="card-desc">${c.desc}</span>${c.proof?`<span class="card-proof">${c.proof}</span>`:''}</button>`;
 }
-
-function inlineCase(id){
- const project=projects[id];
- const source=document.createElement('div');
- source.innerHTML=project.body();
- const [result,...evidence]=source.querySelectorAll('.detail-figure,.video-stage');
- const roles={
-  faq:'고객 문의 조사 · 비교 구성 · 영상 제작·편집',
-  review:'리뷰 수집·분석 · 장면 기획 · AI 제작·편집',
-  family:'후기 관찰 · 콘셉트 · AI 영상·음악 · 편집',
-  urgency:'광고 탐색 · 장면·사운드 기획 · 편집',
-  reference:'레퍼런스 탐색 · 제품 자료 확인 · 제작',
-  usp:'제품 특장점 선정 · 비교 이미지 기획·제작',
-  partnership:'국내 의료진 섭외 · 조건 협상 · 한중 통역 지원'
- };
- const proof=evidence.map(element=>element.outerHTML).join('');
- const evidenceLabel=id==='partnership'?'섭외 기준과 진행 과정 보기':'기획 과정과 참고 자료 보기';
- return `<article class="inline-case" id="case-${id}">
-  <span class="eyebrow">${project.tag}</span><h3>${project.title}</h3>
-  <div class="inline-case-layout">
-   ${result.outerHTML}
-   <div class="inline-case-copy">
-    <p class="case-lead">${project.summary}</p>
-    <p class="project-role"><strong>담당</strong> ${roles[id]}</p>
-   </div>
-  </div>
-  <details class="disclosure case-disclosure"><summary>${evidenceLabel}</summary>
-   <div class="disclosure-body">${proof}${renderIntent(id)}</div>
-  </details>
- </article>`;
-}
-document.querySelector('#customer-cases').innerHTML=['faq','review'].map(inlineCase).join('');
-document.querySelector('#additional-cases').innerHTML=['family','urgency','reference','usp'].map(inlineCase).join('');
-const collaboration=document.querySelector('#collaboration');
-collaboration.querySelector('.partner-card').outerHTML=inlineCase('partnership');
-const profileSource=document.createElement('div');
-profileSource.innerHTML=projects.profile.body();
-document.querySelector('#about').insertAdjacentHTML('beforeend','<div class="inline-profile">'+profileSource.querySelector('.detail-table').outerHTML+'</div>');
-document.querySelectorAll('.intro-panel [data-open="profile"]').forEach(button=>{
- const link=document.createElement('a');
- link.href='#about';
- link.textContent='소개·이력';
- button.replaceWith(link);
-});
-
-const searchDialog=document.querySelector('#search-dialog');
-const imageDialog=document.querySelector('#image-dialog');
-let lastFocused=null;
-function openProject(id){
- const specialTargets={profile:'about',story:'story',proposal:'proposal',thumbnail:'improvement'};
- const target=document.getElementById(specialTargets[id]||'case-'+id);
- if(searchDialog.open){lastFocused=null;searchDialog.close();}
- if(target)goToSection(target);
-}
-function lockScroll(){document.body.style.overflow=document.querySelector('dialog[open]')?'hidden':'';}
-document.addEventListener('click',event=>{
- const open=event.target.closest('[data-open]');
- if(open){openProject(open.dataset.open);return;}
- const zoom=event.target.closest('[data-zoom]');
- if(zoom){
-  const source=zoom.matches('img')?zoom:zoom.querySelector('img');
-  const image=document.querySelector('#zoom-image');
-  image.src=source.currentSrc||source.src;
-  image.alt=source.alt||zoom.getAttribute('aria-label');
-  lastFocused=zoom;
-  imageDialog.showModal();
-  lockScroll();
-  return;
- }
- const close=event.target.closest('.close-dialog');
- if(close)close.closest('dialog').close();
-});
-document.querySelectorAll('dialog').forEach(dialog=>{dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());lockScroll();if(!document.querySelector('dialog[open]')&&lastFocused&&document.contains(lastFocused))lastFocused.focus({preventScroll:true});});});
-const queryInput=document.querySelector('#modal-query');
-function renderResults(q){const words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);const hits=Object.entries(projects).filter(([id,p])=>words.every(w=>(p.title+' '+p.summary+' '+p.keywords).toLowerCase().includes(w)));const container=document.querySelector('#search-results');container.replaceChildren();const summary=document.createElement('p');summary.className='result-summary';summary.textContent=words.length?`“${q}” 검색 결과 ${hits.length}건`:'관심 있는 경험을 골라보세요.';container.append(summary);if(!hits.length){const el=document.createElement('p');el.className='no-results';el.textContent='일치하는 경험이 없어요. 유튜브, 리뷰, 영상, 상세페이지로 검색해보세요.';container.append(el);}hits.forEach(([id,p])=>{const btn=document.createElement('button');btn.className='search-result';btn.dataset.open=id;const tag=document.createElement('small');tag.textContent=p.tag;const name=document.createElement('b');name.textContent=p.title;const description=document.createElement('p');description.textContent=p.summary;btn.append(tag,name,description);container.append(btn);});}
-function openSearch(q=''){lastFocused=document.activeElement;queryInput.value=q;renderResults(q);if(!searchDialog.open)searchDialog.showModal();lockScroll();queryInput.focus();}
-document.querySelector('#mobile-search').addEventListener('click',()=>openSearch());
-document.querySelector('.intro-panel .search-form').addEventListener('submit',e=>{e.preventDefault();openSearch(document.querySelector('#experience-search').value);});
-document.querySelector('.modal-search').addEventListener('submit',e=>{e.preventDefault();renderResults(queryInput.value);});
-queryInput.addEventListener('input',()=>renderResults(queryInput.value));
-document.querySelectorAll('[data-search]').forEach(btn=>btn.addEventListener('click',()=>openSearch(btn.dataset.search)));
-const layout=document.querySelector('.layout');
-const introPanel=document.querySelector('.intro-panel');
-const canExpand=window.matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)');
-let spread=-1;
-
-function updateExpansion(){
- const enabled=canExpand.matches;
- layout.classList.toggle('has-scroll-expansion',enabled);
- const distance=Math.min(window.innerHeight*.54,420);
- const progress=enabled?Math.min(1,Math.max(0,window.scrollY/distance)):0;
- if(progress===spread)return;
- spread=progress;
- layout.style.setProperty('--spread',progress*progress*(3-2*progress));
- layout.style.setProperty('--fold',4*progress*(1-progress));
- layout.style.setProperty('--intro-opacity',Math.max(0,1-progress*1.35));
- introPanel.inert=enabled&&progress>=.76;
-}
-
-const mainHeader=document.querySelector('.mobile-header');
-const tabs=document.querySelector('.tabs');
-const navLinks=[...tabs.querySelectorAll('a')];
-const trackedSections=[...document.querySelectorAll('#home,main > section[id]')];
-let currentNavGroup='';
-
-function updateNav(){
- const navigationHeight=mainHeader.offsetHeight+tabs.offsetHeight;
- const marker=navigationHeight+16;
- document.documentElement.style.setProperty('--navigation-height',navigationHeight+'px');
- let active='home';
- for(const section of trackedSections){
-  if(section.getBoundingClientRect().top<=marker+1)active=section.id;
- }
- if(currentNavGroup===active)return;
- currentNavGroup=active;
- layout.dataset.section=active;
- navLinks.forEach(link=>{
-  const selected=link.hash==='#'+active;
-  link.classList.toggle('active',selected);
-  if(selected)link.setAttribute('aria-current','location');
-  else link.removeAttribute('aria-current');
-  if(selected){
-   const container=tabs.getBoundingClientRect(),item=link.getBoundingClientRect();
-   if(item.left<container.left+12)tabs.scrollLeft-=container.left+12-item.left;
-   else if(item.right>container.right-12)tabs.scrollLeft+=item.right-container.right+12;
-  }
+function renderCatalog(){
+ const words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const hits=cards.filter(c=>{
+  const category=filter==='all'||(filter==='content'&&['content','more'].includes(c.group))||(filter==='collaboration'&&['partnership','shoot'].includes(c.id))||(filter==='china'&&c.id==='china')||(filter==='profile'&&c.group==='profile');
+  const p=projects[c.id];
+  return category&&words.every(w=>(c.title+' '+c.desc+' '+p.title+' '+p.summary+' '+p.keywords).toLowerCase().includes(w));
  });
+ const groups=filter==='all'&&!query?[['experience','어떤 경험이 궁금하세요?','이미지를 눌러 자세히 보기'],['content','직접 만든 콘텐츠','기획부터 제작까지'],['more','표현의 폭을 넓히는 시도','고객·제품·레퍼런스에서 찾은 아이디어'],['profile','함께 일할 김우중','전공과 경험, 그리고 일하는 방식']]:[['filtered',query?`“${query}” 검색 결과`:({content:'직접 만든 콘텐츠',collaboration:'함께 만든 경험',china:'중국어로 연결한 경험',profile:'김우중을 소개합니다'})[filter],hits.length+'개의 경험 · 클릭하면 상세 보기']];
+ catalog.innerHTML=groups.map(([id,title,sub])=>{const list=id==='filtered'?hits:hits.filter(c=>c.group===id);return list.length?`<section class="catalog-section"><div class="section-heading"><h2>${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p></div><div class="card-grid">${list.map(cardHTML).join('')}</div></section>`:'';}).join('')||'<p class="empty">검색 결과가 없어요.<br>유튜브, 광고, 협업, 중국어로 다시 찾아보세요.</p>';
+ $('#catalog-status').textContent=`${hits.length}개의 경험을 표시했습니다.`;
+ document.querySelectorAll('[data-filter]').forEach(b=>{const selected=b.dataset.filter===filter;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
 }
+function setFilter(value){filter=value;query='';$('#catalog-query').value='';$('#experience-search').value='';renderCatalog();if(innerWidth<=900)$('#main').scrollIntoView({behavior:'instant'});}
+function search(value){filter='all';query=value.trim();$('#catalog-query').value=query;$('#inline-search').hidden=false;renderCatalog();$('#main').scrollIntoView({behavior:'instant'});}
 
-function updatePage(){
- updateExpansion();
- updateNav();
+const dialog=$('#project-dialog'),scrollArea=$('#project-scroll'),imageDialog=$('#image-dialog');
+let returnFocus=null,imageReturnFocus=null,previousHash='',changingHash=false;
+function lockScroll(){document.body.classList.toggle('modal-open',!!document.querySelector('dialog[open]'));}
+function openProject(id,fromHash=false){
+ const p=projects[id];if(!p)return;
+ if(!dialog.open){returnFocus=document.activeElement;previousHash=location.hash.startsWith('#project=')?'':location.hash;}
+ $('#project-body').querySelectorAll('video').forEach(v=>v.pause());
+ $('#dialog-tag').textContent=cards.find(c=>c.id===id)?.title||p.tag;
+ $('#project-tag').textContent=p.tag;$('#project-title').textContent=p.title;$('#project-summary').textContent=p.summary;
+ $('#project-meta').innerHTML=p.meta.map(t=>`<span>${escapeHTML(t)}</span>`).join('');
+ $('#project-body').innerHTML=p.body().replace(/(src|poster|href)="(assets\/[^"<>]+)"/g,(_,attr,path)=>`${attr}="${assetURL(path)}"`);
+ if(['review','family','urgency','reference','usp'].includes(id))$('#project-body').insertAdjacentHTML('beforeend',intentRows(id));
+ $('#project-body').querySelectorAll('[src],[poster],a[href]').forEach(el=>{for(const attr of ['src','poster','href']){const value=el.getAttribute(attr);if(value?.startsWith('assets/'))el.setAttribute(attr,assetURL(value));}});
+ $('#project-body').querySelectorAll('video').forEach(v=>v.load());
+ // Keep every piece of case evidence visible during scrolling.
+ $('#project-body').querySelectorAll('details').forEach(d=>d.open=true);
+ $('#project-body').querySelectorAll('figure img').forEach(img=>{img.dataset.zoom='';img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',(img.alt||'작업 이미지')+' 확대 보기');});
+ if(!dialog.open)dialog.showModal();lockScroll();scrollArea.scrollTop=0;scrollArea.focus({preventScroll:true});
+ if(!fromHash)history.replaceState(null,'','#project='+encodeURIComponent(id));
+ updateProgress();
 }
-let frame=0;
-function scheduleUpdate(){
- if(frame)return;
- frame=requestAnimationFrame(()=>{
-  frame=0;
-  updatePage();
- });
-}
-window.addEventListener('scroll',scheduleUpdate,{passive:true});
-window.addEventListener('resize',scheduleUpdate,{passive:true});
-canExpand.addEventListener('change',scheduleUpdate);
-updatePage();
-
-function revealSection(target){
- for(let ancestor=target;ancestor;ancestor=ancestor.parentElement){
-  if(ancestor instanceof HTMLDetailsElement)ancestor.open=true;
- }
-}
-
-function goToSection(target){
- revealSection(target);
- const isHome=target.id==='home'||target.id==='main';
- if(isHome)window.scrollTo({top:0,behavior:'instant'});
- else {
-  target.scrollIntoView({behavior:'instant',block:'start'});
-  updatePage();
-  target.scrollIntoView({behavior:'instant',block:'start'});
- }
- updatePage();
- history.replaceState(null,'','#'+target.id);
-}
-
-document.addEventListener('click',event=>{
- const link=event.target.closest('a[href^="#"]');
- if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- const target=document.getElementById(link.hash.slice(1));
- if(!target)return;
- event.preventDefault();
- goToSection(target);
+function updateProgress(){const max=scrollArea.scrollHeight-scrollArea.clientHeight;const pc=max>0?Math.round(scrollArea.scrollTop/max*100):100;$('#reading-status').textContent=pc>=98?'모든 내용을 확인했습니다.':`작업 과정 살펴보기 · ${pc}%`;}
+scrollArea.addEventListener('scroll',updateProgress,{passive:true});
+$('#popup-top').addEventListener('click',()=>scrollArea.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+dialog.addEventListener('close',()=>{dialog.querySelectorAll('video').forEach(v=>v.pause());lockScroll();if(location.hash.startsWith('#project='))history.replaceState(null,'',location.pathname+location.search+previousHash);if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});});
+imageDialog.addEventListener('close',()=>{lockScroll();if(imageReturnFocus?.isConnected)imageReturnFocus.focus({preventScroll:true});});
+document.addEventListener('click',e=>{
+ const close=e.target.closest('[data-close]');if(close){close.closest('dialog').close();return;}
+ const opener=e.target.closest('[data-open]');if(opener){openProject(opener.dataset.open);return;}
+ const zoom=e.target.closest('[data-zoom]');if(zoom){const img=zoom.matches('img')?zoom:zoom.querySelector('img');if(!img)return;imageReturnFocus=zoom;$('#zoom-image').src=img.currentSrc||img.src;$('#zoom-image').alt=img.alt;imageDialog.showModal();$('.image-scroll').scrollTop=0;lockScroll();return;}
+ const filterButton=e.target.closest('[data-filter]');if(filterButton){setFilter(filterButton.dataset.filter);return;}
+ const keyword=e.target.closest('[data-search]');if(keyword){search(keyword.dataset.search);return;}
+ const anchor=e.target.closest('a[href^="#"]');if(anchor){const hash=anchor.getAttribute('href');if(hash==='#home'){e.preventDefault();setFilter('all');window.scrollTo({top:0,behavior:'smooth'});return;}const target=dialog.open?$('#project-body').querySelector(hash):null;if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}}
 });
-
-function followHash(){
- const target=document.getElementById(location.hash.slice(1));
- if(target)goToSection(target);
-}
-window.addEventListener('hashchange',followHash);
-if(location.hash){
- followHash();
- window.addEventListener('load',followHash,{once:true});
-}
-document.addEventListener('keydown',e=>{if(e.target.matches('img[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
-
-
-// Export a self-contained copy using the public files on this page.
-let preparingDownload=false;
-document.querySelectorAll('[data-download]').forEach(link=>link.addEventListener('click',async e=>{
- e.preventDefault();if(preparingDownload)return;preparingDownload=true;
- const label=link.textContent;link.textContent='파일 준비 중…';link.setAttribute('aria-busy','true');
- try{
-  let output;
-  if(location.protocol==='file:'){
-   const copy=document.documentElement.cloneNode(true);
-   copy.querySelectorAll('dialog[open]').forEach(d=>d.removeAttribute('open'));
-   copy.querySelector('body').style.overflow='';
-   copy.querySelectorAll('[data-download]').forEach(a=>{a.textContent=a===link?'HTML 다운로드':a.textContent;a.removeAttribute('aria-busy');});
-   output='<!doctype html>\n'+copy.outerHTML;
-  }else{
-   const fetchText=async path=>{const r=await fetch(new URL(path,location.href));if(!r.ok)throw Error('파일을 불러오지 못했습니다.');return r.text();};
-   const [page,css,script]=await Promise.all(['index.html','style.css','app.js'].map(fetchText));
-   output=page.replace(/<link rel="stylesheet" href="style\.css(?:\?[^"<>]*)?">/,'<style>'+css+'</style>');
-   output=output.replace(/<script src="app\.js(?:\?[^"<>]*)?"><\/script>/,'<scr'+'ipt>'+script+'</scr'+'ipt>');
-   const refs=[...new Set(output.match(/assets\/[A-Za-z0-9_.-]+/g)||[])];
-   const embedded=new Map();let next=0;
-   async function worker(){while(next<refs.length){const ref=refs[next++];const response=await fetch(new URL(ref,location.href));if(!response.ok)throw Error('이미지 또는 영상을 불러오지 못했습니다.');const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});embedded.set(ref,data);}}
-   await Promise.all([worker(),worker(),worker()]);
-   for(const ref of refs.sort((a,b)=>b.length-a.length))output=output.split(ref).join(embedded.get(ref));
-  }
-  const url=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='김우중_펫프렌즈_포트폴리오.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
- }catch(error){alert('다운로드를 준비하지 못했습니다. 잠시 후 다시 시도해주세요.');}
- finally{preparingDownload=false;link.textContent=label;link.removeAttribute('aria-busy');}
-}));
+document.addEventListener('keydown',e=>{if(e.target.matches('[data-zoom]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click();}});
+// Close on a true backdrop click, not when selecting or dragging case content.
+for(const d of [dialog,imageDialog]){let downOnBackdrop=false;d.addEventListener('pointerdown',e=>{downOnBackdrop=e.target===d;});d.addEventListener('click',e=>{if(e.target!==d||!downOnBackdrop)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});}
+$('.search-form').addEventListener('submit',e=>{e.preventDefault();search($('#experience-search').value);});
+$('#inline-search').addEventListener('submit',e=>{e.preventDefault();search($('#catalog-query').value);});
+$('#catalog-query').addEventListener('input',e=>{query=e.target.value;filter='all';renderCatalog();});
+$('#search-toggle').addEventListener('click',()=>{$('#inline-search').hidden=!$('#inline-search').hidden;if(!$('#inline-search').hidden)$('#catalog-query').focus();});
+$('#clear-search').addEventListener('click',()=>{setFilter('all');$('#inline-search').hidden=true;});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#project='))openProject(decodeURIComponent(location.hash.slice(9)),true);else if(dialog.open)dialog.close();});
+renderCatalog();
+if(location.hash.startsWith('#project='))openProject(decodeURIComponent(location.hash.slice(9)),true);
