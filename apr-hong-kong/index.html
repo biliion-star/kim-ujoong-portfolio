@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김우중 · APR 홍콩 뷰티 콘텐츠 마케팅 포트폴리오</title>
+<style>
+:root{color-scheme:light;--ink:#252525;--muted:#404040;--line:#dedbd8;--paper:#fff;--canvas:#fff;--red:#cf292e;--soft:#fdf1f1;--top:65px;--font:"NanumSquare",Arial,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 24px)}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.65 var(--font);overflow-wrap:anywhere;word-break:keep-all}
+a{color:inherit}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.17;letter-spacing:-.045em}
+.skip{position:fixed;z-index:50;top:8px;left:8px;transform:translateY(-140%);background:white;padding:8px 14px}.skip:focus{transform:none}
+.top{position:sticky;z-index:10;top:0;background:#fff;border-bottom:1px solid var(--line)}
+.top-inner{height:var(--top);max-width:1570px;margin:auto;padding:0 clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.identity,.top-link{text-decoration:none}.identity{display:inline-flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em;line-height:1.25}
+.identity-mark{width:13px;height:13px;background:var(--red);display:inline-block;flex:none}
+.identity small{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}.top-link{font-size:13px;color:var(--muted)}.top-link:hover{color:var(--red)}
+.layout{max-width:1570px;margin:auto;padding:26px clamp(18px,4vw,60px) 60px;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,10vw,138px);align-items:start;gap:clamp(13px,1.6vw,24px)}
+.sidebar{grid-column:2;grid-row:1;position:sticky;top:calc((100dvh + var(--top)) / 2);transform:translateY(-50%);max-height:calc(100dvh - var(--top) - 48px);overflow:auto;scrollbar-width:thin;align-self:start;padding:8px 10px 12px 2px}
+.nav-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 3px 14px 0;font-size:14px;font-weight:750}
+.rail{position:relative;padding-left:18px}.rail::before{content:"";position:absolute;top:var(--rail-start,15px);bottom:var(--rail-end,16px);left:4px;width:1px;background:#d3ceca}
+.rail-travel{position:absolute;top:var(--rail-y,0px);left:4px;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff;pointer-events:none;z-index:1;opacity:0;transition:top .34s cubic-bezier(.22,.7,.3,1),opacity .2s}
+.rail.has-current .rail-travel{opacity:1}
+.rail:not(.has-current) .rail-travel{transition:none}
+.rail-group:not(.active) .rail-sub{display:none}
+.rail a{scroll-margin-block:42px}
+.rail-group{margin-bottom:11px}
+.rail-main{position:relative;display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #b9b4b0;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;text-decoration:none;background:var(--canvas)}
+.rail-main::before{content:"";position:absolute;right:100%;width:14px;height:1px;background:#bdb9b5}.rail-main::after{content:"";position:absolute;left:-19px;width:7px;height:7px;border-radius:100%;background:#a9a49f}
+.sidebar .rail-main{gap:4px;padding-inline:6px;transform-origin:left center;transition:transform .32s cubic-bezier(.2,.75,.3,1.28),background-color .2s,border-color .2s,color .2s}
+.sidebar .rail-group:has(+ .active) .rail-main,.sidebar .rail-group.active + .rail-group .rail-main{transform:scale(1.025)}
+.sidebar .rail-group.active .rail-main{transform:scale(1.075)}
+.rail-main .n{font:700 10px/1 Arial,sans-serif;color:var(--red)}
+.rail-group.active .rail-main,.rail-main[aria-current="location"]{background:var(--soft);border-color:var(--red);color:#982028}
+.rail-sub{display:block;font-size:11px;color:var(--muted);text-decoration:none;line-height:1.55;padding:3px 6px 3px 24px;position:relative;margin-left:9px}
+.sidebar .rail-sub{margin-left:2px;padding-left:17px;padding-right:0}
+.rail-sub::before{content:"";width:10px;height:1px;background:var(--line);position:absolute;left:5px;top:11px}.rail-sub[aria-current="location"]{color:#982028;font-weight:700}.rail-sub[aria-current="location"]::before{background:var(--red)}
+.rail a:hover{color:var(--red)}
+.mobile-nav{display:none}main{grid-column:1;grid-row:1;min-width:0;display:grid;gap:0}
+.sheet{background:var(--paper);padding:clamp(32px,4.5vw,70px) clamp(12px,3vw,45px);min-height:560px;display:flex;flex-direction:column;position:relative;min-width:0}
+.sheet + .sheet{padding-top:clamp(36px,5.5vw,84px)}
+.chapter{display:flex;align-items:center;gap:9px;color:var(--red);font-size:12px;line-height:1.4;font-weight:750;letter-spacing:.02em;margin-bottom:19px}
+.sheet h2{font-size:clamp(30px,3.45vw,57px);font-weight:800}
+.lead{color:var(--muted);margin-top:15px;max-width:62ch;font-size:clamp(14px,1.25vw,17px)}
+.block{margin-top:clamp(23px,3.1vw,43px);margin-bottom:clamp(20px,3vw,38px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,2.6vw,32px);min-width:0}.split>*{min-width:0}
+.cover{min-height:clamp(515px,calc(100svh - 108px),730px)}
+.cover-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0 36px}
+.cover-brand{display:block;text-align:center;color:#383536;font:800 clamp(49px,8vw,94px)/.95 Arial,sans-serif;letter-spacing:-.025em}
+.cover-brand-word{display:block;margin-top:.28em}
+.cover-brand-ring{position:relative;display:block;width:1.54em;height:1.54em;margin-inline:auto;border:.15em solid var(--red);border-radius:50%}
+.cover-brand-ring::before,.cover-brand-ring::after{content:"";position:absolute;border:.024em solid #efa597;border-radius:50%;border-left-color:transparent;transform:rotate(-40deg)}
+.cover-brand-ring::before{inset:-.227em}
+.cover-brand-ring::after{inset:.035em;border-right-color:transparent;transform:rotate(45deg)}
+.cover h1{font-weight:700;font-size:clamp(16px,2.15vw,28px);margin-top:clamp(28px,4vw,46px);letter-spacing:-.035em}
+.cover-statement{margin-top:16px;font-size:clamp(14px,1.4vw,19px);font-weight:500;line-height:1.65;letter-spacing:-.035em;color:var(--muted)}
+.toc{border-top:1px solid var(--ink);margin-top:25px}
+.toc-row{display:grid;grid-template-columns:32px minmax(0,.82fr) minmax(0,1.08fr) 46px;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.toc-row a{text-decoration:none}.toc-row a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.toc-row .number,.toc-row .range{font-size:12px;color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}.toc-row .range{text-align:right}
+.toc-group{font-weight:750;letter-spacing:-.035em}.toc-sub{display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:21px}
+.kpis div{padding:14px 14px 14px 0}.kpis div+div{padding-left:16px;border-left:1px solid var(--line)}
+.kpis dt{font-size:12px;color:var(--muted);font-weight:650}.kpis dd{font-weight:800;font-size:clamp(24px,3.5vw,48px);letter-spacing:-.07em;line-height:1.2;margin-top:4px}.kpis div:first-child dd{color:var(--red)}.kpis small{display:block;font-size:11px;color:var(--muted);font-weight:normal;letter-spacing:0;margin-top:5px}
+.slots{display:grid;gap:15px}.slot{position:relative;background:#f9f8f7;border:1px dashed #b8b2ae;min-height:135px;display:grid;place-items:center;text-align:center;color:#605954;padding:14px;font-size:12px;font-weight:650;line-height:1.45}
+.slot::before,.slot::after{content:"";position:absolute;width:12px;height:12px;pointer-events:none}.slot::before{top:7px;left:7px;border-top:1px solid #99908b;border-left:1px solid #99908b}.slot::after{bottom:7px;right:7px;border-bottom:1px solid #99908b;border-right:1px solid #99908b}
+.slot b{font-size:23px;font-weight:400;display:block;line-height:1;margin-bottom:9px;color:#837a74}.slot img,.slot video{display:block;width:100%;height:100%;object-fit:contain}.wide-slot{min-height:190px}
+.fact-list{display:grid;gap:0;border-top:1px solid var(--ink)}
+.fact-list div{border-bottom:1px solid var(--line);padding:11px 0}.fact-list dt{font-size:12px;font-weight:750;color:var(--red);margin-bottom:4px}.fact-list dd{font-size:14px;color:var(--ink)}
+.metric-sub{font-size:12px;margin-bottom:8px;color:var(--muted)}
+.video-grid{display:grid;grid-template-columns:minmax(132px,.72fr) minmax(0,1.35fr);gap:clamp(18px,4vw,55px);align-items:start}
+.video-slot{aspect-ratio:9 / 16;width:100%;max-width:230px;justify-self:center}
+.video-details{display:grid;gap:15px}.video-details .slot{min-height:95px}
+.quote{border-left:3px solid var(--red);padding-left:16px;font-weight:650;letter-spacing:-.025em;font-size:clamp(16px,1.6vw,22px)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.contact-grid h3{font-size:18px;margin-bottom:9px}.contact-grid p{color:var(--muted);font-size:14px}.contact-grid a{text-underline-offset:4px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 116px;gap:13px}.rail-main{font-size:11px}.toc-row{grid-template-columns:25px minmax(0,.9fr) minmax(0,1.1fr) 40px;gap:8px}}
+@media(max-width:760px){
+:root{--top:54px}html{scroll-padding-top:110px}
+.top-inner{padding:0 17px}.identity small{display:none}.top-link{font-size:12px}
+.sidebar{display:none}.layout{padding:13px 12px 42px;display:block}
+.mobile-nav{display:block;position:sticky;top:var(--top);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.mobile-nav summary{list-style:none;display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:9px 16px;font-weight:750;cursor:pointer;font-size:12px;min-height:40px}
+.mobile-nav summary::-webkit-details-marker{display:none}.mobile-nav summary::after{content:"＋";color:var(--red);font-size:17px;line-height:1}.mobile-nav[open] summary::after{content:"−"}
+.mobile-links{max-height:55vh;overflow:auto;padding:6px 16px 12px;display:block}.mobile-links .rail-main::before,.mobile-links .rail-main::after{display:none}.mobile-links .rail-sub{padding-block:6px}
+main{gap:0}.sheet,.sheet + .sheet{padding:clamp(18px,6vw,40px);min-height:0}.sheet + .sheet{padding-top:36px}.sheet h2{font-size:clamp(25px,6vw,42px)}
+.cover{min-height:clamp(425px,calc(100svh - 110px),620px)}
+.toc-row{grid-template-columns:22px minmax(0,1fr) 42px;gap:4px 8px}.toc-group{grid-column:2}.toc-sub{grid-column:2;grid-row:2}.toc-row .range{grid-column:3;grid-row:1}
+}
+@media(max-width:480px){.split,.contact-grid{grid-template-columns:1fr}.video-grid{grid-template-columns:minmax(110px,.8fr) minmax(0,1fr);gap:12px}.video-details .fact-list dd{font-size:12px}.video-details .fact-list dt{margin-bottom:1px}.video-details .fact-list div{padding:6px 0}.video-details .slot{min-height:70px;padding:9px}.kpis div+div{padding-left:8px}.kpis div{padding-right:6px}.kpis dt{font-size:11px}.kpis dd{font-size:clamp(17px,5vw,24px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail-travel,.sidebar .rail-main{transition:none}}
+@page{size:A4 landscape;margin:0}
+@media print{
+:root{--top:0px}
+html,body{background:#fff;scroll-padding:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top,.sidebar,.mobile-nav,.skip{display:none!important}
+.layout,main{display:block;padding:0;margin:0;max-width:none}
+.sheet{width:297mm;height:210mm;min-height:0;padding:13mm 18mm 10mm;border:0;break-after:page;break-inside:avoid;box-shadow:none}
+.sheet + .sheet{padding-top:13mm}.sheet:last-child{break-after:auto}.cover-brand{font-size:85pt}.cover h1{font-size:20pt}
+.sheet h2{font-size:30pt}.lead{font-size:12pt}.block{margin-top:7mm;margin-bottom:6mm}.video-slot{max-width:49mm}.chapter{margin-bottom:5mm}.folio{font-size:8pt}
+}
+@font-face{font-family:NanumSquare;font-weight:400;font-display:swap;src:url(assets/5da29c7ac761ded102a1.bin) format("woff")}
+@font-face{font-family:NanumSquare;font-weight:700;font-display:swap;src:url(assets/d1648ace52858e0644bd.bin) format("woff")}
+@font-face{font-family:NanumSquare;font-weight:800;font-display:swap;src:url(assets/b8e3f3c56a5a0e32caf6.bin) format("woff")}
+
+/* NanumSquare: Copyright NAVER Corporation. SIL Open Font License 1.1. */
+.sheet{--page-gutter:clamp(12px,3vw,45px);padding-inline:var(--page-gutter)}
+.page-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding-bottom:12px;isolation:isolate}
+.page-heading::before{content:"";position:absolute;bottom:0;top:.75em;left:calc(-.42 * var(--page-gutter));right:calc(-1 * var(--page-gutter));border-left:1px solid #898989;border-bottom:1px solid #898989;pointer-events:none}
+.page-heading::after{content:"";position:absolute;top:.75em;left:calc(-.42 * var(--page-gutter));width:calc(.25 * var(--page-gutter));border-top:1px solid #898989;pointer-events:none}
+.page-heading .chapter{grid-column:1/-1;margin-bottom:7px;font-size:clamp(12px,1.3vw,18px);font-weight:700;letter-spacing:-.025em}
+.page-heading h2{font-size:clamp(22px,2.55vw,42px);font-weight:800;letter-spacing:-.04em}
+.page-brand{display:inline-flex;align-items:center;align-self:end;justify-self:end;gap:.33em;margin-right:.15em;color:#383536;font:800 clamp(15px,2vw,29px)/1 Arial,sans-serif;white-space:nowrap}
+.page-brand .cover-brand-ring{width:1.13em;height:1.13em;border-width:.107em;margin:0}
+.page-brand .cover-brand-ring::before{inset:-.177em}
+.folio{align-self:flex-end;display:grid;justify-items:center;margin-top:auto;padding-top:14px;color:#606060;font:700 clamp(12px,1.3vw,17px)/1.12 var(--font);font-variant-numeric:tabular-nums}
+.folio span:first-child{color:var(--red);border-bottom:1px solid #919191;padding:0 1px 2px;margin-bottom:2px}
+.lead{font-weight:400}
+@media(max-width:760px){.sheet{--page-gutter:clamp(18px,6vw,40px)}.page-heading{column-gap:13px}}
+@media print{.sheet{--page-gutter:18mm}.page-heading h2{font-size:24pt}.page-brand{font-size:18pt}.folio{font-size:11pt}}
+
+#cover{position:relative;isolation:isolate;display:grid;place-items:center;height:calc(100svh - var(--top));min-height:420px;padding:24px;text-align:center;background:#cd8eaa;color:#fff}
+.hero-image,.hero-image img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-image img{object-fit:cover;object-position:center}
+#cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent,rgba(54,17,34,.28) 45%,rgba(54,17,34,.28) 55%,transparent)}
+#cover .cover-main{padding:0}
+#cover .cover-wordmark{margin:0;color:#fff;font:800 clamp(34px,6vw,92px)/1 Arial,sans-serif;letter-spacing:-.045em}
+.cover-role{margin:15px 0 0;font-size:clamp(14px,1.6vw,22px);font-weight:700}
+#cover .cover-statement{margin:25px auto 0;color:#fff;font-size:clamp(16px,1.7vw,25px);font-weight:700;line-height:1.42}
+#cover .folio{display:none}
+.cover-in-view .sidebar,.cover-in-view .mobile-nav{visibility:hidden}
+@media screen and (max-width:760px){#cover{place-items:end center;padding-bottom:clamp(40px,9vh,100px)}.hero-image img{object-position:center top}#cover::before{background:linear-gradient(transparent 45%,rgba(54,17,34,.65))}}
+@media print{#cover{height:210mm;min-height:0;break-after:page}#cover .folio{display:grid;position:absolute;bottom:10mm;right:18mm}}
+.cover-wordmarks{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.55vw,9px)}
+#cover .cover-wordmark{font-size:clamp(23px,5vw,80px);white-space:nowrap}
+.cover-medicube-symbol{position:relative;align-self:flex-start;flex:none;width:clamp(16px,3vw,48px);aspect-ratio:1;overflow:hidden;transform:translateY(-16%);clip-path:polygon(0 0,100% 0,100% 100%,34% 100%,34% 66%,0 66%)}
+.cover-medicube-symbol .cover-medicube-logo{position:absolute;top:0;right:0;width:961.428571%;max-width:none;height:auto;display:block}
+@font-face{font-family:Nunito;src:url(assets/c5776505c7b3df3c3ca7.bin) format("truetype");font-weight:800;font-display:swap}
+
+@font-face{font-family:Pretendard;src:url(assets/c8dc160fce5bc9ed4475.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pretendard;src:url(assets/0b651bef8cbfebc6d96f.woff2) format("woff2");font-weight:600;font-display:swap}
+
+#cover{container-type:size}
+#cover .cover-copy{font-family:Pretendard,var(--font)}
+#cover .cover-eyebrow,#cover .cover-wordmarks,#cover .cover-role,#cover .cover-statement{position:absolute;left:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap}
+#cover .cover-eyebrow{top:31%;font-size:clamp(12px,1.35vw,22px);font-weight:700;letter-spacing:0;line-height:1}
+#cover .cover-wordmarks{top:46%;gap:clamp(5px,.7cqw,11px)}
+#cover .cover-wordmark{font-family:Nunito,"Arial Rounded MT Bold",sans-serif;font-size:clamp(22px,3.6vw,64px);font-weight:800;letter-spacing:-.07em;line-height:.94}
+#cover .cover-medicube-symbol{width:clamp(12px,2.1vw,38px);transform:translateY(-27%)}
+#cover .cover-role{top:52%;font-size:clamp(16px,2vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1}
+#cover .cover-statement{top:58.5%;font-size:clamp(12px,1.4vw,25px);font-weight:600;letter-spacing:-.028em;line-height:1.12}
+
+@media screen and (min-width:761px){
+#cover{height:calc(100svh - var(--top));aspect-ratio:auto;min-height:0;padding:0}
+#cover .hero-image img{object-fit:cover;object-position:center top}
+#cover::before{background:none}
+.cover-in-view .top{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;color:#383536}
+.cover-in-view .top .top-link{color:var(--muted)}
+}
+@media screen and (max-width:760px){#cover{height:calc(100svh - var(--top));min-height:420px}}
+
+.identity-logo{gap:10px;color:#383536;font:700 28px/1 Arial,sans-serif;letter-spacing:.015em}
+.identity-logo .cover-brand-ring{width:28px;height:28px;margin:0;border-width:2.6px}
+.identity-logo .cover-brand-ring::before{inset:-5px;border-width:.8px}
+.identity-logo .cover-brand-ring::after{inset:1.7px;border-width:.8px}
+.top-inner{min-height:65px}
+@media(max-width:760px){.top-inner{min-height:54px}.identity-logo{font-size:25px}.identity-logo .cover-brand-ring{width:25px;height:25px}}
+
+.identity-logo{font-weight:900}
+.page-brand{font-weight:900}
+.contents-sheet{isolation:isolate;overflow:hidden;background:#fafafa}
+.toc-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;flex:1;z-index:1}
+.toc-layout h2{font:800 clamp(32px,4.4vw,68px)/1.25 Arial,sans-serif;letter-spacing:-.035em}
+.toc-layout nav{display:grid;gap:36px}
+.toc-layout nav a{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:18px;text-decoration:none}
+.toc-layout nav span{font-size:13px;font-weight:800;color:var(--red)}
+.toc-layout nav strong{font-size:clamp(18px,2.35vw,34px);font-weight:400;line-height:1.25}
+.toc-watermark{position:absolute;left:-20px;bottom:-55px;font:900 clamp(160px,33vw,470px)/1 Arial,sans-serif;color:#e9e9e9;filter:blur(3px);z-index:0;pointer-events:none}
+.contents-sheet .folio{z-index:1}
+.intro-divider{overflow:hidden;padding:0;min-height:620px;background:#fafafa}
+.intro-photo{position:absolute;left:0;top:0;width:56%;height:100%;object-fit:cover;object-position:center top;mask-image:linear-gradient(to right,#000 70%,transparent)}
+.intro-title{position:relative;margin:auto 7% 14% auto;text-align:right}
+.intro-title span{color:#888;font-size:clamp(35px,5vw,76px);font-weight:800}
+.intro-title h2{font-size:clamp(48px,7vw,106px);margin-top:8px}
+.intro-divider .folio{position:absolute;bottom:24px;right:30px}
+.profile-layout{display:grid;grid-template-columns:minmax(150px,.65fr) 1.5fr;gap:40px;align-items:start}
+.profile-layout img{width:100%;max-width:250px;justify-self:center}
+.profile-tagline{font-size:clamp(18px,2vw,28px);font-weight:700;line-height:1.45;margin-bottom:20px}
+#youtube .kpis{grid-template-columns:repeat(2,1fr)}
+.case-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:stretch;flex:1}
+.case-video{min-height:320px;background:#fafafa}
+.case-notes{display:grid;gap:20px}
+.case-sheet .page-heading h2{font-size:clamp(22px,2.5vw,38px)}
+@media(max-width:760px){.toc-layout{grid-template-columns:1fr;gap:30px;padding-block:25px}.toc-layout nav{gap:25px}.intro-divider{min-height:450px}.profile-layout{grid-template-columns:1fr;gap:25px}.profile-layout img{max-width:180px}.case-layout{grid-template-columns:1fr}.case-video{min-height:260px}}
+@media print{.intro-divider{min-height:0}.case-video{min-height:100mm}.contents-sheet .toc-watermark{font-size:230pt}}
+
+@media screen{
+.layout{display:block;max-width:none;width:100%;padding:0;margin:0}
+main{display:block;width:100%}
+.sheet,.sheet + .sheet{width:100%;min-height:calc(100svh - var(--top));padding:clamp(32px,5vh,72px) clamp(24px,6vw,110px);--page-gutter:clamp(24px,6vw,110px)}
+.sheet .folio{margin-top:auto;padding-top:24px}
+.sidebar{position:fixed;z-index:20;right:clamp(10px,1.5vw,25px);top:50%;width:133px;max-height:70svh;padding:16px 12px 16px 8px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid #e5e5e5;border-radius:18px;box-shadow:0 5px 24px #0000000a}
+.sheet .page-heading{margin-right:120px}
+.page-brand{font-size:clamp(15px,1.4vw,22px)}
+.contents-sheet .toc-layout{width:100%;max-width:1400px;margin:auto;gap:7vw}
+.toc-layout h2{font-size:clamp(38px,5vw,80px)}
+.toc-layout nav strong{font-size:clamp(21px,2.4vw,38px)}
+.intro-divider{padding:0}
+.intro-photo{width:55%}
+.chapter-divider{position:relative;overflow:hidden;background:#fafafa}
+.divider-label{margin:auto 3% 10% auto;text-align:right;position:relative;max-width:70%}
+.divider-label span{font-size:clamp(38px,5vw,80px);color:#888;font-weight:800}
+.divider-label h2{font-size:clamp(36px,5vw,82px);margin-top:6px}
+.divider-visual{position:absolute;left:0;top:0;width:50%;height:100%;background:linear-gradient(115deg,#f3edef,transparent)}
+.chapter-divider .folio{position:absolute;bottom:28px;right:6vw}
+.slot{transition:border-color .2s,background-color .2s}
+.slot:hover{border-color:var(--red);background:#fff7f7}
+.toc-layout a:hover strong{color:var(--red)}
+@media(max-width:760px){.sidebar{display:none}.sheet .page-heading{margin-right:0}.sheet,.sheet + .sheet{padding:32px 24px;--page-gutter:24px}.intro-divider{padding:0}.toc-layout nav a{grid-template-columns:90px 1fr}.toc-layout nav{gap:28px}.divider-label{max-width:85%;margin-bottom:20%}.intro-title{margin-bottom:20%}}
+}
+@media(prefers-reduced-motion:no-preference){.page-heading,.kpis,.case-layout,.profile-layout{animation:content-arrive .5s ease both}@keyframes content-arrive{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}}
+
+@media screen{
+.cover-in-view .top{position:absolute;inset:0 0 auto;background:transparent;border:0;color:white}
+.cover-in-view .identity-logo{color:white}
+.cover-in-view .top .top-link{color:white}
+#cover{height:100svh;min-height:420px}
+#cover .cover-eyebrow{font-size:clamp(12px,1.05vw,18px)}
+#cover .cover-wordmark{font-size:clamp(24px,3.55vw,64px)}
+#cover .cover-role{font-size:clamp(17px,2.05vw,36px)}
+#cover .cover-statement{font-size:clamp(13px,1.55vw,30px)}
+}
+.inserted-media{display:flex;align-items:center;justify-content:center;min-width:0;background:#fafafa;overflow:hidden}
+.inserted-media video{display:block;width:100%;max-height:72svh;object-fit:contain;background:#151515}
+.inserted-media img{display:block;width:100%;height:auto;max-height:76svh;object-fit:contain}
+.product-photo img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.audience-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.audience-plan section{border-top:2px solid var(--red);padding-top:16px}
+.audience-plan h3{font-size:20px;margin-bottom:12px}
+.audience-plan p{font-size:15px;line-height:1.65}
+@media(max-width:760px){.audience-plan{grid-template-columns:1fr}.inserted-media video{max-height:65svh}}
+@media print{.inserted-media img{max-height:125mm}.inserted-media video{max-height:120mm}}
+
+/* Pointer-responsive photography: gentle motion without resizing. */
+#intro .intro-photo{width:100%;mask-image:none;pointer-events:auto}
+#intro .intro-photo img{object-fit:cover;object-position:center}
+#intro .intro-title{pointer-events:none;z-index:1}
+#profile .fact-list dd{margin-inline-start:0;padding-inline-start:0;text-indent:0}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.pointer-image{translate:var(--pointer-x,0px) var(--pointer-y,0px);rotate:var(--pointer-r,0deg);will-change:translate,rotate}
+}
+@media print{.pointer-image{translate:none!important;rotate:none!important}}
+
+
+#intro .folio{padding-top:0;line-height:1.05;gap:0;right:6vw;bottom:28px}
+#slot-growth{overflow:hidden;display:block}
+#slot-growth img{margin-top:-5%;max-height:none;width:100%;height:auto}
+.representative{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.representative h3{font-size:clamp(20px,2vw,32px);margin-bottom:18px}
+.result-image{width:100%;height:auto;display:block;clip-path:inset(0 0 23% 0);margin-bottom:-17%}
+.result-metrics{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.result-metrics dt{font-size:16px}.result-metrics dd{font-size:clamp(24px,2.5vw,40px);font-weight:800}.result-metrics div:first-child dd{color:var(--red)}
+.planning{border-left:1px solid #bbb;padding-left:4vw;display:grid;gap:28px}.planning h3:before{content:'';display:block;width:52px;height:5px;background:var(--red);margin-bottom:14px}.planning p{font-size:clamp(17px,1.6vw,25px);line-height:1.6}
+@media(max-width:760px){.representative{grid-template-columns:1fr}.planning{border-left:0;padding-left:0;border-top:1px solid #ddd;padding-top:28px}}
+
+@media screen and (min-width:1000px) and (min-height:650px){.sheet,.sheet + .sheet{height:100svh;min-height:100svh;box-sizing:border-box;margin:0;scroll-margin-top:0}.sheet>.block{min-height:0}.sheet .case-layout{min-height:0;flex:1}.inserted-media video{max-height:68svh}.sheet .folio{flex-shrink:0}.contents-sheet .toc-layout{min-height:0}}
+.planning h3:before{height:2px;width:40px}.planning{gap:20px}.flow-arrow{font-weight:400;color:#888}
+#intro .intro-photo img{object-fit:contain;image-rendering:auto}
+.evidence-card{position:relative;text-align:left;border-top:1px solid #ddd;padding:14px 0;min-height:0}.evidence-card h3{font-size:18px;margin-bottom:12px}.evidence-card p{font-size:14px;line-height:1.65;margin-top:10px}.case-notes{grid-template-rows:1fr 1fr;min-height:0}.evidence-shot{display:block;max-height:23svh;max-width:100%;width:auto;object-fit:contain;object-position:left}.reference-video{display:block;width:100%;max-height:24svh;background:#111}.info-wrap{position:relative}.info-toggle{font:inherit;border:0;background:none;color:#888;cursor:pointer;padding:3px}.info-pop{display:none;position:absolute;top:100%;right:0;z-index:40;width:min(380px,75vw);padding:18px;background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px #0002;font-size:14px;line-height:1.7}.info-wrap:hover .info-pop,.info-wrap.open .info-pop,.info-wrap:focus-within .info-pop{display:block}.info-pop small{display:block;color:#888;font-size:11px;margin-top:12px}.questions-open{margin-top:16px;padding:10px 14px;background:white;color:var(--red);border:1px solid #ddd;border-radius:6px;cursor:pointer}#questions-dialog{border:0;border-radius:12px;padding:0;width:min(1100px,92vw);max-height:90svh;overflow:auto}#questions-dialog::backdrop{background:#0009}#questions-dialog .dialog-top{position:sticky;top:0;background:white;display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #ddd;z-index:1}#questions-dialog img{display:block;width:100%;height:auto}#questions-dialog button{cursor:pointer;background:white;border:1px solid #ddd;padding:6px 12px}
+.info-wrap.closed .info-pop{display:none!important}#slot-case-1-evidence:hover .info-wrap:not(.closed) .info-pop{display:block}.factory-thumb{display:block;padding:0;border:0;background:none;cursor:zoom-in}.factory-thumb img{height:20svh;max-width:100%;width:auto;object-fit:contain}.reference-caption{color:#777;font-size:12px!important}.review-dialog{border:0;border-radius:12px;padding:0;width:min(1200px,94vw);max-height:90svh;overflow:auto;color:var(--ink);font-family:inherit}.review-dialog::backdrop{background:#0009}.review-dialog .dialog-top{position:sticky;top:0;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #ddd;z-index:1}.review-dialog button{cursor:pointer;background:white;border:1px solid #ddd;padding:6px 12px}.review-dialog>img{width:100%;height:auto;display:block;margin-block:18px 36px}.review-dialog>h3{margin:24px 20px 12px;font-size:18px}.parent-actions{display:grid;justify-items:start;gap:14px;margin-top:22px}.parent-actions button{padding:0;border:0;background:none;font:inherit;font-size:14px;color:var(--red);cursor:pointer}.parent-actions button:disabled{color:#888;cursor:default}.parent-preview{position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,90vw);max-height:85svh;overflow:auto;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 18px 80px #0004;color:var(--ink);font-family:inherit}.parent-preview[hidden]{display:none}.parent-preview .dialog-top{position:sticky;top:0;z-index:1;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #ddd}.parent-preview button{padding:6px 12px;border:1px solid #ddd;background:white;cursor:pointer}.parent-preview img{display:block;width:100%;height:auto}.parent-preview video{display:block;width:100%;max-height:65svh;background:#111}.parent-preview>p{padding:16px 20px;font-size:14px;line-height:1.6}#case-6 .evidence-card p{max-width:40em;line-height:1.85}#case-6 .evidence-card strong{font-weight:750;color:var(--red)}#case-6 .evidence-card{padding-top:18px}#case-6 .evidence-card h3{margin-bottom:24px}#case-7 .evidence-card p{line-height:1.85;max-width:40em}#case-7 .evidence-card strong{color:var(--red);font-weight:750}#case-7 .evidence-card h3{margin-bottom:24px}.parent-preview .ranking-caption{font-size:12px;color:#777}#composition-panel img{max-height:68svh;object-fit:contain}.growth-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:22px}.growth-pair .inserted-media{background:white;min-width:0}.growth-pair #slot-growth img{margin-top:0;width:100%;height:auto;max-height:48svh;object-fit:contain}.growth-pair #slot-traffic img{width:100%;height:auto;max-height:48svh;object-fit:contain}@media(max-width:760px){.growth-pair{grid-template-columns:1fr;gap:24px}.growth-pair #slot-growth img,.growth-pair #slot-traffic img{max-height:none}}@media print{.growth-pair img{max-height:95mm!important}}.flow-emphasis{font-weight:inherit;color:var(--red)}.basap-draft-thumb{display:block;width:100%;border:0;padding:0;background:white;cursor:zoom-in}.basap-draft-thumb img{display:block;width:100%;height:auto;max-height:59svh;object-fit:contain;object-position:top left}.draft-caption{font-size:13px;color:#777;margin-top:14px}.basap-draft-popup{position:fixed;z-index:110;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1500px,95vw);height:88svh;background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 18px 80px #0004;overflow:hidden;display:flex;flex-direction:column}.basap-draft-popup[hidden]{display:none}.draft-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #ddd;font-size:14px}.draft-toolbar button{cursor:pointer;background:white;border:1px solid #ddd;border-radius:5px;padding:6px 12px;font:inherit}.draft-toolbar output{display:inline-block;min-width:50px;text-align:center}.draft-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}.draft-scroll img{display:block;width:100%;max-width:none;height:auto}#basap-detail .evidence-card p{line-height:1.85}.shoot-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.shoot-thumb{padding:0;border:0;background:white;width:100%;display:block;cursor:zoom-in}.shoot-thumb img{display:block;width:100%;height:49svh;object-fit:contain}.shoot-pair figcaption{text-align:center;font-size:13px;color:#777;margin-top:12px}.shoot-credit{color:#888;font-size:12px;margin-top:22px}.shoot-popup{position:fixed;z-index:110;left:50%;top:50%;transform:translate(-50%,-50%);background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 18px 80px #0004;width:min(950px,92vw);max-height:90svh;overflow:auto}.shoot-popup[hidden]{display:none}.shoot-popup .dialog-top{position:sticky;top:0;z-index:1;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #ddd}.shoot-popup button{padding:6px 12px;background:white;border:1px solid #ddd;cursor:pointer}.shoot-popup-body img{display:block;width:100%;height:auto}@media(max-width:760px){.shoot-pair{grid-template-columns:1fr}.shoot-thumb img{height:auto;max-height:70svh}}.case-notes .reference-link,.case-notes .questions-open,.case-notes .parent-actions button{display:block;background:none;border:0;border-radius:0;padding:0;margin-top:16px;color:var(--red);font:inherit;font-size:14px;cursor:pointer;text-align:left}.case-notes .parent-actions{margin-top:0}.unified-preview{position:fixed;z-index:150;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1250px,92vw);max-height:88svh;overflow:auto;background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 18px 80px #0004}.unified-preview[hidden]{display:none}.unified-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 20px;background:white;border-bottom:1px solid #ddd}.unified-head button{background:white;border:1px solid #ddd;padding:6px 12px;cursor:pointer}.unified-body{padding:20px;overflow:auto}.unified-body img,.unified-body .evidence-shot{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto 16px}.unified-body video,.unified-body .reference-video{display:block;width:100%;height:auto;max-height:69svh;background:#111}.unified-body p,.unified-body h3{margin:14px 0;line-height:1.65}.unified-body small{color:#888}.case-notes .reference-link:hover{text-decoration:underline}#amazon-ranking-panel img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;clip-path:none}.unified-preview .unified-body img[alt="아마존 순위 확인"]{width:100%;height:auto;max-height:none;object-fit:contain;clip-path:none}.basap-draft-thumb,.shoot-thumb{cursor:default}.kintex-photo{border:0;padding:0;background:white;display:block;width:100%;cursor:zoom-in}.kintex-photo img{display:block;width:100%;height:53svh;object-fit:contain;object-position:left center}#kintex .evidence-card p{line-height:1.85}#kintex .kintex-flow{margin-top:26px;font-size:13px;color:#777}.kintex-popup{position:fixed;z-index:150;left:50%;top:50%;transform:translate(-50%,-50%);background:white;border:1px solid #ddd;border-radius:12px;box-shadow:0 18px 80px #0004;width:min(950px,92vw);max-height:90svh;overflow:auto}.kintex-popup[hidden]{display:none}.kintex-popup .dialog-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:white;border-bottom:1px solid #ddd}.kintex-popup button{padding:6px 12px;background:white;border:1px solid #ddd;cursor:pointer}.kintex-popup img{display:block;width:100%;height:auto}.collaboration-photo>img{display:block;width:100%;height:54svh;object-fit:contain;object-position:left center;cursor:default}#other .evidence-card p{line-height:1.85}#other .page-heading h2{font-size:clamp(22px,2.5vw,38px)}@media(max-width:760px){.collaboration-photo>img{height:auto;max-height:70svh}}</style>
+<style>
+/* Consistent evidence labels and compact full-image preview. */
+#youtube .lead{max-width:none;width:100%;margin-top:2rem;margin-bottom:1.5rem;font-size:clamp(12px,1.12vw,21px)}
+@media(min-width:761px){#youtube .lead{white-space:nowrap}}
+#youtube-case .content-flow{display:inline-grid;justify-items:center;text-align:center;gap:0;max-width:100%}
+#youtube-case .content-flow .flow-arrow{display:block;width:100%;text-align:center;margin:0;padding:0}
+#case-6 .evidence-card strong,#case-7 .evidence-card strong{color:inherit}
+.case-notes .evidence-card p{overflow-wrap:break-word}
+.unified-preview[data-reference="snipit-proof"]{width:min(980px,92vw);max-height:88svh;overflow:hidden}
+.unified-preview[data-reference="snipit-proof"] .unified-body{display:flex;justify-content:center;align-items:center;padding:12px;overflow:hidden}
+.unified-preview[data-reference="snipit-proof"] .unified-body img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(88svh - 95px);object-fit:contain;margin:0}
+</style><style>
+/* Click-only reference viewer: whole media within viewport, no internal scrolling. */
+.unified-preview,.unified-preview[data-reference="snipit-proof"]{width:fit-content;min-width:min(380px,90vw);max-width:92vw;max-height:88svh;overflow:hidden}
+.unified-preview .unified-head{gap:24px;flex-shrink:0}
+.unified-preview .unified-body,.unified-preview[data-reference="snipit-proof"] .unified-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;max-height:calc(88svh - 70px);overflow:hidden;box-sizing:border-box}
+.unified-preview .unified-body[data-count="2"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;width:min(1120px,90vw)}
+.unified-preview .fit-item{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;max-width:100%;margin:0;gap:8px}
+.unified-preview .unified-body img,.unified-preview[data-reference="snipit-proof"] .unified-body img{display:block;width:auto;height:auto;max-width:min(100%,1040px);max-height:calc(88svh - 130px);object-fit:contain;margin:0}
+.unified-preview .unified-body video{display:block;width:auto;height:auto;max-width:min(84vw,1040px);max-height:calc(88svh - 155px);object-fit:contain;background:#111;margin:0}
+.unified-preview .unified-body figcaption{font-size:12px;line-height:1.4;color:#777;text-align:center}
+.unified-preview .unified-body>p{font-size:13px;line-height:1.5;margin:0;max-width:75vw}
+</style><style>
+/* Contents watermark proportions follow the oversized, softly cropped reference. */
+#toc .toc-watermark{left:-.055em;bottom:-.15em;width:auto;max-width:none;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:46vw;font-weight:900;font-style:normal;line-height:.8;letter-spacing:-.065em;white-space:nowrap;color:#e9e9e9;filter:blur(clamp(2px,.24vw,5px));transform:none;user-select:none;pointer-events:none;z-index:0}
+#toc .toc-layout,#toc .folio{position:relative;z-index:1}
+@media(max-width:760px){#toc .toc-watermark{font-size:54vw;bottom:-.13em}}
+@media print{#toc .toc-watermark{font-size:125mm;bottom:-.15em;filter:blur(1mm)}}
+</style><style>
+/* Reference actions share the heading row; case pages grow with their content. */
+.case-sheet .note-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.case-sheet .note-heading h3{margin-bottom:0}
+.case-sheet .case-notes .note-heading button{margin-top:0;flex-shrink:0}
+#other .role-highlight{color:inherit}
+@media screen{
+.case-sheet.sheet,.case-sheet.sheet + .case-sheet.sheet{height:auto;min-height:100svh;overflow:visible}
+.case-sheet .case-layout{flex:none;min-height:auto;align-items:start}
+.case-sheet .case-notes{min-height:min(66svh,calc(100svh - 240px));grid-template-rows:minmax(min-content,1fr) minmax(min-content,1fr);align-content:stretch;gap:20px;align-self:stretch}
+.case-sheet .inserted-media{overflow:visible;align-self:start}
+.case-sheet .inserted-media img,.case-sheet .inserted-media video{display:block;width:auto;height:auto;max-width:100%;max-height:min(66svh,calc(100svh - 240px));object-fit:contain;flex:0 1 auto}
+.case-sheet .folio{margin-top:auto}
+}
+</style><style>
+/* Left-side photographs stay inline, centered within an equal half-page column. */
+#kintex .case-layout,#other .case-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#kintex .case-layout>figure,#other .case-layout>figure{align-self:center;justify-self:stretch;min-width:0}
+#kintex .kintex-photo{cursor:default}
+#kintex .kintex-photo img,#other .collaboration-photo>img{object-position:center center}
+#kintex .draft-caption,#other .draft-caption{text-align:center}
+@media(max-width:760px){#kintex .case-layout,#other .case-layout{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+@media screen and (max-width:760px){.case-sheet .case-notes{min-height:0;grid-template-rows:auto auto;gap:40px}}
+</style><style>
+/* Uniform case reference actions, independent of the original button type. */
+.case-sheet .case-notes .note-heading .case-action{display:inline-flex;align-items:center;justify-content:flex-end;gap:.35em;font-family:var(--font);font-weight:400;font-size:14px;line-height:1.65;letter-spacing:0;color:var(--red);background:transparent;border:0;border-radius:0;margin:0;padding:0;text-align:right;text-decoration:none;cursor:pointer;appearance:none}
+.case-sheet .case-notes .note-heading .case-action:hover{text-decoration:underline;text-underline-offset:4px}
+#basap-shoot .shoot-pair{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:28px}
+#basap-shoot .shoot-role{padding-top:14px}
+#other .evidence-card p .role-highlight{font-size:inherit;font-family:inherit;line-height:inherit;color:inherit}
+#closing .cover-statement{font-size:clamp(22px,2.5vw,40px);font-weight:700;margin-top:24px}
+#basap-ad .ad-evidence-pair{align-items:start}
+#basap-ad .ad-evidence-pair img{display:block;width:100%;height:auto;max-height:56svh;object-fit:contain}
+#basap-ad .ad-evidence-pair figcaption{font-size:13px;color:#777;margin-top:14px}
+@media(max-width:760px){#basap-shoot .shoot-pair{grid-template-columns:1fr}#basap-ad .ad-evidence-pair{grid-template-columns:1fr}#basap-ad .ad-evidence-pair img{max-height:none}}
+@media print{#closing .cover-statement{font-size:24pt}}
+</style><style>
+/* Match the contents watermark reference and page 9 text hierarchy. */
+#toc .toc-watermark{font-size:40vw;left:-.045em;bottom:-.09em;line-height:.8;letter-spacing:-.055em;transform:scaleX(1.08);transform-origin:left bottom;color:#e9e9e9;filter:blur(clamp(2px,.24vw,5px))}
+#youtube-case .page-heading h2{font-size:clamp(22px,2.5vw,38px)}
+#youtube-case .representative h3{font-size:18px}
+#youtube-case .planning p{font-size:14px}
+#youtube-case .result-metrics dt{font-size:14px}
+#youtube-case .result-metrics dd{font-size:18px}
+@media print{#toc .toc-watermark{font-size:112mm}}
+</style><style>
+/* Supplied transparent wordmark; retain the cover's original white color. */
+#cover .cover-name-image{font-size:inherit;line-height:1;margin:0}
+#cover .cover-name-image svg{display:block;width:clamp(230px,29vw,520px);max-width:84vw;height:auto;overflow:hidden}
+#cover .cover-name-art{filter:brightness(0) invert(1)}
+</style><style>
+/* Keep the page 6 folio clear of its image row and allow full numeral ascent. */
+@media screen{#youtube.sheet{height:auto;min-height:100svh;overflow:visible}#youtube>.block{flex-shrink:0}}
+#youtube .folio{position:relative;z-index:2;overflow:visible;background:var(--paper);padding-top:16px;flex-shrink:0;line-height:1.35}
+#youtube .folio span{display:block;overflow:visible;min-height:1.35em;line-height:1.35}
+/* Three equally spaced planning cards, matching page 9 typography and rules. */
+#youtube-case .planning{border:0;padding:0;display:grid;grid-template-rows:repeat(3,minmax(min-content,1fr));gap:20px;min-height:min(66svh,calc(100svh - 240px));align-self:stretch;align-content:stretch}
+#youtube-case .planning>div{position:relative;border-top:1px solid #ddd;padding:14px 0;min-height:0;text-align:left}
+#youtube-case .planning h3{font-family:var(--font);font-weight:700;font-size:18px;line-height:1.17;letter-spacing:-.045em;margin:0 0 12px}
+#youtube-case .planning h3::before{display:none}
+#youtube-case .planning p{font-family:var(--font);font-weight:400;font-size:14px;line-height:1.65;margin-top:10px}
+@media(max-width:760px){#youtube-case .planning{min-height:0;grid-template-rows:repeat(3,minmax(min-content,1fr))}}
+</style><style>
+/* Cover copy uses one vertical flow so the artwork and text never overlap. */
+#cover .cover-copy{position:absolute;top:31%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;max-width:90%;text-align:center}
+#cover .cover-copy .cover-eyebrow,#cover .cover-copy .cover-wordmarks,#cover .cover-copy .cover-role,#cover .cover-copy .cover-statement{position:static;top:auto;left:auto;transform:none;white-space:nowrap;margin:0}
+#cover .cover-copy .cover-eyebrow{font-size:clamp(12px,1.05vw,20px);line-height:1.2;margin-bottom:clamp(38px,7svh,90px)}
+#cover .cover-copy .cover-name-image svg{width:clamp(230px,21vw,420px);max-width:82vw;height:auto}
+#cover .cover-copy .cover-role{font-size:clamp(17px,1.6vw,32px);line-height:1.3;margin-top:8px}
+#cover .cover-copy .cover-statement{font-size:clamp(14px,1.55vw,30px);line-height:1.4;margin-top:24px}
+/* Contents title at upper left; restrained watermark occupies the lower left. */
+#toc .toc-layout{position:absolute;inset:22% 8% auto;display:grid;grid-template-columns:1fr 1.1fr;gap:9vw;align-items:start;width:auto;max-width:none;margin:0;padding:0;min-height:0;flex:none}
+#toc .toc-layout h2{font-size:clamp(32px,4.3vw,68px);line-height:1.35;margin:0}
+#toc .toc-layout nav{padding-top:5svh;gap:28px}
+#toc .toc-watermark{position:absolute;left:-3%;bottom:-2%;width:66%;height:44%;font-size:inherit;line-height:1;letter-spacing:normal;transform:none;filter:blur(clamp(2px,.2vw,4px))}
+#toc .toc-watermark svg{display:block;width:100%;height:100%}
+@media(max-width:760px){#toc .toc-layout{inset:16% 8% auto;grid-template-columns:1fr;gap:30px}#toc .toc-layout nav{padding-top:0}#toc .toc-watermark{width:76%;height:30%}#cover .cover-copy{top:30%}#cover .cover-copy .cover-eyebrow{margin-bottom:40px}}
+</style><style>
+/* Advertising practice: stacked evidence at left and planning copy at right. */
+#basap-ad .ad-planning-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+#basap-ad .ad-evidence-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
+#basap-ad .ad-evidence-pair img{display:block;width:100%;height:auto;max-height:28svh;object-fit:contain}
+#basap-ad .ad-planning-copy{align-self:start}
+@media screen{#basap-ad.sheet{height:auto;min-height:100svh}}
+@media(max-width:760px){#basap-ad .ad-planning-layout{grid-template-columns:minmax(0,1fr)}#basap-ad .ad-evidence-pair img{max-height:none}}
+</style><style id="toc-image-watermark-style">
+#toc .toc-watermark{left:-8%;bottom:-3%;width:80%;height:auto;font-size:inherit;line-height:1;letter-spacing:normal;transform:none;filter:none}
+#toc .toc-watermark .toc-watermark-image{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;pointer-events:none}
+@media(max-width:760px){#toc .toc-watermark{left:-8%;bottom:-1%;width:80%;height:auto}}
+</style>
+<style id="nov22-content-layout">
+#toc .toc-layout nav{gap:22px}
+@media screen and (min-width:761px){#case-6 .case-notes,#case-7 .case-notes{min-height:max(0px,min(calc(66svh - 48px),calc(100svh - 288px)));align-self:start}}
+#case-6 .note-heading,#case-7 .note-heading{margin-bottom:12px}#case-6 .evidence-card p,#case-7 .evidence-card p{margin-top:10px}#case-6 .evidence-card h3,#case-7 .evidence-card h3{margin-bottom:0}
+#basap-shoot .shoot-thumb img{height:58svh;max-height:none;object-fit:contain;object-position:center bottom}
+#basap-ad .ad-evidence-pair img{max-height:36svh;width:100%;height:auto;object-position:left center}
+#basap-ad.sheet,#basap-shoot.sheet,#basap-detail.sheet{height:auto;min-height:100svh;overflow:visible}
+#kintex .note-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}#kintex .note-heading h3{margin-bottom:0}#kintex .note-heading .case-action{font:400 14px/1.65 var(--font);color:var(--red);background:none;border:0;padding:0;margin:0;cursor:pointer}
+.unified-preview .unified-body[data-count="2"] video{max-width:100%;max-height:calc(88svh - 155px)}
+#closing.sheet{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;background:#fff;padding:7svh 6vw 4svh;color:var(--ink)}
+#closing .closing-brand{position:absolute;top:4svh;left:3vw;display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.5vw,42px);font-weight:800}#closing .closing-brand .cover-brand-ring{width:clamp(24px,2.3vw,38px);height:clamp(24px,2.3vw,38px)}
+#closing .closing-copy{text-align:center;margin:auto;width:100%}#closing .closing-copy h1{font-family:var(--font);font-size:clamp(44px,6.2vw,104px);font-weight:800;line-height:1.18;letter-spacing:-.045em;margin:0;color:#111}#closing .closing-copy h1 span{color:var(--red)}
+#closing .closing-subtitle{font-size:clamp(20px,2.6vw,44px);font-weight:400;line-height:1.5;color:#777;margin:26px 0 0}#closing .closing-cta{display:inline-block;border:1px solid #888;border-radius:12px;padding:14px 48px;margin-top:7svh;font-size:clamp(21px,2.3vw,38px);font-weight:600;line-height:1.3;text-decoration:none;color:#111;background:white}#closing .closing-cta:hover{border-color:var(--red);color:var(--red)}#closing .closing-signature{font-size:clamp(16px,1.8vw,30px);color:#777;font-weight:400;margin-top:10svh}#closing .folio{align-self:flex-end;flex-shrink:0}
+@media(max-width:760px){#basap-shoot .shoot-thumb img{height:auto;max-height:75svh}#basap-ad .ad-evidence-pair img{max-height:none}#closing .closing-cta{padding:12px 30px}#toc .toc-layout nav{gap:18px}}
+</style><style id="meta-ad-setup-style">
+#meta-ad-setup .meta-ad-evidence{margin:0;min-width:0;align-self:center}#meta-ad-setup .meta-ad-evidence img{display:block;width:100%;height:auto;max-height:60svh;object-fit:contain}#meta-ad-setup .case-notes{align-self:stretch;grid-template-rows:1fr 1fr}#meta-ad-setup.sheet{height:auto;min-height:100svh;overflow:visible}
+@media(max-width:760px){#meta-ad-setup .case-notes{grid-template-rows:auto auto}}
+</style><style id="meta-ad-reference-style">
+#meta-ad-setup .note-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}#meta-ad-setup .note-heading h3{margin-bottom:0}#meta-ad-setup .note-heading .case-action{display:inline-flex;align-items:center;justify-content:flex-end;font:400 14px/1.65 var(--font);letter-spacing:0;color:var(--red);background:transparent;border:0;border-radius:0;margin:0;padding:0;text-align:right;text-decoration:none;cursor:pointer;appearance:none}#meta-ad-setup .note-heading .case-action:hover{text-decoration:underline;text-underline-offset:4px}
+</style>
+<style>
+@media screen{
+body {font-size:18px}
+.page-heading h2,.case-sheet .page-heading h2{font-size:clamp(30px,3.4vw,49px)}
+.evidence-card h3,.case-notes h3,.summary-card h3{font-size:clamp(21px,2vw,27px);line-height:1.35}
+.lead,.evidence-card p,.case-notes p,.summary-card p{font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+.profile-layout dd{font-size:clamp(17px,1.55vw,21px)}
+.case-notes .case-action{font-size:16px}
+.cards-ready #portfolio > .sheet:not(#toc):not(#closing){display:none}
+.cards-ready #toc .toc-layout,.cards-ready .sidebar,.cards-ready .mobile-nav{display:none}
+.cards-ready .layout{display:block}
+.cards-ready #toc{display:block;min-height:0;height:auto;padding:clamp(24px,5vw,80px)}
+.cards-ready #toc .toc-watermark,.cards-ready #toc .folio{display:none}
+.summary-group{margin:36px 0}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.summary-card{appearance:none;display:flex;flex-direction:column;gap:10px;width:100%;height:100%;padding:22px;text-align:left;color:var(--ink,#111);background:#fff;border:1px solid #ded7d9;border-radius:14px;font:inherit;cursor:pointer}
+.summary-card h3,.summary-card p{margin:0}
+.summary-card .summary-action{margin-top:auto;color:var(--red,#a22145);font-weight:700}
+.summary-card:hover,.summary-card:focus-visible{border-color:var(--red,#a22145);outline:2px solid var(--red,#a22145);outline-offset:2px}
+#case-detail-viewer{width:min(1180px,96vw);max-width:none;max-height:94dvh;margin:auto;padding:0;overflow:auto;border:0;border-radius:14px;background:#fff;color:#171317}
+#case-detail-viewer::backdrop{background:#231321b8}
+#case-detail-viewer .viewer-toolbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:12px;background:#fff;border-bottom:1px solid #ece5e8}
+#case-detail-viewer .viewer-toolbar button{padding:7px 13px;border:1px solid #ddd;border-radius:7px;background:#fff;font:inherit;cursor:pointer}
+#case-detail-viewer .sheet{height:auto;min-height:0;padding:clamp(20px,4vw,54px);overflow:visible}
+#case-detail-viewer .folio{position:static;margin-top:20px}
+}
+@media print{.summary-overview,#case-detail-viewer{display:none}}
+</style>
+
+<style>
+@media screen{
+#cover{display:none}
+.top,.cover-in-view .top{position:sticky;inset:0 0 auto;background:white;color:#181818;border-bottom:1px solid #e9e9e9}
+.top-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .identity,.top .top-link{color:#181818}
+.catalog-nav{display:flex;align-items:center;gap:clamp(10px,2vw,30px);font-size:clamp(13px,1.15vw,17px)}
+.catalog-nav a{white-space:nowrap}
+.language-switch{border:1px solid #b80035;border-radius:5px;padding:7px 14px;background:#b80035;color:white;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+.catalog-intro{text-align:center;margin:2px auto 34px}
+.catalog-intro h2{font-size:clamp(30px,4vw,55px);line-height:1.2;margin:0 0 6px}
+.catalog-intro p{font-size:clamp(16px,1.4vw,20px);margin:0;color:#53535b}
+.cards-ready #toc{background:white;padding:clamp(24px,4vw,62px) clamp(14px,4.5vw,86px)}
+.summary-overview{max-width:1480px;margin:auto}
+.summary-group{margin:0 0 clamp(40px,6vw,88px)}
+.summary-group > h3{text-align:center;font-size:clamp(20px,2.3vw,32px);margin:0 0 22px}
+.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.summary-card{padding:0;border:0;border-radius:0;text-align:center;align-items:center;gap:7px}
+.catalog-thumb{width:100%;aspect-ratio:1;display:block;overflow:hidden;background:#f5f0f2}
+.catalog-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
+.summary-card:hover .catalog-thumb img{transform:scale(1.035)}
+.summary-card h3{font-size:clamp(17px,1.5vw,24px);line-height:1.35;margin:5px 0 0}
+.summary-card p{font-size:clamp(15px,1.16vw,18px);line-height:1.45;color:#55545a}
+.summary-card .summary-action{color:#b80035;font-size:16px}
+#case-detail-viewer .viewer-toolbar{gap:8px}
+#case-detail-viewer .viewer-toolbar .language-switch{color:#b80035;border-color:#b80035}
+@media(max-width:850px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.catalog-nav a:not(.top-link){display:none}.catalog-nav{gap:10px}.summary-grid{gap:24px 12px}.catalog-intro{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.catalog-thumb img{transition:none}}
+}
+</style>
+
+<style>
+@font-face{font-family:"Portfolio Noto Sans HK";src:url("assets/NotoSansHK-Portfolio.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+html[lang="zh-HK"]{--font:"Portfolio Noto Sans HK","Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif}
+html[lang="zh-HK"] body,html[lang="zh-HK"] body :is(button,h1,h2,h3,h4,p,li,dt,dd,figcaption,summary,a,small){font-family:var(--font)}
+.campaign,.campaign button{font-family:var(--font)}
+.campaign{position:relative;isolation:isolate}
+.campaign-window{overflow:hidden}
+.campaign-track{display:flex;transform:translateX(calc(var(--slide,0) * -100%));transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+.campaign-track.no-transition{transition:none}
+.campaign-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:clamp(390px,39vw,630px);background:linear-gradient(110deg,#ffe5eb,#f6b1c7);color:#411224}
+.campaign-slide-2{background:linear-gradient(110deg,#fdf5ee,#e4cdee);color:#33213e}
+.campaign-slide-3{background:linear-gradient(110deg,#fff0f0,#f4b3b8);color:#581623}
+.campaign-copy{align-self:center;padding:clamp(24px,6vw,100px) clamp(25px,7.5vw,132px)}
+.campaign-copy h2{font-size:clamp(32px,4.3vw,74px);line-height:1.14;letter-spacing:-.035em;max-width:11em;margin:0 0 .35em;text-wrap:balance}
+.campaign-copy p{font-size:clamp(16px,1.55vw,24px);line-height:1.5;margin:0 0 22px}
+.campaign-case{display:inline-block;padding:9px 15px;color:inherit;background:#fff9;border:1px solid currentColor;border-radius:4px;font-size:16px;cursor:pointer}
+.campaign-media{position:relative;min-height:0;margin:clamp(16px,3vw,45px) clamp(22px,5vw,80px) clamp(32px,4vw,65px) clamp(18px,4vw,58px);border-radius:12px;overflow:hidden;background:#fff6;box-shadow:0 12px 35px #53213c23}
+.campaign-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.campaign-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.campaign-actions :is(.campaign-case,.campaign-translate){margin:0;min-height:39px;font-size:15px;line-height:1.3}
+.campaign-actions .campaign-translate{padding:8px 12px;color:inherit;background:transparent;border:1px solid transparent;border-radius:4px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.campaign-actions .campaign-translate:is(:hover,:focus-visible){background:#fff8;border-color:currentColor}
+.campaign-arrow{position:absolute;z-index:1;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:1px solid #ffffffaa;border-radius:50%;width:38px;height:38px;line-height:1;background:#fffc;color:#371021;font-size:25px;cursor:pointer}
+.campaign-prev{left:12px}.campaign-next{right:12px}
+.campaign-controls{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;z-index:2;background:#fff9;border-radius:999px;padding:0 5px}
+.campaign-dot,.campaign-play{width:28px;height:28px;display:grid;place-items:center;border:0;background:none;color:#851637;cursor:pointer;padding:0}
+.campaign-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #a70033}
+.campaign-dot[aria-pressed="true"]::before{background:#a70033}
+@media(max-width:700px){
+.campaign-slide{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:500px;min-height:0}
+.campaign-copy{align-self:center;padding:22px 49px 39px}
+.campaign-copy h2{font-size:clamp(28px,7vw,43px)}
+.campaign-copy p{margin-bottom:10px}
+.campaign-media{margin:0 48px 35px}
+}
+@media(prefers-reduced-motion:reduce){.campaign-track{transition:none}}
+@media print{.campaign{display:none}}
+</style>
+<style>
+@media screen{
+.header-language{position:relative}
+.header-language .language-switch,
+.campaign-actions .campaign-translate{
+ display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+ padding:10px 18px;border:1px solid #651d32;border-radius:999px;
+ background:#651d32;color:#fff;font-size:16px;font-weight:700;line-height:1.25;
+ text-decoration:none;white-space:nowrap;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+.header-language .language-switch:is(:hover,:focus-visible),
+.campaign-actions .campaign-translate:is(:hover,:focus-visible){
+ background:#792641;color:#fff;border-color:#651d32;transform:translateY(-2px);
+ box-shadow:0 5px 13px #651d3238;
+}
+.language-hint{
+ position:absolute;z-index:12;inset:calc(100% + 10px) 0 auto auto;width:max-content;
+ margin:0;padding:9px 13px;border:1px solid #ebd7dd;border-radius:9px;
+ background:#fff;color:#651d32;font:700 14px/1.45 "Portfolio Noto Sans HK",sans-serif;
+ box-shadow:0 5px 16px #3213222e;pointer-events:none;opacity:1;
+ transition:opacity .28s ease;
+}
+.language-hint::before{
+ content:"";position:absolute;top:-5px;right:25px;width:8px;height:8px;
+ background:#fff;border-top:1px solid #ebd7dd;border-left:1px solid #ebd7dd;
+ transform:rotate(45deg);
+}
+.language-hint.is-fading{opacity:0}
+@media(max-width:450px){
+ .header-language .language-switch{font-size:14px;min-height:42px;padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .language-switch,.language-hint{transition:none}
+ .header-language .language-switch:is(:hover,:focus-visible),.campaign-actions .campaign-translate:is(:hover,:focus-visible){transform:none}
+}
+}
+</style>
+</head>
+<body class="cover-in-view">
+<a class="skip" href="#portfolio">본문 바로가기</a>
+<header class="top">
+<div class="top-inner">
+<a class="identity identity-logo" href="#cover" aria-label="KUJ 표지로 이동"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></a>
+<div class="catalog-nav"><a class="top-link" href="#toc">목차 ↗</a><a href="mailto:hightz01@naver.com">연락하기</a>
+<div class="header-language"><button type="button" class="language-switch" data-language>🌐 한국어로 보기</button>
+<p class="language-hint" lang="ko" hidden>💬 한국어로도 확인할 수 있어요!</p></div></div>
+</div>
+</header>
+<section class="sheet cover" id="cover" data-label="표지" aria-labelledby="cover-title">
+
+<div class="cover-main">
+<div class="cover-copy">
+<p class="cover-eyebrow">APR BEAUTY</p>
+<div class="cover-wordmarks"><h1 id="cover-title" class="cover-wordmark cover-name-image" aria-label="KIM UJOONG"><svg xmlns="http://www.w3.org/2000/svg" viewBox="124 142 1800 408" role="img" aria-label="kim ujoong"><image class="cover-name-art" href="assets/eafcc646b0a0a52da740.png" width="2048" height="682"/></svg></h1></div>
+<p class="cover-role">홍콩 뷰티 콘텐츠 마케팅 · 채용연계형 인턴</p>
+<p class="cover-statement">고객이 쓰는 말에서 콘텐츠의 첫 장면을 찾습니다.</p>
+</div>
+
+</div>
+<footer class="folio" aria-label="1 / 23 페이지"><span aria-hidden="true">1</span><span aria-hidden="true">23</span></footer>
+</section>
+<section class="campaign" aria-label="대표 작품 배너"><div class="campaign-window"><div class="campaign-track"><article class="campaign-slide campaign-slide-1"><div class="campaign-copy"><h2>리뷰에서 찾은 탄력의 첫 장면</h2><p>158건의 고객 리뷰가 한 장면이 되기까지</p><div class="campaign-actions"><button type="button" class="campaign-case" data-open-campaign="case-4">사례 보기 ↗</button><button type="button" class="language-switch campaign-translate" data-language>🌐 한국어로 보기</button></div></div><div class="campaign-media"><img src="assets/card-case-4.webp" alt="" decoding="async" loading="eager"></div></article><article class="campaign-slide campaign-slide-2"><div class="campaign-copy"><h2>AGE-R, 뭐가 다를까?</h2><p>고객의 질문에 답하는 12초 비교 영상</p><div class="campaign-actions"><button type="button" class="campaign-case" data-open-campaign="case-3">사례 보기 ↗</button><button type="button" class="language-switch campaign-translate" data-language>🌐 한국어로 보기</button></div></div><div class="campaign-media"><img src="assets/card-case-3.webp" alt="" decoding="async" loading="eager"></div></article><article class="campaign-slide campaign-slide-3"><div class="campaign-copy"><h2>5cm와 20cm의 차이</h2><p>분사 거리에 따라 달라지는 제품의 질감</p><div class="campaign-actions"><button type="button" class="campaign-case" data-open-campaign="case-6">사례 보기 ↗</button><button type="button" class="language-switch campaign-translate" data-language>🌐 한국어로 보기</button></div></div><div class="campaign-media"><img src="assets/1d79a4b8736ae68f3fcd.png" alt="" decoding="async" loading="eager"></div></article></div></div><button type="button" class="campaign-arrow campaign-prev" aria-label="이전 배너">‹</button><button type="button" class="campaign-arrow campaign-next" aria-label="다음 배너">›</button><div class="campaign-controls"><button type="button" class="campaign-dot" aria-label="리뷰에서 찾은 탄력의 첫 장면" data-slide="0" aria-pressed="true"></button><button type="button" class="campaign-dot" aria-label="AGE-R, 뭐가 다를까?" data-slide="1" aria-pressed="false"></button><button type="button" class="campaign-dot" aria-label="5cm와 20cm의 차이" data-slide="2" aria-pressed="false"></button><button type="button" class="campaign-play" aria-label="자동 넘김 일시정지">Ⅱ</button></div></section>
+<details class="mobile-nav">
+<summary><span class="mobile-label">목차</span></summary>
+<nav class="mobile-links" aria-label="포트폴리오 목차"></nav>
+</details>
+<div class="layout">
+<aside class="sidebar">
+<div class="nav-title">목차</div>
+<nav class="rail" aria-label="포트폴리오 목차"><span class="rail-travel" aria-hidden="true"></span>
+<div class="rail-group"><a class="rail-main" href="#intro"><span class="n">01</span> 자기소개</a></div>
+<div class="rail-group"><a class="rail-main" href="#core-intro"><span class="n">02</span> 핵심역량</a></div>
+<div class="rail-group"><a class="rail-main" href="#cases-intro"><span class="n">03</span> 콘텐츠 사례</a></div></nav>
+</aside>
+<main id="portfolio">
+
+
+<section class="sheet contents-sheet" id="toc" data-label="목차" aria-labelledby="toc-title"><div class="summary-overview"><header class="catalog-intro"><h2>뷰티 콘텐츠 작품집</h2><p>김우중 · APR 홍콩 뷰티 콘텐츠 마케팅 지원</p></header><div class="summary-group"><h3>콘텐츠 기획·제작 사례</h3><div class="summary-grid"><button type="button" class="summary-card" data-case-target="case-4" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/card-case-4.webp" alt="" loading="lazy" decoding="async"></span><h3>고객이 말한 ‘탱탱함’을 광고의 첫 장면으로</h3><p>‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-3" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/card-case-3.webp" alt="" loading="lazy" decoding="async"></span><h3>“AGE-R, 뭐가 다를까?”에 답하는 비교 영상</h3><p>“AGE-R, 뭐가 다를까?”에 관한 문의글 관찰 → 제품별 역할 비교</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-6" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/1d79a4b8736ae68f3fcd.png" alt="" loading="lazy" decoding="async"></span><h3>5cm와 20cm의 분사 차이를 한눈에</h3><p>제품의 분사 거리별 제형 차이 관찰 → 5cm·20cm 비교 이미지</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-7" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/8f612f99f6f4e932cc19.png" alt="" loading="lazy" decoding="async"></span><h3>판매 순위를 사회적 증거로 활용한 브랜드 이미지</h3><p>판매 순위를 활용한 브랜드 신뢰 메시지</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-1" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/card-case-1.webp" alt="" loading="lazy" decoding="async"></span><h3>초침 소리로 마감의 긴박감을 높인 광고</h3><p>TS샴푸 광고의 마감 연출 관찰 → 초침 소리를 더해 긴박감 강화</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-2" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/card-case-2.webp" alt="" loading="lazy" decoding="async"></span><h3>다른 업종의 광고에서 가져온 비포·애프터 연출</h3><p>반려견 오메가3 광고 표현 분석 → 제품 공식 B/F 자료를 활용한 뷰티 영상</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="case-5" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/card-case-5.webp" alt="" loading="lazy" decoding="async"></span><h3>부모가 자녀를 위해 구매한 후기에서 찾은 가족 타깃</h3><p>부모가 자녀를 위해 구매한 후기 관찰 → 사용자와 구매자를 나눈 가족 타깃 기획</p><span class="summary-action">사례 보기 ↗</span></button></div></div><div class="summary-group"><h3>소개와 핵심역량</h3><div class="summary-grid"><button type="button" class="summary-card" data-case-target="profile" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/19159a31ca70e468f3b8.jpg" alt="" loading="lazy" decoding="async"></span><h3>김우중</h3><p>이력, 중국어 자격, 영상 편집 도구</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="other" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/d05facc21202cd2ae261.jpg" alt="" loading="lazy" decoding="async"></span><h3>중국어 협업</h3><p>중국인 크리에이터 협업, 의료진 섭외, 한중 통역</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="youtube" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/2aff2867f5cfadde0b8e.png" alt="" loading="lazy" decoding="async"></span><h3>유튜브 채널 성장</h3><p>구독자 105,192명 · 1년간 조회수 약 4,000만 회</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="youtube-case" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/c2c56f7a79a9d1bf6a22.png" alt="" loading="lazy" decoding="async"></span><h3>대표 영상 지표</h3><p>조회수 168.4만 회 · 클릭률 11.9%</p><span class="summary-action">사례 보기 ↗</span></button></div></div><div class="summary-group"><h3>직무 연관 경험</h3><div class="summary-grid"><button type="button" class="summary-card" data-case-target="basap-shoot" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/cfaada7ef688426bb095.jpg" alt="" loading="lazy" decoding="async"></span><h3>바삽 촬영</h3><p>촬영 현장에서 모델 헤어 연출을 담당</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="basap-detail" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/0ba353cbc2931aa09fee.png" alt="" loading="lazy" decoding="async"></span><h3>바삽 상세페이지</h3><p>두피 고민에서 시작하는 상세페이지 흐름과 카피 기획</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="meta-ad-setup" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/e3673d33feceb5179acc.png" alt="" loading="lazy" decoding="async"></span><h3>메타 광고 플랫폼 실습</h3><p>Meta 광고 관리자, 랜딩페이지와 폼 설정 실습</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="basap-ad" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/1a2f17d2e7d9e85b1269.png" alt="" loading="lazy" decoding="async"></span><h3>바삽 광고</h3><p>스니핏으로 광고 표현과 소재를 조사</p><span class="summary-action">사례 보기 ↗</span></button><button type="button" class="summary-card" data-case-target="kintex" aria-haspopup="dialog"><span class="catalog-thumb"><img src="assets/280fa8e215212d8179ff.jpg" alt="" loading="lazy" decoding="async"></span><h3>킨텍스 뷰티 박람회</h3><p>뷰티 박람회에서 관찰한 제품 사용법을 콘텐츠 아이디어로 연결</p><span class="summary-action">사례 보기 ↗</span></button></div></div></div><div class="toc-layout"><h2 id="toc-title">Table of<br>Contents.</h2><nav aria-label="본문 목차">
+<a href="#intro"><span>Contents 01.</span><strong>자기소개</strong></a>
+<a href="#core-intro"><span>Contents 02.</span><strong>핵심역량 · 중국어 협업과 채널 운영</strong></a>
+<a href="#cases-intro"><span>Contents 03.</span><strong>콘텐츠 기획·제작 사례</strong></a>
+<a class="toc-experience" href="#experience-intro"><span aria-hidden="true"></span><strong>직무연관경험</strong></a></nav></div><div class="toc-watermark" aria-hidden="true"><img class="toc-watermark-image" src="assets/bee4620967e1c25506bd.png" alt=""></div><footer class="folio" aria-label="2 / 23 페이지"><span aria-hidden="true">2</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet intro-divider" id="intro" data-label="자기소개" aria-labelledby="intro-title"><div class="intro-photo product-photo"><img src="assets/b7e2cd610147187db5c6.png" alt="메디큐브 레드 플러스 겨울 제품군" loading="lazy"></div><div class="intro-title"><span>01</span><h2 id="intro-title">자기소개</h2></div><footer class="folio" aria-label="3 / 23 페이지"><span aria-hidden="true">3</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet " id="profile" data-label="김우중" aria-labelledby="profile-title"><header class="page-heading"><p class="chapter">01 / 자기소개</p><h2 id="profile-title">김우중</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="profile-layout block"><img src="assets/19159a31ca70e468f3b8.jpg" alt="김우중 프로필 사진"><div><p class="profile-tagline">고객의 관점에서 시작해,<br>데이터로 콘텐츠를 완성합니다.</p><dl class="fact-list">
+<div><dt>학력</dt><dd>중앙대학교 동물생명공학 전공<br>2013.03 – 2020.02</dd></div>
+<div><dt>주요 경험</dt><dd>개인 유튜브 채널 기획·운영 · 구독자 10만 명<br>현대홈쇼핑 K-뉴딜 아카데미 MD &amp; 바잉 트랙<br>중국인 인플루언서 협업 및 국내 의료진 섭외</dd></div>
+<div><dt>활용 도구</dt><dd>CapCut · Premiere Pro · Google Flow · Higgsfield · Excel</dd></div>
+<div><dt>중국어</dt><dd>신HSK 6급 · 베이징·상하이 어학연수 3회<br>중국인 크리에이터와 샤오홍슈 콘텐츠 협업</dd></div>
+<div><dt>연락처</dt><dd><a href="mailto:hightz01@naver.com">hightz01@naver.com</a></dd></div></dl></div></div><footer class="folio" aria-label="4 / 23 페이지"><span aria-hidden="true">4</span><span aria-hidden="true">23</span></footer></section>
+
+<section class="sheet chapter-divider" id="core-intro" data-label="핵심역량" aria-labelledby="core-intro-title"><div class="divider-visual" aria-hidden="true"></div><div class="divider-label"><span>02</span><h2 id="core-intro-title">핵심역량</h2></div><footer class="folio" aria-label="5 / 23 페이지"><span aria-hidden="true">5</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet" id="other" data-label="중국어 협업" aria-labelledby="other-title">
+<header class="page-heading"><p class="chapter">02 / 핵심역량 · 중국어 협업</p><h2 id="other-title">중국인 인플루언서 협업 · 외국인 환자 유치업</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><figure class="collaboration-photo"><img src="assets/d05facc21202cd2ae261.jpg" alt="중국인 인플루언서와 함께한 외국인 환자 유치 프로젝트 현장"><figcaption class="draft-caption">외국인 환자 유치업을 진행한 중국인 인플루언서</figcaption></figure><div class="case-notes"><div class="evidence-card"><h3>개요</h3><p>중국인 인플루언서의 제안으로 외국인 환자 유치업을 진행했습니다. 서울 주요 상권의 피부과와 협업하여 병원 광고 컨텐츠를 제작하고 샤오홍슈 SNS 플랫폼을 통해 중국인 고객을 모집했습니다.</p></div><div class="evidence-card"><h3>담당 역할</h3><p>성수·홍대·명동·강남 등 서울 주요 상권의 의료진을 인스타그램에서 찾아 후보 10명을 추렸습니다. 중국인 환자 유치와 협업 의향을 확인해 최종 1명과 미팅을 진행했고, 양측의 역할과 수익 배분 조건을 조율하며 한중 통역을 지원했습니다.</p></div><p><strong>중국어 어학연수</strong><br>베이징 수도경제무역대학 · 2017.12–2018.02, 2019.06–08<br>상하이 화동이공대학 · 2018.06–08</p></div></div><footer class="folio" aria-label="6 / 23 페이지"><span aria-hidden="true">6</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet" id="youtube" data-label="유튜브 채널 성장" aria-labelledby="youtube-title">
+<header class="page-heading"><p class="chapter">02 / 핵심역량</p><h2 id="youtube-title">수치로 증명된 콘텐츠 기획력</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header>
+<p class="lead">해외 사건에 관한 여러 기사를 읽고 인물·시점·배경을 연결해 8~10분 분량의 영상으로 구성했습니다. 35~44세 남성 시청자를 중심으로 주제 선정부터 게시 후 반응 분석, 제목·썸네일 개선까지 직접 운영했습니다.</p>
+<div class="block">
+<dl class="kpis"><div><dt>채널 구독자</dt><dd>105,192명</dd></div><div><dt>채널 조회수</dt><dd>약 4,000만 회</dd><small>2021.12.12부터 1년간</small></div></dl>
+<div class="growth-pair"><div class="inserted-media" id="slot-growth"><img src="assets/2aff2867f5cfadde0b8e.png" alt="구독자 105,137명과 채널 성장 그래프" loading="lazy"></div><div class="inserted-media" id="slot-traffic"><img src="assets/9265291d8878b670f3e0.png" alt="트래픽 소스별 조회수와 썸네일 클릭률 분석표" loading="lazy"></div></div>
+</div>
+<footer class="folio" aria-label="7 / 23 페이지"><span aria-hidden="true">7</span><span aria-hidden="true">23</span></footer>
+</section>
+
+<section class="sheet" id="youtube-case" data-label="대표 영상 지표" aria-labelledby="youtube-case-title">
+<header class="page-heading"><p class="chapter">02 / 핵심역량</p><h2 id="youtube-case-title">대표 영상으로 살펴보는 콘텐츠 기획력</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header>
+<div class="representative block"><div><h3>대표 영상 및 성과</h3><img class="result-image" src="assets/c2c56f7a79a9d1bf6a22.png" alt="대표 영상 조회수 168.4만 회 그래프"><dl class="result-metrics"><div><dt>조회수</dt><dd>168.4만 회</dd></div><div><dt>노출 클릭률</dt><dd>11.9%</dd></div><div><dt>평균 시청 지속 시간</dt><dd>4분 18초</dd></div><div><dt>구독자 증가</dt><dd>약 1,900명</dd></div></dl></div><div class="planning"><div><h3>주요 시청층</h3><p>만 35~44세, 남성</p></div><div><h3>콘텐츠 상세설명</h3><p>해외에서 화제가 된 사건·현상을 소재로, 공개된 뉴스 자료와 단서를 연결해 그 이면의 배경과 맥락을 추론하는 스토리텔링형 콘텐츠입니다.</p></div><div><h3>콘텐츠 개선방향</h3><p class="improvement-flow">동료 채널의 댓글을 관찰하여 시청자층의 관심 요소를 파악하고, 내 컨텐츠의 맥락을 추론하는 방향을 수정하는 방식으로 진행되었습니다.</p></div></div></div><footer class="folio" aria-label="8 / 23 페이지"><span aria-hidden="true">8</span><span aria-hidden="true">23</span></footer>
+</section>
+
+<section class="sheet chapter-divider" id="cases-intro" data-label="콘텐츠 기획·제작 사례" aria-labelledby="cases-intro-title"><div class="divider-visual" aria-hidden="true"></div><div class="divider-label"><span>03</span><h2 id="cases-intro-title">콘텐츠 기획·제작 사례</h2></div><footer class="folio" aria-label="9 / 23 페이지"><span aria-hidden="true">9</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-4" data-label="고객이 말한 ‘탱탱함’을 광고의 첫 장면으로" data-summary="‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화" aria-labelledby="case-4-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-4-title">고객이 말한 ‘탱탱함’을 광고의 첫 장면으로</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-4-media"><video controls playsinline preload="metadata" aria-label="콘텐츠 사례 4"><source src="assets/f7b6c0897ac531c93078.mp4" type="video/mp4"></video></div><div class="case-notes"><div class="evidence-card" id="slot-case-4-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="questions-open case-action" data-review-dialog="review-analysis">아이디어 ↗</button></div><p><strong>관찰한 내용</strong><br>전체 리뷰 2,693건 중 Apify로 수집한 500건을 분석했습니다. 158건(31.6%)에 ‘탱탱·탄력·촉촉·콜라겐’ 중 하나 이상이 등장했습니다.</p><p><strong>기획 판단</strong><br>고객이 후기에 남긴 사용감이 첫 장면에서 드러나도록 기획했습니다.</p></div><div class="evidence-card" id="slot-case-4-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="reference-link case-action" data-unified="factory-reference">참고자료 ↗</button></div><p><strong>영상에 반영</strong><br>분홍색 공장과 생산라인을 공간 레퍼런스로 삼았습니다. 젤리가 눌리는 움직임으로 탄력을, 촉촉한 광택으로 수분감을 표현했습니다.</p></div></div></div><footer class="folio" aria-label="10 / 23 페이지"><span aria-hidden="true">10</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-1" data-label="초침 소리로 마감의 긴박감을 높인 광고" data-summary="TS샴푸 광고의 마감 연출 관찰 → 초침 소리를 더해 긴박감 강화" aria-labelledby="case-1-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-1-title">초침 소리로 마감의 긴박감을 높인 광고</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-1-media"><video controls playsinline preload="metadata" aria-label="콘텐츠 사례 1"><source src="assets/9ac6351d30d8578dbed5.mp4" type="video/mp4"></video></div><div class="case-notes"><div class="evidence-card" id="slot-case-1-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="reference-link case-action" data-unified="snipit-proof">아이디어 ↗</button></div><p><strong>레퍼런스 선정</strong><br>APR 제작 당시 스니핏에서 TS샴푸 광고의 상위 4% 표시와 112일간 게시 기록을 확인하고, 관심을 끄는 표현을 살펴볼 대상으로 골랐습니다.</p><p><strong>기획 판단</strong><br>제품 종류보다 “시간이 지나면 기회를 놓친다”는 마감 구조에 주목했습니다. 이 구조를 뷰티 제품 영상에 응용하고자 했습니다.</p></div><div class="evidence-card" id="slot-case-1-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="reference-link case-action" data-unified="ts-video">참고자료 ↗</button></div><p><strong>영상에 반영</strong><br>마감 요소에 점점 빨라지는 초침 소리를 더했습니다. 시간이 흐르는 감각을 시각과 소리로 함께 전달해 긴박감을 강화했습니다.</p></div></div></div><footer class="folio" aria-label="11 / 23 페이지"><span aria-hidden="true">11</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-2" data-label="다른 업종의 광고에서 가져온 비포·애프터 연출" data-summary="반려견 오메가3 광고 표현 분석 → 제품 공식 B/F 자료를 활용한 뷰티 영상" aria-labelledby="case-2-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-2-title">다른 업종의 광고에서 가져온 비포·애프터 연출</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-2-media"><video controls playsinline preload="metadata" aria-label="콘텐츠 사례 2"><source src="assets/08f2255e2232595fce3e.mp4" type="video/mp4"></video></div><div class="case-notes"><div class="evidence-card" id="slot-case-2-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="reference-link case-action" data-unified="case2-idea">아이디어 ↗</button></div><p><strong>레퍼런스 선정</strong><br>스니핏에서 반려견 오메가3 광고의 상위 1% 표시와 446일간 게시 기록을 확인한 뒤, 다른 제품군에서도 응용할 표현을 찾았습니다.</p><p><strong>기획 판단</strong><br>같은 업종의 광고에만 한정하지 않고, 제품의 특징과 변화를 장면으로 전달하는 방식에 주목했습니다.</p></div><div class="evidence-card" id="slot-case-2-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="reference-link case-action" data-unified="case2-reference">참고자료 ↗</button></div><p><strong>영상에 반영</strong><br>광고의 표현 방식을 참고하고, 메디큐브 공식 홈페이지의 비포·애프터 자료를 제작에 활용했습니다.</p></div></div></div><footer class="folio" aria-label="12 / 23 페이지"><span aria-hidden="true">12</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-3" data-label="“AGE-R, 뭐가 다를까?”에 답하는 비교 영상" data-summary="“AGE-R, 뭐가 다를까?”에 관한 문의글 관찰 → 제품별 역할 비교" aria-labelledby="case-3-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-3-title">“AGE-R, 뭐가 다를까?”에 답하는 비교 영상</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-3-media"><video controls playsinline preload="metadata" aria-label="콘텐츠 사례 3"><source src="assets/cef40f3acb644074817b.mp4" type="video/mp4"></video></div><div class="case-notes"><div class="evidence-card" id="slot-case-3-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="questions-open case-action">아이디어 ↗</button></div><p><strong>관찰한 내용</strong><br>제품 문의란에서 “어떤 제품을 추천하나요?”, “기능이 다른가요?”, “제품 간 차이점이 뭔가요?”처럼 선택과 기능 차이를 묻는 질문을 반복해서 확인했습니다.</p><p><strong>기획 판단</strong><br>구매 전에 헷갈리는 제품별 역할을 비교할 수 있도록, 같은 기준으로 각 제품을 보여주기로 했습니다.</p></div><div class="evidence-card" id="slot-case-3-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="reference-link case-action" data-unified="case3-empty">참고자료 ↗</button></div><p><strong>영상에 반영</strong><br>고객의 질문으로 영상을 열고, 약 12초 동안 각 제품과 역할을 순서대로 보여줬습니다.</p></div></div></div><footer class="folio" aria-label="13 / 23 페이지"><span aria-hidden="true">13</span><span aria-hidden="true">23</span></footer></section>
+
+<section class="sheet case-sheet" id="case-5" data-label="부모가 자녀를 위해 구매한 후기에서 찾은 가족 타깃" data-summary="부모가 자녀를 위해 구매한 후기 관찰 → 사용자와 구매자를 나눈 가족 타깃 기획" aria-labelledby="case-5-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-5-title">부모가 자녀를 위해 구매한 후기에서 찾은 가족 타깃</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-5-media"><video controls playsinline preload="metadata" aria-label="콘텐츠 사례 5"><source src="assets/66e8ab8d65bac1cd5b4d.mp4" type="video/mp4"></video></div><div class="case-notes"><div class="evidence-card" id="slot-case-5-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="case-action" data-parent-panel="parent-review-panel" aria-expanded="false">아이디어 ↗</button></div><p><strong>관찰한 내용</strong><br>레드라인 후기에서 부모가 자녀의 피부 고민 때문에 제품을 고르고, 사용 후 경험을 남긴 사례를 확인했습니다.</p><p><strong>기획 판단</strong><br>자녀의 피부 고민을 덜어주려는 부모도 콘텐츠의 독자가 될 수 있다고 보고, 가족을 대상으로 한 영상을 기획했습니다.</p></div><div class="evidence-card" id="slot-case-5-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="case-action" data-parent-panel="parent-video-panel" aria-expanded="false">참고자료 ↗</button></div><p><strong>레퍼런스 적용</strong><br>정관장 광고에서 가족을 향한 마음을 제품과 연결하는 배경음악의 분위기를 참고했습니다. 이 감정의 흐름을 AI 영상과 음악으로 옮겼습니다.</p></div></div></div><footer class="folio" aria-label="14 / 23 페이지"><span aria-hidden="true">14</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-6" data-label="5cm와 20cm의 분사 차이를 한눈에" data-summary="제품의 분사 거리별 제형 차이 관찰 → 5cm·20cm 비교 이미지" aria-labelledby="case-6-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-6-title">5cm와 20cm의 분사 차이를 한눈에</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-6-media"><img src="assets/1d79a4b8736ae68f3fcd.png" alt="미스트 분사 거리 5cm와 20cm 비교" loading="lazy"></div><div class="case-notes"><div class="evidence-card" id="slot-case-6-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="reference-link case-action" data-unified="mist-official">아이디어 ↗</button></div><p><strong>관찰한 내용</strong><br>제품의 독특한 제형이 충분히 드러나지 않는다는 점에 주목했습니다.</p><p><strong>기획 판단</strong><br>제품 특장점을 문장으로 설명하기보다, 분사 거리라는 사용 조건에 따라 달라지는 모습을 한눈에 보여주고자 했습니다.</p></div><div class="evidence-card" id="slot-case-6-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="reference-link case-action" data-unified="mist-oliveyoung-reference">참고자료 ↗</button></div><p><strong>이미지에 반영</strong><br>올리브영의 해당 제품 썸네일 문구를 참고해 5cm와 20cm를 나란히 배치했습니다. 거리별 차이를 비교하며 호기심을 느끼도록 구성했습니다.</p></div></div></div><footer class="folio" aria-label="15 / 23 페이지"><span aria-hidden="true">15</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet case-sheet" id="case-7" data-label="판매 순위를 사회적 증거로 활용한 브랜드 이미지" aria-labelledby="case-7-title"><header class="page-heading"><p class="chapter">03 / 콘텐츠 기획·제작 사례</p><h2 id="case-7-title">소비자 심리에 근거한 콘텐츠 기획·제작</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div class="inserted-media" id="slot-case-7-media"><img src="assets/8f612f99f6f4e932cc19.png" alt="피부를 향한 집념, 선택의 기준이 되다" loading="lazy"></div><div class="case-notes"><div class="evidence-card" id="slot-case-7-evidence"><div class="note-heading"><h3>콘텐츠 기획의도</h3><button class="case-action" data-parent-panel="amazon-ranking-panel" aria-expanded="false">아이디어 ↗</button></div><p>메디큐브의 다수 제품이 미국 아마존 뷰티 부문에서 높은 순위를 기록하고 있다는 점에 착안했습니다. 판매 순위를 사회적 증거로 활용해, 처음 접하는 소비자의 신뢰와 구매 고려를 높이고자 했습니다.</p></div><div class="evidence-card" id="slot-case-7-plan"><div class="note-heading"><h3>레퍼런스</h3><button class="case-action" data-parent-panel="composition-panel" aria-expanded="false">참고자료 ↗</button></div><p>하이네켄이 산처럼 쌓인 모습에 착안하여, 설산 정상에 메디큐브 제품을 배치하였습니다.</p></div></div></div><footer class="folio" aria-label="16 / 23 페이지"><span aria-hidden="true">16</span><span aria-hidden="true">23</span></footer></section>
+
+
+
+<section class="sheet chapter-divider" id="experience-intro" data-label="직무연관경험"><div class="divider-visual" aria-hidden="true"></div><div class="divider-label"><h2>직무연관경험</h2></div><footer class="folio" aria-label="17 / 23 페이지"><span aria-hidden="true">17</span><span aria-hidden="true">23</span></footer></section><section class="sheet" id="basap-shoot" data-label="바삽 촬영" aria-labelledby="basap-shoot-title">
+<header class="page-heading"><p class="chapter">현대홈쇼핑 실습 · 촬영</p><h2 id="basap-shoot-title">제품 출시를 위한 모델 헤어 연출 기획</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="shoot-pair block"><figure><button class="shoot-thumb" aria-label="모델 헤어 촬영컷 예시"><img src="assets/cfaada7ef688426bb095.jpg" alt="모델 헤어 촬영컷 예시"></button><figcaption>모델 헤어 촬영컷 예시</figcaption></figure><figure><button class="shoot-thumb" aria-label="촬영 현장 헤어 연출"><img src="assets/452fb0b70ae8ba554f13.jpg" alt="촬영 현장 헤어 연출"></button><figcaption>촬영 현장 헤어 연출</figcaption></figure><div class="evidence-card shoot-role"><h3>역할</h3><p>현대홈쇼핑 K-뉴딜 아카데미 촬영 현장입니다. 팀 촬영에서 모델의 헤어 연출을 담당했습니다. 필요한 장면에 맞춰 머리 모양을 정돈하고, 조원들의 요청에 맞추어 촬영 중 헤어 상태를 조정했습니다.</p></div></div><footer class="folio" aria-label="18 / 23 페이지"><span aria-hidden="true">18</span><span aria-hidden="true">23</span></footer></section>
+
+<section class="sheet" id="basap-detail" data-label="바삽 상세페이지" aria-labelledby="basap-detail-title">
+<header class="page-heading"><p class="chapter">현대홈쇼핑 실습 · 상세페이지</p><h2 id="basap-detail-title">판매가 일어나는 제품 상세페이지 기획·제작</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><div><button class="basap-draft-thumb" aria-label="상세페이지 초안"><img src="assets/0ba353cbc2931aa09fee.png" alt="피그마 샴푸 상세페이지 전체 구성 초안"></button><p class="draft-caption">상세페이지 초안 · 수정</p></div><div class="case-notes"><div class="evidence-card"><h3>기획 · 제작</h3><p>현대홈쇼핑 K - 뉴딜에서 진행했습니다. 곧 현대홈쇼핑에서 출시할 신제품의 상세페이지를 가상으로 제작했습니다. 두피·모발 고민에 대한 공감에서 제품 이해와 구매 고려로 이어지도록 기획했습니다. 공포 → 공감 → 해결 → 제품 강점 → 신뢰 근거 → 제안 → 제한 → 행동촉구 순으로 흐름을 설계하고, 각 구간의 카피라이팅 문구에 집중하며 피그마로 제작했습니다.</p></div><div class="evidence-card"><h3>피드백 · 개선 방향</h3><p>플랫폼 특성에 맞는 구성이 필요하다는 피드백을 받아, 기존 같은 라인 제품군의 상세페이지 구성과 전개 방식을 참고해 수정했습니다. 첫 화면에서 관심을 끌고 제품의 강점을 쉽게 이해할 수 있도록 헤드라인과 정보 배치를 다듬었습니다.</p></div></div></div><footer class="folio" aria-label="19 / 23 페이지"><span aria-hidden="true">19</span><span aria-hidden="true">23</span></footer></section>
+
+<section class="sheet" id="meta-ad-setup" data-label="메타 광고 플랫폼 실습" aria-labelledby="meta-ad-setup-title">
+<header class="page-heading"><p class="chapter">현대홈쇼핑 실습 · 광고</p><h2 id="meta-ad-setup-title">메타 광고관리자·광고 플랫폼 세팅 경험</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header>
+<div class="case-layout block"><figure class="meta-ad-evidence"><img src="assets/e3673d33feceb5179acc.png" alt="가상 브랜드 할리풀의 메타 광고 관리자 캠페인 설정 실습 화면" loading="lazy"></figure><div class="case-notes"><div class="evidence-card"><div class="note-heading"><h3>기획 · 제작</h3><button class="reference-link case-action" data-unified="halley-product-concept">참고자료 ↗</button></div><p>고객의 불만 포인트인 사용 후 마스크팩을 치우는 번거로움에 착안해, 가상 브랜드 ‘할리풀’을 만들고 제품 '녹는 마스크팩'을 기획했습니다. 이를 바탕으로 메타 광고 관리자에서 광고를 설정하고 게시하는 방법을 익혔습니다.</p></div><div class="evidence-card"><h3>피드백 · 개선 방향</h3><p>상세페이지 제작<br>랜딩페이지 제작<br>구글폼 연동</p></div></div></div>
+<footer class="folio" aria-label="20 / 23 페이지"><span aria-hidden="true">20</span><span aria-hidden="true">23</span></footer></section>
+<section class="sheet" id="basap-ad" data-label="바삽 광고" aria-labelledby="basap-ad-title">
+<header class="page-heading"><p class="chapter">현대홈쇼핑 실습 · 광고</p><h2 id="basap-ad-title">데이터를 기반으로 광고 레퍼런스 확보 및 기획</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header>
+
+<div class="ad-planning-layout block"><div class="ad-evidence-pair"><figure><img src="assets/1a2f17d2e7d9e85b1269.png" alt="스니핏 광고 검색·필터 설정"><figcaption class="draft-caption">스니핏 광고 검색·필터 설정</figcaption></figure><figure><img src="assets/36deef5df31ae21e1412.png" alt="스니핏 레퍼런스 보드"><figcaption class="draft-caption">스니핏 레퍼런스 보드</figcaption></figure></div><div class="evidence-card ad-planning-copy"><h3>기획</h3><p>스니핏에서 광고 레퍼런스와 관련 지표를 분석하고, 이를 바탕으로 제품의 특징을 강조하는 카피와 장면을 기획했습니다.</p></div></div>
+<footer class="folio" aria-label="21 / 23 페이지"><span aria-hidden="true">21</span><span aria-hidden="true">23</span></footer>
+</section>
+
+<section class="sheet" id="kintex" data-label="킨텍스 뷰티 박람회" aria-labelledby="kintex-title">
+<header class="page-heading"><p class="chapter">시장조사</p><h2 id="kintex-title">시장조사에 근거한 콘텐츠 기획·제작 아이디어</h2><div class="page-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div></header><div class="case-layout block"><figure><div class="kintex-photo"><img src="assets/280fa8e215212d8179ff.jpg" alt="마사지 롤러가 결합된 화장품을 소개하는 킨텍스 박람회 부스"></div><figcaption class="draft-caption">킨텍스 뷰티 박람회 · 직접 촬영</figcaption></figure><div class="case-notes"><div class="evidence-card"><h3>현장에서 발견한 점</h3><p>킨텍스 뷰티 박람회에서 화장품에 마사지 롤러를 결합한 제품에 주목했습니다. 성분과 효능뿐 아니라, 바르는 과정 자체도 제품의 차별점이자 콘텐츠 소재가 될 수 있다는 점을 발견했습니다.</p></div><div class="evidence-card"><div class="note-heading"><h3>콘텐츠 아이디어</h3><button class="reference-link case-action" data-unified="guasha-reference">참고자료 ↗</button></div><p>‘PDRN 콜라겐 괄사 넥 링클 크림’에 연결했습니다. ‘크림일까, 괄사일까?’라는 질문으로 호기심을 유도하고, 도포부터 마사지까지 사용 편의성을 직관적으로 전달하고자 하였습니다.</p></div></div></div><footer class="folio" aria-label="22 / 23 페이지"><span aria-hidden="true">22</span><span aria-hidden="true">23</span></footer></section>
+
+
+<section class="sheet cover" id="closing" data-label="마지막 장" aria-labelledby="closing-title">
+<div class="closing-brand" aria-label="KUJ"><span class="cover-brand-ring" aria-hidden="true"></span><span>KUJ</span></div><div class="closing-copy"><h1 id="closing-title">다음 페이지는,<br><span>APR</span>과 함께.</h1><p class="closing-subtitle">홍콩 고객의 반응을 다음 콘텐츠에 반영하겠습니다.</p><a class="closing-cta" href="mailto:hightz01@naver.com">함께 시작하기 ↗</a><p class="closing-signature">김우중 · 홍콩 뷰티 콘텐츠 마케팅</p></div><footer class="folio" aria-label="23 / 23 페이지"><span aria-hidden="true">23</span><span aria-hidden="true">23</span></footer>
+</section>
+</main>
+</div>
+<script>
+const sheets = Array.from(document.querySelectorAll('.sheet'));
+const mobileMenu = document.querySelector('.mobile-nav');
+const mobileLinks = document.querySelector('.mobile-links');
+const mobileLabel = document.querySelector('.mobile-label');
+const rail = document.querySelector('.rail');
+const desktopGroups = Array.from(rail.querySelectorAll('.rail-group'));
+const mobileGroups = desktopGroups.map(group => group.cloneNode(true));
+mobileLinks.append(...mobileGroups);
+
+let activePage = -1;
+let scheduled = false;
+
+function showPosition(index) {
+  if (index === activePage) return;
+  activePage = index;
+  const sectionId = sheets[index].id;
+  const groupId = ['intro', 'profile'].includes(sectionId) ? 'intro'
+    : ['core-intro', 'other', 'youtube', 'youtube-case'].includes(sectionId) ? 'core-intro'
+    : sectionId === 'cases-intro' || sectionId.startsWith('case-') || ['basap-detail', 'basap-shoot', 'meta-ad-setup', 'basap-ad', 'kintex'].includes(sectionId) ? 'cases-intro' : sectionId;
+  const hash = '#' + groupId;
+  let activeGroup;
+  for (const groups of [desktopGroups, mobileGroups]) {
+    for (const group of groups) {
+      const links = Array.from(group.querySelectorAll('a'));
+      const current = links.findLast(link => link.hash === hash);
+      group.classList.toggle('active', Boolean(current));
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (current && groups === desktopGroups) activeGroup = group;
+    }
+  }
+  mobileLabel.textContent = activeGroup ? sheets[index].dataset.label : '목차';
+}
+
+function updatePosition() {
+  scheduled = false;
+  const compact = matchMedia('(max-width:760px)').matches;
+  const bar = document.querySelector(compact ? '.mobile-nav summary' : '.top');
+  document.body.classList.toggle("cover-in-view", sheets[0].getBoundingClientRect().bottom > document.querySelector(".top").getBoundingClientRect().bottom + 1);
+  const readingLine = Math.max(bar.getBoundingClientRect().bottom + 30, window.innerHeight * .26);
+  const last = sheets.length - 1;
+  let index = 0;
+  while (index < last && sheets[index + 1].getBoundingClientRect().top <= readingLine) index += 1;
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  showPosition(atEnd ? last : index);
+
+  if (compact) return;
+  const railTop = rail.getBoundingClientRect().top;
+  const centers = desktopGroups.map(group => {
+    const bounds = group.querySelector('.rail-main').getBoundingClientRect();
+    return bounds.top - railTop + bounds.height / 2;
+  });
+  rail.style.setProperty('--rail-start', centers[0] + 'px');
+  rail.style.setProperty('--rail-end', rail.offsetHeight - centers.at(-1) + 'px');
+  const current = rail.querySelector('[aria-current="location"]');
+  rail.classList.toggle('has-current', Boolean(current));
+  if (current) {
+    const bounds = current.getBoundingClientRect();
+    rail.style.setProperty('--rail-y', (bounds.top - railTop + bounds.height / 2) + 'px');
+  }
+}
+function scheduleUpdate() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(updatePosition);
+}
+mobileLinks.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  mobileMenu.open = false;
+});
+window.addEventListener('scroll', scheduleUpdate, {passive:true});
+window.addEventListener('resize', scheduleUpdate);
+window.addEventListener('hashchange', scheduleUpdate);
+if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.querySelector('main'));
+updatePosition();
+</script>
+<script>
+(() => {
+  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  document.querySelectorAll('main img').forEach(image => {
+    image.classList.add('pointer-image');
+    let frame = 0, x = 0, y = 0, tx = 0, ty = 0;
+    const tick = () => {
+      x += (tx - x) * .12; y += (ty - y) * .12;
+      image.style.setProperty('--pointer-x', x.toFixed(2) + 'px');
+      image.style.setProperty('--pointer-y', y.toFixed(2) + 'px');
+      image.style.setProperty('--pointer-r', (x * .045).toFixed(3) + 'deg');
+      frame = Math.abs(tx-x) + Math.abs(ty-y) > .025 ? requestAnimationFrame(tick) : 0;
+    };
+    const start = () => { if (!frame) frame = requestAnimationFrame(tick); };
+    const reset = () => { tx = ty = 0; start(); };
+    image.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      const bounds = image.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - .5) * 2)) * 7;
+      ty = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - .5) * 2)) * 5;
+      start();
+    }, {passive:true});
+    image.addEventListener('pointerleave', reset);
+    image.addEventListener('pointercancel', reset);
+    motion.addEventListener('change', reset);
+    window.addEventListener('blur', reset);
+  });
+})();
+</script>
+<dialog id="questions-dialog" aria-label="고객 문의 6건"><div class="dialog-top"><strong>고객 문의 6건</strong><button class="questions-close" autofocus>닫기 ×</button></div><img src="assets/36613b772953bec88e42.png" alt="AGE-R 제품 선택 및 기능 비교 고객 문의 6건"></dialog><script>document.querySelectorAll(".info-toggle").forEach(b=>b.addEventListener("click",()=>{const w=b.closest(".info-wrap");w.classList.toggle("open");b.setAttribute("aria-expanded",w.classList.contains("open"))}));const q=document.getElementById("questions-dialog");document.querySelector(".questions-open").onclick=()=>q.showModal();document.querySelector(".questions-close").onclick=()=>q.close();q.addEventListener("click",e=>{const r=q.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)q.close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".info-wrap.open").forEach(w=>w.classList.remove("open"))});</script><script>document.querySelectorAll(".info-toggle").forEach(b=>{const w=b.closest(".info-wrap");b.addEventListener("click",()=>w.classList.toggle("closed",!w.classList.contains("open")));w.addEventListener("pointerleave",()=>w.classList.remove("closed"))});</script><dialog class="review-dialog" id="review-analysis" aria-label="분석표·실제 리뷰"><div class="dialog-top"><strong>분석표·실제 리뷰</strong><button data-close-review autofocus>닫기 ×</button></div><h3>리뷰 키워드 분석표</h3><img src="assets/ccf79108cdd949319151.png" alt="리뷰 500건 키워드 분석표"><h3>실제 리뷰 · 쫀쫀 후기</h3><img src="assets/e74ef118e274cbc5063b.png" alt="쫀쫀한 피부와 촉촉함을 언급한 후기"></dialog><dialog class="review-dialog" id="factory-reference" aria-label="공간·색감 레퍼런스"><div class="dialog-top"><strong>공간·색감 레퍼런스</strong><button data-close-review autofocus>닫기 ×</button></div><img src="assets/de785af525e0696569d6.jpg" alt="분홍색 공장과 생산라인"></dialog><script>document.querySelectorAll('[data-review-dialog]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.reviewDialog).showModal()));document.querySelectorAll('.review-dialog').forEach(d=>{d.querySelector('[data-close-review]').onclick=()=>d.close();d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});document.querySelectorAll('#case-4 .info-toggle').forEach(old=>old.replaceWith(old.cloneNode(true)));document.querySelectorAll('#case-4 .info-toggle').forEach(b=>{const w=b.closest('.info-wrap');b.onclick=()=>{const open=w.classList.toggle('open');w.classList.toggle('closed',!open);b.setAttribute('aria-expanded',open)};w.onpointerleave=()=>w.classList.remove('closed')});</script><div class="parent-preview" id="parent-review-panel" role="dialog" aria-label="고객 후기 6건" hidden><div class="dialog-top"><strong>고객 후기 6건</strong><button data-parent-close>닫기 ×</button></div><img src="assets/6203cbb75577ddabf7b3.png" alt="부모의 레드 라인 구매·사용 경험 후기 6건"></div><div class="parent-preview" id="parent-video-panel" role="dialog" aria-label="정관장 레퍼런스 영상" hidden><div class="dialog-top"><strong>정관장 레퍼런스 영상</strong><button data-parent-close>닫기 ×</button></div><video controls muted playsinline preload="none"><source src="assets/53754630c43b5ca92a09.mp4" type="video/mp4"></video><p>가족을 향한 마음을 제품과 연결하는 감성적 표현 방식 참고</p></div><div class="parent-preview" id="amazon-ranking-panel" role="dialog" aria-label="아마존 순위 확인" hidden><div class="dialog-top"><strong>아마존 순위 확인</strong><button data-parent-close>닫기 ×</button></div><img src="assets/593c68df31dad6427aad.png" alt="아마존 순위 확인"></div><div class="parent-preview" id="composition-panel" role="dialog" aria-label="구도 레퍼런스" hidden><div class="dialog-top"><strong>구도 레퍼런스</strong><button data-parent-close>닫기 ×</button></div><img src="assets/264137856a27fe39a9ea.jpg" alt="구도 레퍼런스"><p class="ranking-caption">제품을 쌓아 올린 피라미드 구도 참고</p></div><script>(()=>{let current=null,trigger=null,timer=null;const stopTimer=()=>clearTimeout(timer);const close=()=>{stopTimer();if(!current)return;current.querySelectorAll('video').forEach(v=>v.pause());current.hidden=true;trigger?.setAttribute('aria-expanded','false');current=trigger=null};const schedule=()=>{stopTimer();timer=setTimeout(()=>{if(current&&!current.matches(':hover')&&!trigger.matches(':hover'))close()},280)};document.querySelectorAll('[data-parent-panel]:not(:disabled)').forEach(b=>{const open=()=>{stopTimer();const panel=document.getElementById(b.dataset.parentPanel);if(current!==panel){close();current=panel;trigger=b;panel.hidden=false;b.setAttribute('aria-expanded','true');panel.querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})})}};b.addEventListener('pointerenter',open);b.addEventListener('pointerleave',schedule);b.addEventListener('click',open);b.addEventListener('focus',open);b.addEventListener('blur',schedule)});document.querySelectorAll('.parent-preview').forEach(p=>{p.addEventListener('pointerenter',stopTimer);p.addEventListener('pointerleave',()=>{if(p.contains(document.activeElement))document.activeElement.blur();if(trigger===document.activeElement)trigger.blur();schedule()});p.addEventListener('focusout',schedule);p.querySelector('[data-parent-close]').onclick=close});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('pointerdown',e=>{if(current&&!current.contains(e.target)&&!trigger.contains(e.target))close()});})();</script><template id="snipit-proof"><img class="evidence-shot" src="assets/b76ad883d201cf932586.png" alt="TS샴푸 광고 노출 순위 확인 화면"></template><template id="ts-video"><video class="reference-video" controls playsinline preload="none" poster="assets/4e2b74517cdac8c375a6.jpg"><source src="assets/2275cdd28d75e6157a5b.mp4" type="video/mp4"></video></template><template id="mist-official"><img src="assets/baf3154c88c3fc82580b.png" alt="PDRN 핑크 콜라겐 젤리 미스트세럼 제품 참고 화면"></template><template id="mist-oliveyoung-reference"><img src="assets/7b963cd430e073f25cdd.png" alt="올리브영 PDRN 핑크 콜라겐 젤리 미스트세럼 썸네일"></template><template id="case2-idea"><img src="assets/3faf83527c4091c41e84.png" alt="스니핏 광고 레퍼런스 확인 화면"><img src="assets/0a7eede8a60c4cc0299a.png" alt="강아지 오메가 3 광고 · 상위 1% · 446일간 게재"></template><template id="case2-reference"><video controls playsinline preload="none" aria-label="스니핏 광고 레퍼런스 영상"><source src="assets/d051a851323448bd7974.mp4" type="video/mp4"></video><img src="assets/33a28399673de25138e5.png" alt="메디큐브 공식 상세페이지 비포 앤 애프터"></template><template id="case3-empty"></template><template id="guasha-reference"><img src="assets/9ecfec3c9bdb9a9bc737.png" alt="PDRN 콜라겐 괄사 넥 링클 크림 사용 참고자료"></template><template id="halley-product-concept"><img src="assets/13c9e2edce5c6742ce2b.png" alt="할리풀 · 얼굴에 녹는 마스크팩 제품 기획 참고자료"></template><div class="unified-preview" role="dialog" aria-label="참고 자료 확대" hidden><div class="unified-head"><strong></strong><button data-unified-close>닫기 ×</button></div><div class="unified-body"></div></div><script>(()=>{const pop=document.querySelector('.unified-preview'),body=pop.querySelector('.unified-body'),heading=pop.querySelector('strong'),closeButton=pop.querySelector('[data-unified-close]');let active=null;const close=()=>{body.querySelectorAll('video').forEach(v=>v.pause());pop.hidden=true;if(active){active.setAttribute('aria-expanded','false');active.focus();active=null}};
+const selector=Array.from({length:7},(_,i)=>'#case-'+(i+1)+' .case-notes button:not(.info-toggle)').join(',')+',#kintex [data-unified],#meta-ad-setup [data-unified]';
+document.querySelectorAll(selector).forEach(old=>{const b=old.cloneNode(true);old.replaceWith(b);b.removeAttribute('disabled');b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',()=>{if(active===b&&!pop.hidden){close();return}close();active=b;const key=b.dataset.unified||b.dataset.reviewDialog||b.dataset.parentPanel||'questions-dialog';heading.textContent=b.textContent.replace('↗','').trim();body.replaceChildren();const src=document.getElementById(key);if(src?.tagName==='TEMPLATE')body.append(src.content.cloneNode(true));else if(src)Array.from(src.children).filter(n=>!n.classList.contains('dialog-top')).forEach(n=>body.append(n.cloneNode(true)));
+const media=Array.from(body.querySelectorAll('img,video'));if(media.length){body.replaceChildren();media.forEach(item=>{const figure=document.createElement('figure');figure.className='fit-item';if(item.tagName==='IMG'){const caption=document.createElement('figcaption');caption.textContent=item.alt;figure.append(item,caption)}else figure.append(item);body.append(figure)})}body.dataset.count=String(media.length);pop.dataset.reference=key;pop.hidden=false;b.setAttribute('aria-expanded','true');body.querySelectorAll('video').forEach(v=>{v.muted=true;v.controls=true;v.play().catch(()=>{})});closeButton.focus()})});closeButton.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)close();if(e.key==='Tab'&&!pop.hidden){const items=Array.from(pop.querySelectorAll('button,video[controls]'));const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});document.addEventListener('pointerdown',e=>{if(active&&!pop.contains(e.target)&&!active.contains(e.target))close()});})();</script>
+<dialog id="case-detail-viewer" aria-label="포트폴리오 사례 상세">
+<div class="viewer-toolbar"><button type="button" class="language-switch" data-language>🌐 한국어로 보기</button><button type="button" data-case-close autofocus>닫기 ×</button></div>
+<div class="viewer-content"></div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('case-detail-viewer');
+  const content = viewer.querySelector('.viewer-content');
+  let returnPoint;
+  let activeCard;
+  for (const card of document.querySelectorAll('[data-case-target]')) {
+    card.addEventListener('click', () => {
+      const section = document.getElementById(card.dataset.caseTarget);
+      returnPoint = document.createComment('portfolio section');
+      section.before(returnPoint);
+      content.append(section);
+      activeCard = card;
+      viewer.setAttribute('aria-label', card.querySelector('h3').textContent);
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  }
+  viewer.querySelector('[data-case-close]').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    content.querySelectorAll('video').forEach(video => video.pause());
+    if (returnPoint && content.firstElementChild) returnPoint.replaceWith(content.firstElementChild);
+    activeCard?.focus();
+  });
+  document.body.classList.add('cards-ready');
+})();
+</script>
+
+<script>
+(() => {
+  const translations = new Map(Object.entries({"김우중 · APR 홍콩 뷰티 콘텐츠 마케팅 포트폴리오": "Kim Ujoong · APR 香港美妝內容營銷作品集", "본문 바로가기": "跳至主要內容", "KUJ 표지로 이동": "返回 KUJ 首頁", "목차 ↗": "瀏覽作品 ↗", "표지": "封面", "홍콩 뷰티 콘텐츠 마케팅 · 채용연계형 인턴": "香港美妝內容營銷 · 轉正實習職位", "고객이 쓰는 말에서 콘텐츠의 첫 장면을 찾습니다.": "從顧客的用語，找到內容的第一幕。", "1 / 23 페이지": "第 1 / 23 頁", "목차": "作品目錄", "포트폴리오 목차": "作品集目錄", "자기소개": "個人簡介", "핵심역량": "核心能力", "콘텐츠 사례": "內容案例", "포트폴리오 사례": "精選作品", "소개와 핵심역량": "個人簡介與核心能力", "김우중": "Kim Ujoong", "이력, 중국어 자격, 영상 편집 도구": "個人經歷、中文資格及影片剪輯工具", "사례 보기 ↗": "查看案例 ↗", "중국어 협업": "中文協作", "중국인 크리에이터 협업, 의료진 섭외, 한중 통역": "與中國創作者合作、聯絡醫生及中韓口譯", "유튜브 채널 성장": "YouTube 頻道成長", "구독자 105,192명 · 1년간 조회수 약 4,000만 회": "105,192 名訂閱者 · 一年內約 4,000 萬次觀看", "대표 영상 지표": "代表影片數據", "조회수 168.4만 회 · 클릭률 11.9%": "168.4 萬次觀看 · 曝光點擊率 11.9%", "콘텐츠 기획·제작 사례": "內容策劃與製作案例", "고객이 말한 ‘탱탱함’을 광고의 첫 장면으로": "把顧客說的「彈潤感」變成廣告第一幕", "‘탱탱·탄력·촉촉·콜라겐’이 반복되는 리뷰 관찰 → 사용감을 움직임과 광택으로 시각화": "分析反覆出現的「彈潤、緊緻、保濕、膠原蛋白」，以動作和光澤呈現使用感", "초침 소리로 마감의 긴박감을 높인 광고": "用秒針聲營造限時廣告的緊迫感", "TS샴푸 광고의 마감 연출 관찰 → 초침 소리를 더해 긴박감 강화": "拆解 TS 洗頭水廣告的限時手法，再加入節奏漸快的秒針聲", "다른 업종의 광고에서 가져온 비포·애프터 연출": "借鑑其他行業的使用前後對比手法", "반려견 오메가3 광고 표현 분석 → 제품 공식 B/F 자료를 활용한 뷰티 영상": "分析寵物 Omega-3 廣告，利用品牌官方的使用前後素材製作美妝影片", "“AGE-R, 뭐가 다를까?”에 답하는 비교 영상": "用比較影片回答「AGE-R 有咩分別？」", "“AGE-R, 뭐가 다를까?”에 관한 문의글 관찰 → 제품별 역할 비교": "從 AGE-R 顧客常見問題出發，比較各款產品的用途", "부모가 자녀를 위해 구매한 후기에서 찾은 가족 타깃": "從父母購買評價找到家庭受眾", "부모가 자녀를 위해 구매한 후기 관찰 → 사용자와 구매자를 나눈 가족 타깃 기획": "分析父母為子女購買的評價，分開考慮使用者與購買者", "5cm와 20cm의 분사 차이를 한눈에": "一眼看清 5 cm 與 20 cm 的噴霧差異", "제품의 분사 거리별 제형 차이 관찰 → 5cm·20cm 비교 이미지": "觀察不同噴霧距離的質地差異，製作並排比較圖", "판매 순위를 사회적 증거로 활용한 브랜드 이미지": "用銷售排名建立品牌信任的形象圖", "판매 순위를 활용한 브랜드 신뢰 메시지": "以銷售排名傳達品牌信任", "직무 연관 경험": "相關實務經驗", "바삽 촬영": "Basap 拍攝", "촬영 현장에서 모델 헤어 연출을 담당": "在拍攝現場負責模特兒髮型", "바삽 상세페이지": "Basap 商品詳情頁", "두피 고민에서 시작하는 상세페이지 흐름과 카피 기획": "從頭皮困擾出發，策劃詳情頁內容與文案", "메타 광고 플랫폼 실습": "Meta 廣告平台實習", "Meta 광고 관리자, 랜딩페이지와 폼 설정 실습": "練習設定 Meta 廣告管理員、登陸頁及表單", "바삽 광고": "Basap 廣告", "스니핏으로 광고 표현과 소재를 조사": "使用 Snipit 研究廣告表達方式與素材", "킨텍스 뷰티 박람회": "KINTEX 美妝展", "뷰티 박람회에서 관찰한 제품 사용법을 콘텐츠 아이디어로 연결": "從展場觀察到的產品用法發展內容構思", "본문 목차": "內文目錄", "핵심역량 · 중국어 협업과 채널 운영": "核心能力 · 中文協作與頻道營運", "직무연관경험": "相關實務經驗", "2 / 23 페이지": "第 2 / 23 頁", "메디큐브 레드 플러스 겨울 제품군": "medicube Red Plus 冬季產品系列", "3 / 23 페이지": "第 3 / 23 頁", "01 / 자기소개": "01 / 個人簡介", "김우중 프로필 사진": "Kim Ujoong個人照片", "고객의 관점에서 시작해,": "從顧客的角度出發，", "데이터로 콘텐츠를 완성합니다.": "用數據完善內容。", "학력": "學歷", "중앙대학교 동물생명공학 전공": "韓國中央大學動物生命工程專業", "주요 경험": "主要經歷", "개인 유튜브 채널 기획·운영 · 구독자 10만 명": "個人 YouTube 頻道策劃及營運 · 約 10 萬名訂閱者", "현대홈쇼핑 K-뉴딜 아카데미 MD & 바잉 트랙": "現代 Home Shopping K-New Deal 學院 · 商品企劃與採購課程", "중국인 인플루언서 협업 및 국내 의료진 섭외": "與中國網紅合作及聯絡韓國醫生", "활용 도구": "使用工具", "중국어": "中文", "신HSK 6급 · 베이징·상하이 어학연수 3회": "新 HSK 六級 · 北京、上海語言進修三次", "중국인 크리에이터와 샤오홍슈 콘텐츠 협업": "與中國創作者合作製作小紅書內容", "연락처": "聯絡方式", "4 / 23 페이지": "第 4 / 23 頁", "5 / 23 페이지": "第 5 / 23 頁", "02 / 핵심역량 · 중국어 협업": "02 / 核心能力 · 中文協作", "중국인 인플루언서 협업 · 외국인 환자 유치업": "與中國網紅合作 · 海外患者招募", "중국인 인플루언서와 함께한 외국인 환자 유치 프로젝트 현장": "與中國網紅合作的海外患者招募項目現場", "외국인 환자 유치업을 진행한 중국인 인플루언서": "參與海外患者招募項目的中國網紅", "개요": "項目概況", "중국인 인플루언서의 제안으로 외국인 환자 유치업을 진행했습니다. 서울 주요 상권의 피부과와 협업하여 병원 광고 컨텐츠를 제작하고 샤오홍슈 SNS 플랫폼을 통해 중국인 고객을 모집했습니다.": "應中國網紅提議參與海外患者招募。與首爾主要商圈的皮膚科診所合作製作廣告，並透過小紅書招募中國客戶。", "담당 역할": "我的角色", "성수·홍대·명동·강남 등 서울 주요 상권의 의료진을 인스타그램에서 찾아 후보 10명을 추렸습니다. 중국인 환자 유치와 협업 의향을 확인해 최종 1명과 미팅을 진행했고, 양측의 역할과 수익 배분 조건을 조율하며 한중 통역을 지원했습니다.": "透過 Instagram 搜尋聖水、弘大、明洞及江南等地的醫生，篩選出 10 名候選人。確認對方有意接待中國患者及合作後，與其中 1 名醫生會面，協調雙方分工和收益分配，並提供中韓口譯。", "중국어 어학연수": "中文語言進修", "베이징 수도경제무역대학 · 2017.12–2018.02, 2019.06–08": "北京首都經濟貿易大學 · 2017.12–2018.02、2019.06–08", "상하이 화동이공대학 · 2018.06–08": "上海華東理工大學 · 2018.06–08", "6 / 23 페이지": "第 6 / 23 頁", "02 / 핵심역량": "02 / 核心能力", "수치로 증명된 콘텐츠 기획력": "以數據呈現內容策劃成果", "해외 사건에 관한 여러 기사를 읽고 인물·시점·배경을 연결해 8~10분 분량의 영상으로 구성했습니다. 35~44세 남성 시청자를 중심으로 주제 선정부터 게시 후 반응 분석, 제목·썸네일 개선까지 직접 운영했습니다.": "閱讀多篇海外事件報道，串連人物、時間與背景，製作 8 至 10 分鐘的影片。以 35 至 44 歲男性為主要受眾，獨立負責選題、發布後成效分析，以及標題與縮圖的調整。", "채널 구독자": "頻道訂閱人數", "105,192명": "105,192 人", "채널 조회수": "頻道觀看次數", "약 4,000만 회": "約 4,000 萬次", "2021.12.12부터 1년간": "由 2021.12.12 起計一年", "구독자 105,137명과 채널 성장 그래프": "顯示 105,137 名訂閱者的頻道成長圖表", "트래픽 소스별 조회수와 썸네일 클릭률 분석표": "各流量來源觀看次數與縮圖點擊率分析", "7 / 23 페이지": "第 7 / 23 頁", "대표 영상으로 살펴보는 콘텐츠 기획력": "從代表影片看內容策劃", "대표 영상 및 성과": "代表影片與成效", "대표 영상 조회수 168.4만 회 그래프": "代表影片 168.4 萬次觀看的圖表", "조회수": "觀看次數", "168.4만 회": "168.4 萬次", "노출 클릭률": "曝光點擊率", "평균 시청 지속 시간": "平均觀看時間", "4분 18초": "4 分 18 秒", "구독자 증가": "新增訂閱者", "약 1,900명": "約 1,900 人", "주요 시청층": "主要觀眾", "만 35~44세, 남성": "35 至 44 歲男性", "콘텐츠 상세설명": "內容簡介", "해외에서 화제가 된 사건·현상을 소재로, 공개된 뉴스 자료와 단서를 연결해 그 이면의 배경과 맥락을 추론하는 스토리텔링형 콘텐츠입니다.": "以海外受到關注的事件為題材，串連公開新聞和線索，透過敘事梳理事件的背景與脈絡。", "콘텐츠 개선방향": "內容調整", "동료 채널의 댓글을 관찰하여 시청자층의 관심 요소를 파악하고, 내 컨텐츠의 맥락을 추론하는 방향을 수정하는 방식으로 진행되었습니다.": "觀察同類頻道的留言，了解觀眾關心的問題，再調整影片的敘事重點。", "8 / 23 페이지": "第 8 / 23 頁", "9 / 23 페이지": "第 9 / 23 頁", "03 / 콘텐츠 기획·제작 사례": "03 / 內容策劃與製作案例", "콘텐츠 사례 4": "內容案例 4", "콘텐츠 기획의도": "策劃思路", "아이디어 ↗": "查看構思 ↗", "관찰한 내용": "觀察", "전체 리뷰 2,693건 중 Apify로 수집한 500건을 분석했습니다. 158건(31.6%)에 ‘탱탱·탄력·촉촉·콜라겐’ 중 하나 이상이 등장했습니다.": "共有 2,693 則評價，透過 Apify 收集並分析其中 500 則。有 158 則（31.6%）至少提及「彈潤、緊緻、保濕、膠原蛋白」其中一項。", "기획 판단": "策劃判斷", "고객이 후기에 남긴 사용감이 첫 장면에서 드러나도록 기획했습니다.": "把顧客在評價中描述的使用感放在影片第一幕。", "레퍼런스": "參考資料", "참고자료 ↗": "查看參考資料 ↗", "영상에 반영": "影片呈現", "분홍색 공장과 생산라인을 공간 레퍼런스로 삼았습니다. 젤리가 눌리는 움직임으로 탄력을, 촉촉한 광택으로 수분감을 표현했습니다.": "以粉紅色工廠和生產線作為場景參考，用啫喱受壓的動作表現彈性，以透亮光澤表現水潤感。", "10 / 23 페이지": "第 10 / 23 頁", "콘텐츠 사례 1": "內容案例 1", "레퍼런스 선정": "參考素材選擇", "APR 제작 당시 스니핏에서 TS샴푸 광고의 상위 4% 표시와 112일간 게시 기록을 확인하고, 관심을 끄는 표현을 살펴볼 대상으로 골랐습니다.": "製作 APR 作品時，我在 Snipit 看到 TS 洗頭水廣告的曝光排名顯示為前 4%，並有刊登 112 日的紀錄，因此選它來分析吸引注意的表達手法。", "제품 종류보다 “시간이 지나면 기회를 놓친다”는 마감 구조에 주목했습니다. 이 구조를 뷰티 제품 영상에 응용하고자 했습니다.": "我留意到「錯過時間就失去機會」的限時結構，並把這個手法應用在美妝產品影片。", "마감 요소에 점점 빨라지는 초침 소리를 더했습니다. 시간이 흐르는 감각을 시각과 소리로 함께 전달해 긴박감을 강화했습니다.": "在限時畫面加入逐漸加快的秒針聲，用畫面和聲音共同傳達時間流逝，營造緊迫感。", "11 / 23 페이지": "第 11 / 23 頁", "콘텐츠 사례 2": "內容案例 2", "스니핏에서 반려견 오메가3 광고의 상위 1% 표시와 446일간 게시 기록을 확인한 뒤, 다른 제품군에서도 응용할 표현을 찾았습니다.": "在 Snipit 確認寵物 Omega-3 廣告的曝光排名顯示為前 1%，並有刊登 446 日的紀錄，再找出可應用於其他品類的手法。", "같은 업종의 광고에만 한정하지 않고, 제품의 특징과 변화를 장면으로 전달하는 방식에 주목했습니다.": "我聚焦於用畫面直接呈現產品特點和變化的方式，也參考了其他行業的廣告。", "광고의 표현 방식을 참고하고, 메디큐브 공식 홈페이지의 비포·애프터 자료를 제작에 활용했습니다.": "參考廣告的表現手法，並使用 medicube 官網的使用前後對比資料製作影片。", "12 / 23 페이지": "第 12 / 23 頁", "콘텐츠 사례 3": "內容案例 3", "제품 문의란에서 “어떤 제품을 추천하나요?”, “기능이 다른가요?”, “제품 간 차이점이 뭔가요?”처럼 선택과 기능 차이를 묻는 질문을 반복해서 확인했습니다.": "在產品問答區反覆看到「推薦哪款？」「功能有分別嗎？」和「各款產品有咩分別？」等問題。", "구매 전에 헷갈리는 제품별 역할을 비교할 수 있도록, 같은 기준으로 각 제품을 보여주기로 했습니다.": "為方便顧客在購買前理解各款產品的用途，我用同一準則展示及比較不同款式。", "고객의 질문으로 영상을 열고, 약 12초 동안 각 제품과 역할을 순서대로 보여줬습니다.": "用顧客的問題開場，在約 12 秒內依次展示各款產品和用途。", "13 / 23 페이지": "第 13 / 23 頁", "콘텐츠 사례 5": "內容案例 5", "레드라인 후기에서 부모가 자녀의 피부 고민 때문에 제품을 고르고, 사용 후 경험을 남긴 사례를 확인했습니다.": "在 Red 系列評價中發現，有家長因子女的皮膚困擾選購產品，並分享使用後的體驗。", "자녀의 피부 고민을 덜어주려는 부모도 콘텐츠의 독자가 될 수 있다고 보고, 가족을 대상으로 한 영상을 기획했습니다.": "希望幫子女解決皮膚困擾的父母也可能是受眾，因此策劃了一支以家庭為對象的影片。", "레퍼런스 적용": "參考手法應用", "정관장 광고에서 가족을 향한 마음을 제품과 연결하는 배경음악의 분위기를 참고했습니다. 이 감정의 흐름을 AI 영상과 음악으로 옮겼습니다.": "參考正官庄廣告以配樂連結產品與家人之間情感的方式，再用 AI 影片和音樂呈現這段情緒變化。", "14 / 23 페이지": "第 14 / 23 頁", "미스트 분사 거리 5cm와 20cm 비교": "比較相距 5 cm 與 20 cm 的噴霧效果", "제품의 독특한 제형이 충분히 드러나지 않는다는 점에 주목했습니다.": "我留意到產品獨特的質地未充分呈現。", "제품 특장점을 문장으로 설명하기보다, 분사 거리라는 사용 조건에 따라 달라지는 모습을 한눈에 보여주고자 했습니다.": "用畫面直接展示噴霧距離如何改變呈現效果，讓顧客一眼理解產品特點。", "이미지에 반영": "圖片呈現", "올리브영의 해당 제품 썸네일 문구를 참고해 5cm와 20cm를 나란히 배치했습니다. 거리별 차이를 비교하며 호기심을 느끼도록 구성했습니다.": "參考 Olive Young 的產品縮圖文案，將 5 cm 和 20 cm 的結果並排，讓觀眾比較差異並產生好奇。", "15 / 23 페이지": "第 15 / 23 頁", "소비자 심리에 근거한 콘텐츠 기획·제작": "以消費者心理為基礎策劃品牌內容", "피부를 향한 집념, 선택의 기준이 되다": "對護膚的執着，成為選擇的依據", "메디큐브의 다수 제품이 미국 아마존 뷰티 부문에서 높은 순위를 기록하고 있다는 점에 착안했습니다. 판매 순위를 사회적 증거로 활용해, 처음 접하는 소비자의 신뢰와 구매 고려를 높이고자 했습니다.": "留意到多款 medicube 產品曾在美國 Amazon 美妝類別取得較高排名，便以銷售排名作為社會認同訊號，讓初次認識品牌的顧客建立信任並考慮購買。", "하이네켄이 산처럼 쌓인 모습에 착안하여, 설산 정상에 메디큐브 제품을 배치하였습니다.": "受喜力啤酒堆疊成山的構圖啟發，把 medicube 產品放在雪山頂端。", "16 / 23 페이지": "第 16 / 23 頁", "17 / 23 페이지": "第 17 / 23 頁", "현대홈쇼핑 실습 · 촬영": "現代 Home Shopping 實習 · 拍攝", "제품 출시를 위한 모델 헤어 연출 기획": "為新品拍攝策劃模特兒髮型", "모델 헤어 촬영컷 예시": "模特兒髮型拍攝示例", "촬영 현장 헤어 연출": "拍攝現場髮型調整", "역할": "我的角色", "현대홈쇼핑 K-뉴딜 아카데미 촬영 현장입니다. 팀 촬영에서 모델의 헤어 연출을 담당했습니다. 필요한 장면에 맞춰 머리 모양을 정돈하고, 조원들의 요청에 맞추어 촬영 중 헤어 상태를 조정했습니다.": "在現代 Home Shopping K-New Deal 學院的團隊拍攝中，負責模特兒髮型。按鏡頭需要整理髮型，並因應組員要求在拍攝過程中調整。", "18 / 23 페이지": "第 18 / 23 頁", "현대홈쇼핑 실습 · 상세페이지": "現代 Home Shopping 實習 · 商品詳情頁", "판매가 일어나는 제품 상세페이지 기획·제작": "策劃及製作引導購買的商品詳情頁", "상세페이지 초안": "商品詳情頁初稿", "피그마 샴푸 상세페이지 전체 구성 초안": "Figma 洗頭水詳情頁整體初稿", "상세페이지 초안 · 수정": "詳情頁初稿及修改", "기획 · 제작": "策劃及製作", "현대홈쇼핑 K - 뉴딜에서 진행했습니다. 곧 현대홈쇼핑에서 출시할 신제품의 상세페이지를 가상으로 제작했습니다. 두피·모발 고민에 대한 공감에서 제품 이해와 구매 고려로 이어지도록 기획했습니다. 공포 → 공감 → 해결 → 제품 강점 → 신뢰 근거 → 제안 → 제한 → 행동촉구 순으로 흐름을 설계하고, 각 구간의 카피라이팅 문구에 집중하며 피그마로 제작했습니다.": "在現代 Home Shopping K-New Deal 課程中，為即將推出的新品製作模擬詳情頁。從頭皮及頭髮困擾切入，帶領顧客理解產品並考慮購買。內容依序呈現問題、共鳴、解決方法、賣點、信任依據、提案、限制和行動呼籲；我負責各段文案並以 Figma 製作。", "피드백 · 개선 방향": "意見與改善方向", "플랫폼 특성에 맞는 구성이 필요하다는 피드백을 받아, 기존 같은 라인 제품군의 상세페이지 구성과 전개 방식을 참고해 수정했습니다. 첫 화면에서 관심을 끌고 제품의 강점을 쉽게 이해할 수 있도록 헤드라인과 정보 배치를 다듬었습니다.": "收到頁面需配合平台特點的意見後，參考同系列產品的資訊架構調整初稿，重新整理首屏標題和資訊位置，讓產品賣點更易理解。", "19 / 23 페이지": "第 19 / 23 頁", "현대홈쇼핑 실습 · 광고": "現代 Home Shopping 實習 · 廣告", "메타 광고관리자·광고 플랫폼 세팅 경험": "Meta 廣告管理員與廣告設定實習", "가상 브랜드 할리풀의 메타 광고 관리자 캠페인 설정 실습 화면": "虛構品牌的 Meta 廣告管理員活動設定畫面", "고객의 불만 포인트인 사용 후 마스크팩을 치우는 번거로움에 착안해, 가상 브랜드 ‘할리풀’을 만들고 제품 '녹는 마스크팩'을 기획했습니다. 이를 바탕으로 메타 광고 관리자에서 광고를 설정하고 게시하는 방법을 익혔습니다.": "從使用後處理面膜的麻煩出發，策劃虛構品牌及「可溶面膜」，並練習在 Meta 廣告管理員設定和發布廣告。", "상세페이지 제작": "商品詳情頁製作", "랜딩페이지 제작": "登陸頁製作", "구글폼 연동": "串連 Google 表單", "20 / 23 페이지": "第 20 / 23 頁", "데이터를 기반으로 광고 레퍼런스 확보 및 기획": "從數據搜尋廣告參考並規劃素材", "스니핏 광고 검색·필터 설정": "Snipit 廣告搜尋及篩選設定", "스니핏 레퍼런스 보드": "Snipit 廣告參考板", "기획": "策劃", "스니핏에서 광고 레퍼런스와 관련 지표를 분석하고, 이를 바탕으로 제품의 특징을 강조하는 카피와 장면을 기획했습니다.": "透過 Snipit 分析廣告參考素材及指標，再規劃能突出產品特點的文案和畫面。", "21 / 23 페이지": "第 21 / 23 頁", "시장조사": "市場調研", "시장조사에 근거한 콘텐츠 기획·제작 아이디어": "由市場觀察發展美妝內容構思", "마사지 롤러가 결합된 화장품을 소개하는 킨텍스 박람회 부스": "KINTEX 展場展示結合按摩滾輪的護膚品", "킨텍스 뷰티 박람회 · 직접 촬영": "KINTEX 美妝展 · 親自拍攝", "현장에서 발견한 점": "現場觀察", "킨텍스 뷰티 박람회에서 화장품에 마사지 롤러를 결합한 제품에 주목했습니다. 성분과 효능뿐 아니라, 바르는 과정 자체도 제품의 차별점이자 콘텐츠 소재가 될 수 있다는 점을 발견했습니다.": "在 KINTEX 美妝展留意到結合按摩滾輪的護膚品。除了成分和功效，塗抹過程本身也可成為產品的差異化特點和內容素材。", "콘텐츠 아이디어": "內容構思", "‘PDRN 콜라겐 괄사 넥 링클 크림’에 연결했습니다. ‘크림일까, 괄사일까?’라는 질문으로 호기심을 유도하고, 도포부터 마사지까지 사용 편의성을 직관적으로 전달하고자 하였습니다.": "將這個觀察連結到「PDRN 膠原蛋白刮痧頸霜」。用「係頸霜，定係刮痧工具？」引起好奇，再用畫面呈現由塗抹到按摩的便利性。", "22 / 23 페이지": "第 22 / 23 頁", "마지막 장": "結語", "다음 페이지는,": "下一頁，", "과 함께.": "一起寫下。", "홍콩 고객의 반응을 다음 콘텐츠에 반영하겠습니다.": "把香港顧客的反應帶進下一個內容企劃。", "함께 시작하기 ↗": "聯絡我 ↗", "김우중 · 홍콩 뷰티 콘텐츠 마케팅": "Kim Ujoong · 香港美妝內容營銷", "23 / 23 페이지": "第 23 / 23 頁", "고객 문의 6건": "6 則顧客查詢", "닫기 ×": "關閉 ×", "AGE-R 제품 선택 및 기능 비교 고객 문의 6건": "6 則關於 AGE-R 選購及功能比較的顧客查詢", "분석표·실제 리뷰": "分析表與真實評價", "리뷰 키워드 분석표": "評價關鍵詞分析表", "리뷰 500건 키워드 분석표": "500 則評價的關鍵詞分析表", "실제 리뷰 · 쫀쫀 후기": "真實評價 · 彈潤感", "쫀쫀한 피부와 촉촉함을 언급한 후기": "提及皮膚彈潤和保濕感的評價", "공간·색감 레퍼런스": "場景與色彩參考", "분홍색 공장과 생산라인": "粉紅色工廠和生產線", "고객 후기 6건": "6 則顧客評價", "부모의 레드 라인 구매·사용 경험 후기 6건": "6 則父母選購及使用 Red 系列產品的評價", "정관장 레퍼런스 영상": "正官庄參考影片", "가족을 향한 마음을 제품과 연결하는 감성적 표현 방식 참고": "參考以產品表達對家人關懷的手法", "아마존 순위 확인": "查看 Amazon 排名", "구도 레퍼런스": "構圖參考", "제품을 쌓아 올린 피라미드 구도 참고": "產品堆疊成金字塔的構圖", "TS샴푸 광고 노출 순위 확인 화면": "TS 洗頭水廣告曝光排名畫面", "PDRN 핑크 콜라겐 젤리 미스트세럼 제품 참고 화면": "PDRN 粉紅膠原蛋白啫喱噴霧精華參考畫面", "올리브영 PDRN 핑크 콜라겐 젤리 미스트세럼 썸네일": "Olive Young 的 PDRN 粉紅膠原蛋白啫喱噴霧精華縮圖", "스니핏 광고 레퍼런스 확인 화면": "Snipit 廣告參考畫面", "강아지 오메가 3 광고 · 상위 1% · 446일간 게재": "寵物 Omega-3 廣告 · 前 1% · 刊登 446 日", "스니핏 광고 레퍼런스 영상": "Snipit 廣告參考影片", "메디큐브 공식 상세페이지 비포 앤 애프터": "medicube 官方商品頁使用前後對比", "PDRN 콜라겐 괄사 넥 링클 크림 사용 참고자료": "PDRN 膠原蛋白刮痧頸霜使用參考", "할리풀 · 얼굴에 녹는 마스크팩 제품 기획 참고자료": "虛構品牌「可溶面膜」產品策劃參考", "참고 자료 확대": "放大參考資料", "포트폴리오 사례 상세": "作品案例詳情", "번체로 보기": "繁體中文", "뷰티 콘텐츠 작품집": "美妝內容作品集", "김우중 · APR 홍콩 뷰티 콘텐츠 마케팅 지원": "Kim Ujoong · APR 香港美妝內容營銷職位申請", "연락하기": "聯絡我", "한국어 번역": "韓文翻譯", "대표 작품 배너": "精選作品橫幅", "이전 배너": "上一張", "다음 배너": "下一張", "자동 넘김 일시정지": "暫停自動播放", "자동 넘김 재생": "繼續自動播放", "리뷰에서 찾은 탄력의 첫 장면": "從顧客評價找到彈潤感的第一幕", "158건의 고객 리뷰가 한 장면이 되기까지": "從 158 則顧客評價到影片的開場畫面", "AGE-R, 뭐가 다를까?": "AGE-R，有咩分別？", "고객의 질문에 답하는 12초 비교 영상": "用 12 秒比較影片回答顧客的選購疑問", "5cm와 20cm의 차이": "5 cm 與 20 cm 的分別", "분사 거리에 따라 달라지는 제품의 질감": "用對比畫面呈現不同噴霧距離的質地"}));
+  const reverse = new Map();
+  for (const [korean, chinese] of translations) {
+    if (!reverse.has(chinese)) reverse.set(chinese, korean);
+  }
+  const originals = new WeakMap();
+  const attrs = ['alt', 'aria-label', 'title', 'data-label'];
+  let language = 'zh-HK';
+
+  function translateNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (!node.parentElement || node.parentElement.closest('script,style,[data-language]')) return;
+      const current = node.nodeValue;
+      const key = current.trim();
+      const original = originals.get(node) ?? (translations.has(key) ? key : reverse.get(key));
+      if (!original) return;
+      originals.set(node, original);
+      const desired = language === 'ko' ? original : translations.get(original);
+      if (key !== desired) node.nodeValue = current.replace(key, desired);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script,style,[data-language]')) return;
+    for (const attr of attrs) {
+      const current = node.getAttribute(attr);
+      if (!current) continue;
+      const original = (translations.has(current) ? current : reverse.get(current));
+      if (original) {
+        const key = 'aprOriginal' + attr.replace(/[^a-z]/g, '');
+        const source = node.dataset[key] || original;
+        node.dataset[key] = source;
+        node.setAttribute(attr, language === 'ko' ? source : translations.get(source));
+      }
+    }
+    if (node instanceof HTMLTemplateElement) {
+      for (const child of node.content.childNodes) translateNode(child);
+    }
+    for (const child of node.childNodes) translateNode(child);
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    translateNode(document.documentElement);
+    for (const button of document.querySelectorAll('[data-language]')) {
+      button.textContent = language === 'ko' ? '🌐 繁體中文' : '🌐 한국어로 보기';
+      button.lang = language === 'ko' ? 'zh-HK' : 'ko';
+      button.setAttribute('aria-label', language === 'ko' ? '切換至繁體中文' : '한국어로 보기');
+    }
+  }
+  document.querySelectorAll('[data-language]').forEach(button => {
+    button.addEventListener('click', () => {
+      language = language === 'ko' ? 'zh-HK' : 'ko';
+      applyLanguage();
+    });
+  });
+  applyLanguage();
+  new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) translateNode(node);
+  }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
+
+<script>
+(() => {
+  const carousel = document.querySelector('.campaign');
+  const track = carousel.querySelector('.campaign-track');
+  const slides = [...track.children];
+  const dots = [...carousel.querySelectorAll('[data-slide]')];
+  const play = carousel.querySelector('.campaign-play');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, timer, resetTimer, moving = false, paused = reduceMotion.matches;
+  const clone = slides[0].cloneNode(true);
+  clone.inert = true;
+  clone.setAttribute('aria-hidden','true');
+  track.append(clone);
+  function paint() {
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      slide.setAttribute('aria-hidden', i !== current);
+      dots[i].setAttribute('aria-pressed', i === current);
+    });
+  }
+  function reset() {
+    if (!moving) return;
+    clearTimeout(resetTimer);
+    track.classList.add('no-transition');
+    track.style.setProperty('--slide', 0);
+    track.getBoundingClientRect();
+    track.classList.remove('no-transition');
+    moving = false;
+  }
+  function show(i, forwardLoop = false) {
+    if (moving) reset();
+    const loop = forwardLoop && i === slides.length && !reduceMotion.matches;
+    current = (i + slides.length) % slides.length;
+    track.style.setProperty('--slide', loop ? slides.length : current);
+    paint();
+    if (loop) {
+      moving = true;
+      resetTimer = setTimeout(reset, 680);
+    }
+  }
+  function updatePlay() {
+    play.textContent = paused ? '▶' : 'Ⅱ';
+    const ko = document.documentElement.lang === 'ko';
+    play.setAttribute('aria-label', paused ? (ko ? '자동 넘김 재생' : '繼續自動播放') : (ko ? '자동 넘김 일시정지' : '暫停自動播放'));
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (paused || document.hidden) return;
+    timer = setInterval(() => {
+      if (!carousel.matches(':hover, :focus-within') && carousel.getBoundingClientRect().bottom > 0 && !document.querySelector('dialog[open]')) show(current + 1, true);
+    }, 4600);
+  }
+  track.addEventListener('transitionend', reset);
+  carousel.querySelector('.campaign-prev').addEventListener('click', () => {show(current - 1); schedule();});
+  carousel.querySelector('.campaign-next').addEventListener('click', () => {show(current + 1, true); schedule();});
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {show(i); schedule();}));
+  for (const button of carousel.querySelectorAll('[data-open-campaign]')) {
+    button.addEventListener('click', () => {
+      const card = document.querySelector('[data-case-target="' + button.dataset.openCampaign + '"]');
+      card.click();
+      const dialog = document.getElementById('case-detail-viewer');
+      dialog.addEventListener('close', () => button.focus({preventScroll:true}), {once:true});
+    });
+  }
+  play.addEventListener('click', () => {paused = !paused; updatePlay(); schedule();});
+  document.addEventListener('visibilitychange', schedule);
+  reduceMotion.addEventListener('change', () => {paused = reduceMotion.matches; updatePlay(); schedule();});
+  paint();
+  updatePlay();
+  schedule();
+})();
+</script>
+<script>
+(() => {
+  const hint = document.querySelector('.language-hint');
+  const key = 'apr-hong-kong-language-hint-seen';
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+  } catch (_) {
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (_) {}
+  }
+
+  function dismiss() {
+    hint.classList.add('is-fading');
+    setTimeout(() => { hint.hidden = true; }, 280);
+  }
+  hint.hidden = false;
+  const timer = setTimeout(dismiss, 4500);
+  document.addEventListener('click', event => {
+    if (!event.target.closest('[data-language]') || hint.hidden) return;
+    clearTimeout(timer);
+    dismiss();
+  });
+})();
+</script>
+</body>
+</html>
