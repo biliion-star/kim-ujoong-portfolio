@@ -34,10 +34,8 @@ jobs:
           cp -R apr-hong-kong _site/apr-hong-kong
           cp -R sm-digital-creative _site/sm-digital-creative
           cp -R basap-shampoo _site/basap-shampoo
-      - name: Add NextChapter portfolio
-        run: |
           mkdir -p _site/nextchapter
-          curl --fail --location --retry 3 --max-time 120 'https://kim-ujoong-nextchapter-live.springycandy1.chatgpt.site/' -o _site/nextchapter/index.html
+          cp nextchapter/index.html _site/nextchapter/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
