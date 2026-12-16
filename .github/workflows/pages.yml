@@ -35,7 +35,7 @@ jobs:
           cp -R sm-digital-creative _site/sm-digital-creative
           cp -R basap-shampoo _site/basap-shampoo
           mkdir -p _site/nextchapter
-          cp nextchapter/index.html _site/nextchapter/index.html
+          python3 nextchapter/build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
